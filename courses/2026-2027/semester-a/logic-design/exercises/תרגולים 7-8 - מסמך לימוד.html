@@ -1,0 +1,1190 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>תכן לוגי – תרגולים 7–8: מסמך לימוד</title><style>:root{--blue:#0b63b6;--ink:#1d2433;--muted:#5b6475;--line:#d9dee7;--soft:#f5f7fb;}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI","Arial",sans-serif;color:var(--ink);background:#fff;margin:0;line-height:1.75;font-size:17px}
+main{max-width:1000px;margin:0 auto;padding:32px 24px 80px}
+h1{color:var(--blue);font-size:34px;margin:0 0 4px}
+h2{color:var(--blue);font-size:26px;border-bottom:3px solid var(--blue);padding-bottom:6px;margin-top:56px}
+h3{font-size:21px;margin-top:34px;color:#123}
+h4{font-size:18px;margin:22px 0 6px}
+.part{background:var(--blue);color:#fff;border-radius:12px;padding:14px 20px;margin-top:60px;font-size:28px;font-weight:700}
+.sub{color:var(--muted);margin-bottom:24px}
+.slide{display:inline-block;background:#e8f1fb;color:var(--blue);border:1px solid #b9d4f2;border-radius:999px;padding:0 10px;font-size:14px;font-weight:600;white-space:nowrap;margin-inline-start:6px;vertical-align:middle}
+.box{border-radius:10px;padding:14px 18px;margin:16px 0;border:1px solid}
+.box b.t{display:block;margin-bottom:4px}
+.def{background:#eef5ff;border-color:#b9d4f2}
+.intu{background:#effaf1;border-color:#a9dcb4}
+.warn{background:#fff7e6;border-color:#f1cf86}
+.mine{background:#f6f1fd;border-color:#cfbcef}
+.mine b.t::before{content:"השלמה שלי (לא מופיע במקור): ";font-weight:400;color:#6b4fa3}
+.legend{background:#fbfbfd;border-color:var(--line)}
+.q{background:#fdf3f3;border:1px solid #e9b5b5;border-right:6px solid #b02a2a;border-radius:10px;padding:14px 18px;margin:16px 0}
+.q .qh{color:#b02a2a;font-weight:700;display:block;margin-bottom:4px}
+.ans{background:#e6fcf5;border:2px solid #20c997;border-radius:10px;padding:12px 18px;margin:18px 0;font-size:18px}
+.ans b.t{color:#087f5b;display:block}
+.eq{direction:ltr;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:20px;margin:10px 0;unicode-bidi:isolate}
+.m{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;white-space:nowrap}
+table{border-collapse:collapse;margin:12px 0;font-size:16px}
+th,td{border:1px solid var(--line);padding:5px 10px;text-align:center}
+th{background:var(--soft)}
+td.l{text-align:right}
+td.mono,.mono{font-family:Consolas,"Courier New",monospace;direction:ltr;unicode-bidi:isolate}
+td.ltr{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif}
+.fig{direction:ltr;text-align:center;margin:18px 0;background:#fcfdff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.fig svg{max-width:100%;height:auto}
+.cap{direction:rtl;color:var(--muted);font-size:14px;margin-top:6px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 22px}
+.toc a{color:var(--blue);text-decoration:none}
+.chip{display:inline-block;font-family:Consolas,monospace;font-size:13.5px;font-weight:700;border-radius:6px;padding:1px 8px;margin:2px 3px;border:1px solid;direction:ltr}
+.c-out{background:#fff1e6;color:#c2410c;border-color:#e8590c}
+.c-in{background:#ebfbee;color:#2b8a3e;border-color:#2b8a3e}
+.c-op{background:#fff9db;color:#a35d00;border-color:#f08c00}
+.c-mem{background:#e7f5ff;color:#1864ab;border-color:#1c7ed6}
+.c-sel{background:#f3f0ff;color:#5f3dc4;border-color:#7950f2}
+.c-ctl{background:#f1f3f5;color:#495057;border-color:#adb5bd}
+.step{border:1px solid var(--line);border-radius:12px;margin:18px 0;padding:12px 16px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.step .sh{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tn{background:var(--blue);color:#fff;font-weight:700;border-radius:8px;padding:2px 12px;font-size:17px}
+.rtn{font-family:Consolas,monospace;direction:ltr;unicode-bidi:isolate;font-size:17px;font-weight:700;background:#f1f3f5;border-radius:6px;padding:2px 10px}
+.sigs{margin:8px 0 2px}
+.what{font-size:16px}
+.rem{display:inline-block;background:#fff8e1;border:1px dashed #f0b400;border-radius:8px;padding:1px 9px;font-size:14.5px;color:#7a5800;margin:3px 2px}
+.remb{background:#fff8e1;border:1px dashed #f0b400;border-radius:10px;padding:10px 16px;margin:14px 0;font-size:16px}
+.remb b.t{display:block;color:#7a5800;margin-bottom:2px}
+.remb b.t::before{content:"🔁 תזכורת: ";}
+.rules{display:grid;gap:10px;margin:12px 0}
+.rule{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.rn{background:var(--blue);color:#fff;border-radius:50%;min-width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+details{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+table.ft td:nth-child(2){direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-size:17px}
+table.ft td{text-align:right}
+@media print{h2{page-break-before:always} .fig,table,.box,.step{page-break-inside:avoid}}
+</style></head><body><main>
+
+<h1>תכן לוגי – תרגולים 7 ו-8: מסמך לימוד</h1>
+<div class="sub">מסמך לימוד מפורט לשני התרגולים של רון בנימין: <b>תרגול 7 – ארכיטקטורות 2-Bus ו-3-Bus</b> (6 עמ') ו<b>תרגול 8 – מחברים</b> (12 עמ').<br>
+המקורות: <b>raw/recitations-ron/תרגול 7 - ארכיטקטורות 2-Bus ו-3-Bus.pdf</b> ו-<b>raw/recitations-ron/תרגול 8 - מחברים.pdf</b>.
+תגית כמו <span class="slide">ת7 עמ' 3</span> מפנה לתרגול ולעמוד במקור. כל מה שבקופסה סגולה הוא <b>השלמה שלי</b> (הסבר, דוגמה מספרית או בדיקה נוספת) שלא כתובה אצל רון. כל השאר מבוסס על התרגולים עצמם.</div>
+
+<div class="box legend"><b class="t">מקרא</b>
+<span class="rem">תזכורת קצרה</span> = תזכורת בתוך הטקסט, בדיוק במקום שצריך אותה (לא רק בהתחלה).<br>
+קופסה כחולה = הגדרה · ירוקה = אינטואיציה · כתומה = שימי לב / מלכודת · סגולה = השלמה שלי · אדומה = שאלה · טורקיז = תשובה.<br>
+קווי בקרה: <span class="chip c-out">כתום</span> מוציא לבאס · <span class="chip c-in">ירוק</span> נכתב מהבאס · <span class="chip c-op">צהוב</span> פעולת ALU · <span class="chip c-mem">כחול</span> זיכרון · <span class="chip c-sel">סגול</span> בחירת אוגר · <span class="chip c-ctl">אפור</span> בקרת צעדים.</div>
+
+<div class="toc"><b>תוכן עניינים</b>
+<ol>
+<li><a href="#p7">חלק א – תרגול 7: ארכיטקטורות 2-Bus ו-3-Bus</a>
+<ol><li><a href="#f7">טבלת נוסחאות ומושגים לתרגול 7</a></li>
+<li><a href="#r1bus">תזכורת: מעבד 1-Bus (תרגולים 5–6)</a></li>
+<li><a href="#why">למה יותר מבאס אחד? זמן ביצוע ו-Speedup</a></li>
+<li><a href="#bus2">ארכיטקטורת 2-Bus</a></li>
+<li><a href="#bus3">ארכיטקטורת 3-Bus</a></li>
+<li><a href="#cmp">השוואה בין שלוש הארכיטקטורות</a></li>
+<li><a href="#mult">תרגיל: פקודת mult בשני המבנים + Speedup</a></li>
+<li><a href="#s7">סיכום תרגול 7</a></li></ol></li>
+<li><a href="#p8">חלק ב – תרגול 8: מחברים</a>
+<ol><li><a href="#f8">טבלת נוסחאות ומושגים לתרגול 8</a></li>
+<li><a href="#comp">ייצוג בשיטת המשלים ל-b</a></li>
+<li><a href="#fa">מחבר Full Adder לספרה אחת</a></li>
+<li><a href="#ripple">מחבר/מחסר טורי (Ripple)</a></li>
+<li><a href="#ex81">תרגיל 1: מחבר ל-3 מספרים</a></li>
+<li><a href="#cla">Carry Look Ahead</a></li>
+<li><a href="#hcla">CLA היררכי + תרגילים 2 ו-3</a></li>
+<li><a href="#s8">סיכום תרגול 8</a></li></ol></li>
+</ol></div>
+
+<!-- ===================================================== PART A ===================================================== -->
+<div class="part" id="p7">חלק א – תרגול 7: ארכיטקטורות 2-Bus ו-3-Bus</div>
+
+<p>בתרגולים 5–6 עבדנו עם מעבד SRC שיש לו <b>באס יחיד</b>. בתרגול הזה מכירים שני מבנים עם יותר באסים, שמעבירים יותר מידע בכל מחזור שעון, כותבים לאותן פקודות RTN קונקרטי וקווי בקרה בשני המבנים, ומשווים ביניהם בעזרת ה-Speedup <span class="slide">ת7 עמ' 1</span>.</p>
+
+<h2 id="f7">טבלת נוסחאות ומושגים – תרגול 7</h2>
+<table class="ft">
+<tr><th>מושג</th><th>נוסחה / סימון</th><th>מה זה אומר</th></tr>
+<tr><td>זמן ביצוע</td><td>T = N · τ</td><td>N = מספר מחזורי השעון (צעדים), τ = משך מחזור שעון אחד <span class="slide">ת7 עמ' 1</span></td></tr>
+<tr><td>Speedup באחוזים</td><td>Speedup(%) = (T<sub>old</sub> − T<sub>new</sub>) / T<sub>new</sub> · 100</td><td>חיובי = המבנה החדש מהיר יותר. שלילי = איטי יותר <span class="slide">ת7 עמ' 1</span></td></tr>
+<tr><td>Fetch</td><td>1-Bus: 3 · 2-Bus: 3 · 3-Bus: 2</td><td>מספר הצעדים של שלב ההבאה <span class="slide">ת7 עמ' 4</span></td></tr>
+<tr><td>add (execute)</td><td>1-Bus: 3 · 2-Bus: 2 · 3-Bus: 1</td><td>מספר צעדי הביצוע של פקודה על 2 אופרנדים <span class="slide">ת7 עמ' 4</span></td></tr>
+<tr><td>אוגרי עזר ב-ALU</td><td>1-Bus: A, C · 2-Bus: A · 3-Bus: אין</td><td>כמה ערכים צריך "להחזיק" בין צעדים</td></tr>
+<tr><td>C=B</td><td>ALU מעביר את כניסה B ליציאה</td><td>ב-2-Bus: הדרך היחידה להעביר מידע מ-B-Bus ל-A-Bus</td></tr>
+<tr><td>Gr<sub>a,b,c</sub> / Sr<sub>a,b,c</sub></td><td>Gr → קריאה, Sr → כתיבה</td><td>ב-2-Bus: Gr בוחר איזה אוגר <b>מוציאים</b> ל-B-Bus, Sr איזה אוגר <b>כותבים</b> מה-A-Bus</td></tr>
+<tr><td>GA, GB, S</td><td>GA+RA<sub>out</sub> → A-Bus, GB+RB<sub>out</sub> → B-Bus, S+R<sub>in</sub> ← C-Bus</td><td>ב-3-Bus: שני אוגרים יוצאים ואחד נכתב באותו צעד</td></tr>
+<tr><td>לולאה עם מונה n</td><td>Ld, Decr, n=0, Goto<i>k</i></td><td>צעד ה-Goto מתבצע (מספר החזרות + 1) פעמים</td></tr>
+</table>
+
+<h2 id="r1bus">תזכורת: מעבד SRC בעל באס יחיד (מתרגולים 5–6)</h2>
+<div class="remb"><b class="t">איך קוראים RTN קונקרטי</b>
+<span class="m">X ← Y</span> = בסוף הצעד ערך Y נכתב לאוגר X.
+<span class="m">:</span> (נקודתיים) = פעולות <b>במקביל</b> באותו צעד.
+<span class="m">;</span> = פעולות ברצף.
+<span class="m">(cond) → (…)</span> = מתבצע רק אם התנאי מתקיים.
+כל שורה בטבלה = <b>מחזור שעון אחד</b> (T<sub>0</sub>, T<sub>1</sub>, …).</div>
+
+<p>הכלל הבסיסי של באס: <b>בכל מחזור יכול לעבור על באס רק ערך אחד</b> (רק רכיב אחד מוציא אליו, אבל כמה רכיבים יכולים לקרוא ממנו). לכן ב-1-Bus ה-ALU צריך שני "מחסנים":</p>
+<ul>
+<li><b>אוגר A</b> – מחזיק את האופרנד הראשון, שנטען בצעד הקודם (כי באותו צעד הבאס תפוס באופרנד השני).</li>
+<li><b>אוגר C</b> – מחזיק את התוצאה, כי באותו צעד שבו ה-ALU מחשב, הבאס כבר תפוס באופרנד; התוצאה יוצאת לבאס רק בצעד הבא.</li>
+</ul>
+<p>לכן <span class="m">add ra, rb, rc</span> ב-1-Bus לוקחת 3 צעדי execute <span class="slide">ת7 עמ' 1</span>:</p>
+<div class="eq">A ← R[rb];&nbsp;&nbsp;&nbsp;&nbsp; C ← A + R[rc];&nbsp;&nbsp;&nbsp;&nbsp; R[ra] ← C;</div>
+
+<div class="box mine"><b class="t">ה-Fetch וה-add ב-1-Bus בטבלה מלאה (מבנה ה-SRC מתרגול 5)</b>
+<table class="rtn-t" style="width:100%">
+<tr><th>צעד</th><th>RTN קונקרטי</th><th>קווי בקרה</th></tr>
+<tr><td>T<sub>0</sub></td><td class="ltr">MA ← PC : C ← PC + 4</td><td><span class="chip c-out">PCout</span><span class="chip c-in">MAin</span><span class="chip c-op">INC4</span><span class="chip c-in">Cin</span></td></tr>
+<tr><td>T<sub>1</sub></td><td class="ltr">MD ← M[MA] : PC ← C</td><td><span class="chip c-mem">Read</span><span class="chip c-mem">Wait</span><span class="chip c-out">Cout</span><span class="chip c-in">PCin</span></td></tr>
+<tr><td>T<sub>2</sub></td><td class="ltr">IR ← MD</td><td><span class="chip c-out">MDout</span><span class="chip c-in">IRin</span></td></tr>
+<tr><td>T<sub>3</sub></td><td class="ltr">A ← R[rb]</td><td><span class="chip c-sel">Grb</span><span class="chip c-out">Rout</span><span class="chip c-in">Ain</span></td></tr>
+<tr><td>T<sub>4</sub></td><td class="ltr">C ← A + R[rc]</td><td><span class="chip c-sel">Grc</span><span class="chip c-out">Rout</span><span class="chip c-op">ADD</span><span class="chip c-in">Cin</span></td></tr>
+<tr><td>T<sub>5</sub></td><td class="ltr">R[ra] ← C</td><td><span class="chip c-out">Cout</span><span class="chip c-sel">Gra</span><span class="chip c-in">Rin</span><span class="chip c-ctl">End</span></td></tr>
+</table>
+סה"כ 6 צעדים: 3 של Fetch ו-3 של execute. זה המספר שמופיע בטבלת ההשוואה של רון <span class="slide">ת7 עמ' 4</span>.</div>
+
+<h2 id="why">1. למה יותר מבאס אחד?</h2>
+<div class="box intu"><b class="t">אינטואיציה: כביש עם נתיב אחד מול כביש עם כמה נתיבים</b>
+באס הוא כמו כביש עם נתיב אחד: בכל "רמזור ירוק" (מחזור שעון) עוברת רק מכונית אחת. אם יש שני נתיבים או שלושה, באותו רמזור עוברות כמה מכוניות, ולכן הפקודה מסתיימת אחרי פחות רמזורים. אבל: הצומת גדול יותר, החיווט מורכב יותר, ולכן <b>כל רמזור ארוך יותר</b>.</div>
+<ul>
+<li>עם יותר באסים אפשר להעביר <b>כמה ערכים בכל מחזור שעון</b>, ולכן פקודה נמשכת <b>פחות מחזורים</b> <span class="slide">ת7 עמ' 1</span>.</li>
+<li>מצד שני: יותר באסים = יותר חיווט ויותר יציאות מקובץ האוגרים, ולכן <b>מחזור השעון ארוך יותר</b>. יש Trade-off בין מספר הבאסים לבין היעילות.</li>
+</ul>
+<div class="box warn"><b class="t">שימו לב – רון מדגיש: לא משווים לפי מספר המחזורים בלבד</b>
+זמן הביצוע הוא <span class="m">T = N · τ</span>. לכן משווים בין ארכיטקטורות בעזרת ה-Speedup <span class="slide">ת7 עמ' 1</span>:
+<div class="eq">Speedup(%) = (T<sub>old</sub> − T<sub>new</sub>) / T<sub>new</sub> · 100</div>
+פחות מחזורים <b>לא</b> אומר בהכרח ביצוע מהיר יותר <span class="slide">ת7 עמ' 6</span>.</div>
+
+<div class="box mine"><b class="t">דוגמה מספרית קטנה כדי להרגיש את הנוסחה</b>
+נניח שפקודה לוקחת 6 מחזורים במבנה הישן עם <span class="m">τ = 10ns</span>, ו-3 מחזורים במבנה חדש עם <span class="m">τ = 15ns</span>.<br>
+<span class="m">T<sub>old</sub> = 6·10 = 60ns</span>, <span class="m">T<sub>new</sub> = 3·15 = 45ns</span>.<br>
+<span class="m">Speedup = (60 − 45)/45 · 100 = 33.3%</span>. המבנה החדש מהיר ב-33.3%, ולא ב-100% כמו שהיינו חושבות אם היינו סופרות רק מחזורים.</div>
+
+<!-- ---------------- 2-BUS ---------------- -->
+<h2 id="bus2">2. ארכיטקטורת 2-Bus</h2>
+<div class="fig">
+<svg viewBox="0 0 660 420" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="14">
+<defs>
+<marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker>
+</defs>
+<text x="300" y="28" text-anchor="middle" font-weight="700" fill="#1f3a68">A-Bus</text>
+<text x="370" y="28" text-anchor="middle" font-weight="700" fill="#127a6a">B-Bus</text>
+<line x1="300" y1="38" x2="300" y2="400" stroke="#1f3a68" stroke-width="6"/>
+<line x1="370" y1="38" x2="370" y2="400" stroke="#127a6a" stroke-width="6"/>
+<!-- register file -->
+<rect x="40" y="55" width="170" height="100" rx="6" fill="#eef1f7" stroke="#555" stroke-dasharray="5 4"/>
+<text x="125" y="75" text-anchor="middle" font-weight="700" fill="#1f3a68">Register File</text>
+<rect x="70" y="85" width="90" height="55" fill="#fff" stroke="#333"/><text x="115" y="117" text-anchor="middle">32 regs</text>
+<line x1="160" y1="95" x2="366" y2="95" stroke="#127a6a" stroke-width="2" marker-end="url(#ah)"/>
+<text x="250" y="89" text-anchor="middle" font-size="12" fill="#127a6a">Gr, Rout, BAout</text>
+<line x1="300" y1="130" x2="164" y2="130" stroke="#1f3a68" stroke-width="2" marker-end="url(#ah)"/>
+<text x="232" y="148" text-anchor="middle" font-size="12" fill="#1f3a68">Sr, Rin</text>
+<!-- ALU -->
+<rect x="40" y="185" width="170" height="185" rx="6" fill="#f3f7f6" stroke="#555" stroke-dasharray="5 4"/>
+<text x="65" y="205" font-weight="700" fill="#1f3a68">ALU</text>
+<rect x="70" y="215" width="60" height="30" fill="#fff" stroke="#333"/><text x="100" y="236" text-anchor="middle">A</text>
+<line x1="300" y1="230" x2="134" y2="230" stroke="#1f3a68" stroke-width="2" marker-end="url(#ah)"/>
+<text x="230" y="224" text-anchor="middle" font-size="12" fill="#1f3a68">Ain</text>
+<path d="M60,280 L200,280 L175,330 L85,330 z" fill="#e3f1ef" stroke="#333"/>
+<text x="130" y="312" text-anchor="middle" font-weight="700">ALU</text>
+<line x1="100" y1="245" x2="100" y2="276" stroke="#333" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="370" y1="262" x2="170" y2="262" stroke="#127a6a" stroke-width="2"/>
+<line x1="170" y1="262" x2="170" y2="276" stroke="#127a6a" stroke-width="2" marker-end="url(#ah)"/>
+<text x="250" y="256" text-anchor="middle" font-size="12" fill="#127a6a">כניסה B</text>
+<line x1="130" y1="330" x2="130" y2="355" stroke="#333" stroke-width="2"/>
+<line x1="130" y1="355" x2="296" y2="355" stroke="#1f3a68" stroke-width="2" marker-end="url(#ah)"/>
+<text x="215" y="349" text-anchor="middle" font-size="12">ADD, SUB, …, C=B</text>
+<!-- right side -->
+<g>
+<rect x="440" y="55" width="80" height="30" fill="#fff" stroke="#333"/><text x="480" y="76" text-anchor="middle">PC</text>
+<line x1="440" y1="63" x2="374" y2="63" stroke="#127a6a" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="300" y1="78" x2="436" y2="78" stroke="#1f3a68" stroke-width="2" marker-end="url(#ah)"/>
+<text x="530" y="75" font-size="12" text-anchor="start">PCout, PCin</text>
+<rect x="440" y="115" width="80" height="30" fill="#fff" stroke="#333"/><text x="480" y="136" text-anchor="middle">IR</text>
+<line x1="440" y1="123" x2="374" y2="123" stroke="#127a6a" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="300" y1="138" x2="436" y2="138" stroke="#1f3a68" stroke-width="2" marker-end="url(#ah)"/>
+<text x="530" y="135" font-size="12">IRin, C1out, C2out</text>
+<rect x="440" y="175" width="80" height="30" fill="#fff" stroke="#333"/><text x="480" y="196" text-anchor="middle">CON</text>
+<line x1="370" y1="190" x2="436" y2="190" stroke="#127a6a" stroke-width="2" marker-end="url(#ah)"/>
+<text x="530" y="195" font-size="12">CONin</text>
+<rect x="440" y="235" width="80" height="30" fill="#fff" stroke="#333"/><text x="480" y="256" text-anchor="middle">MA</text>
+<line x1="300" y1="250" x2="436" y2="250" stroke="#1f3a68" stroke-width="2" marker-end="url(#ah)"/>
+<text x="530" y="255" font-size="12">MAin → memory</text>
+<rect x="440" y="295" width="80" height="30" fill="#fff" stroke="#333"/><text x="480" y="316" text-anchor="middle">MD</text>
+<line x1="440" y1="303" x2="374" y2="303" stroke="#127a6a" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="300" y1="318" x2="436" y2="318" stroke="#1f3a68" stroke-width="2" marker-end="url(#ah)"/>
+<text x="530" y="315" font-size="12">MDout, MDin ↔ memory</text>
+<rect x="440" y="355" width="80" height="30" fill="#fff" stroke="#333"/><text x="480" y="376" text-anchor="middle">n</text>
+<line x1="370" y1="370" x2="436" y2="370" stroke="#127a6a" stroke-width="2" marker-end="url(#ah)"/>
+<text x="530" y="375" font-size="12">Ld, Decr, n=0</text>
+</g>
+</svg>
+<div class="cap">איור א1: נתיב הנתונים של SRC עם 2 באסים, משורטט מחדש לפי איור 1 של רון <span class="slide">ת7 עמ' 2</span>. חיצים ירוקים-כהים = יוצא ל-B-Bus או נקרא ממנו, חיצים כחולים = נקרא מה-A-Bus או נכתב אליו.</div>
+</div>
+
+<h3>מי מדבר על איזה באס? <span class="slide">ת7 עמ' 2</span></h3>
+<div class="grid2">
+<div class="box def"><b class="t">B-Bus = באס "יציאה" (קוראים ממנו)</b>
+מוציאים אליו מידע מהאוגרים: קובץ האוגרים, PC, MD, הקבועים c1, c2 מה-IR, ו-BA<sub>out</sub>.<br>
+ממנו נכנסים: כניסה B של ה-ALU, וגם CON ו-n.</div>
+<div class="box def"><b class="t">A-Bus = באס "כתיבה" (כותבים ממנו)</b>
+יוצאת אליו התוצאה של ה-ALU.<br>
+ממנו נכתבים: קובץ האוגרים, PC, IR, MA, MD ואוגר A.</div>
+</div>
+<ul>
+<li>ה-ALU זהה ל-1-Bus: כניסה A מגיעה מאוגר A, כניסה B מגיעה מה-B-Bus. <b>התוצאה יוצאת ישר ל-A-Bus, ולכן אין צורך באוגר C</b>.</li>
+<li>מעבר של מידע מה-B-Bus ל-A-Bus בלי חישוב נעשה ע"י פעולת ה-ALU <span class="chip c-op">C=B</span> ("תעביר את B כמו שהוא").</li>
+<li>נוספו קווי בקרה חדשים Sr<sub>a</sub>, Sr<sub>b</sub>, Sr<sub>c</sub>, שבוחרים לאיזה אוגר <b>לכתוב</b> מה-A-Bus. הקווים Gr<sub>a</sub>, Gr<sub>b</sub>, Gr<sub>c</sub> בוחרים איזה אוגר <b>להוציא</b> ל-B-Bus. כך אפשר באותו מחזור לקרוא אוגר אחד ולכתוב לאוגר אחר (או לאותו אוגר).</li>
+</ul>
+<div class="box intu"><b class="t">אינטואיציה: "מעגל" אחד בכל צעד</b>
+ב-2-Bus כל צעד הוא בעצם סיבוב אחד: ערך יוצא ל-<b>B</b> → עובר דרך ה-<b>ALU</b> (חישוב, או C=B) → יוצא ל-<b>A</b> → נכתב ליעד. אם צריך שני אופרנדים, אחד מהם חייב לחכות מראש באוגר A.</div>
+
+<h3>2.1 שלב ה-Fetch ב-2-Bus <span class="slide">ת7 עמ' 2</span></h3>
+<table class="rtn-t" style="width:100%">
+<tr><th>צעד</th><th>RTN קונקרטי</th><th>קווי בקרה</th></tr>
+<tr><td>T<sub>0</sub></td><td class="ltr">MA ← PC</td><td><span class="chip c-out">PCout</span><span class="chip c-op">C=B</span><span class="chip c-in">MAin</span></td></tr>
+<tr><td>T<sub>1</sub></td><td class="ltr">MD ← M[MA] : PC ← PC + 4</td><td><span class="chip c-mem">Read</span><span class="chip c-mem">Wait</span><span class="chip c-out">PCout</span><span class="chip c-op">INC4</span><span class="chip c-in">PCin</span></td></tr>
+<tr><td>T<sub>2</sub></td><td class="ltr">IR ← MD</td><td><span class="chip c-out">MDout</span><span class="chip c-op">C=B</span><span class="chip c-in">IRin</span></td></tr>
+</table>
+
+<div class="step"><div class="sh"><span class="tn">T<sub>0</sub></span><span class="rtn">MA ← PC</span></div>
+<div class="what">PC יוצא ל-<b>B-Bus</b>. אבל MA נכתב רק מה-<b>A-Bus</b>. לכן ה-ALU עושה <span class="chip c-op">C=B</span> ומעביר את הערך מ-B ל-A, ומשם הוא נכתב ל-MA.
+<span class="rem">כל מעבר מ-B ל-A עובר דרך ה-ALU</span></div>
+<div class="what">למה לא לחשב גם PC+4 כאן? כי <b>ה-ALU תפוס</b> בהעברה (C=B). זה ההבדל מ-1-Bus, שם ה-ALU חישב PC+4 כבר ב-T<sub>0</sub> ושמר ב-C.</div></div>
+
+<div class="step"><div class="sh"><span class="tn">T<sub>1</sub></span><span class="rtn">MD ← M[MA] : PC ← PC + 4</span></div>
+<div class="what">הזיכרון קורא (Read, Wait) לפי הכתובת שב-MA. <b>בזמן ההמתנה לזיכרון</b> הבאסים פנויים, אז מנצלים אותם: PC יוצא ל-B, ה-ALU מוסיף 4 (<span class="chip c-op">INC4</span>), והתוצאה חוזרת דרך A ל-PC.
+<span class="rem">שימי לב: PC גם יוצא וגם נכתב באותו צעד, וזה בסדר כי הכתיבה קורית בסוף המחזור</span></div></div>
+
+<div class="step"><div class="sh"><span class="tn">T<sub>2</sub></span><span class="rtn">IR ← MD</span></div>
+<div class="what">MD יוצא ל-B, עובר ב-<span class="chip c-op">C=B</span> ל-A, ונכתב ל-IR.</div></div>
+
+<div class="box intu"><b class="t">למה ה-Fetch לא התקצר ל-2 צעדים?</b>
+גם ב-2-Bus שלב ה-Fetch נמשך <b>3 צעדים</b> <span class="slide">ת7 עמ' 2</span>: כל מעבר מה-B-Bus ל-A-Bus עובר דרך ה-ALU, ולכן ב-T<sub>0</sub> ה-ALU תפוס בהעברת PC ל-MA. את PC+4 מחשבים רק ב-T<sub>1</sub>, בזמן ההמתנה לזיכרון.</div>
+
+<h3>דוגמה 1: <span class="m">add ra, rb, rc</span> ב-2-Bus <span class="slide">ת7 עמ' 3</span></h3>
+<table class="rtn-t" style="width:100%">
+<tr><th>צעד</th><th>RTN קונקרטי</th><th>קווי בקרה</th></tr>
+<tr><td>T<sub>3</sub></td><td class="ltr">A ← R[rb]</td><td><span class="chip c-sel">Grb</span><span class="chip c-out">Rout</span><span class="chip c-op">C=B</span><span class="chip c-in">Ain</span></td></tr>
+<tr><td>T<sub>4</sub></td><td class="ltr">R[ra] ← A + R[rc]</td><td><span class="chip c-sel">Grc</span><span class="chip c-out">Rout</span><span class="chip c-op">ADD</span><span class="chip c-sel">Sra</span><span class="chip c-in">Rin</span><span class="chip c-ctl">end</span></td></tr>
+</table>
+<div class="step"><div class="sh"><span class="tn">T<sub>3</sub></span><span class="rtn">A ← R[rb]</span></div>
+<div class="what"><span class="rem">Gr = בחירת אוגר להוצאה ל-B</span> Grb+Rout מוציאים את R[rb] ל-B-Bus. אוגר A נטען מה-A-Bus, לכן שוב צריך <span class="chip c-op">C=B</span> כדי להעביר את הערך.</div></div>
+<div class="step"><div class="sh"><span class="tn">T<sub>4</sub></span><span class="rtn">R[ra] ← A + R[rc]</span></div>
+<div class="what">R[rc] יוצא ל-B (Grc, Rout) ונכנס לכניסה B של ה-ALU. בכניסה A כבר מחכה R[rb]. ה-ALU מחבר, והתוצאה יוצאת <b>ישר</b> ל-A-Bus ונכתבת ל-R[ra].
+<span class="rem">Sr = בחירת אוגר לכתיבה מה-A-Bus</span> לכן כאן Sra (ולא Gra!).</div></div>
+<div class="ans"><b class="t">מה למדנו</b>פעולה על שני אופרנדים נמשכת <b>2 צעדים במקום 3</b>: התוצאה נכנסת ישירות לאוגר היעד בלי לעבור דרך C. פעולה על אופרנד אחד (למשל <span class="m">R[ra] ← R[rb] + 4</span>) נמשכת צעד אחד <span class="slide">ת7 עמ' 3</span>.</div>
+
+<div class="box warn"><b class="t">מלכודת נפוצה: Gra מול Sra</b>
+ב-1-Bus כותבים ל-R[ra] עם <b>Gra, Rin</b>. ב-2-Bus הכתיבה היא מה-A-Bus, ולכן כותבים <b>Sra, Rin</b>. Gr נשאר רק להוצאה ל-B-Bus.</div>
+
+<!-- ---------------- 3-BUS ---------------- -->
+<h2 id="bus3">3. ארכיטקטורת 3-Bus</h2>
+<div class="fig">
+<svg viewBox="0 0 680 430" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="14">
+<defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="290" y="28" text-anchor="middle" font-weight="700" fill="#1f3a68">A</text>
+<text x="345" y="28" text-anchor="middle" font-weight="700" fill="#127a6a">B</text>
+<text x="400" y="28" text-anchor="middle" font-weight="700" fill="#c0791b">C</text>
+<line x1="290" y1="38" x2="290" y2="410" stroke="#1f3a68" stroke-width="6"/>
+<line x1="345" y1="38" x2="345" y2="410" stroke="#127a6a" stroke-width="6"/>
+<line x1="400" y1="38" x2="400" y2="410" stroke="#c0791b" stroke-width="6"/>
+<rect x="30" y="55" width="180" height="120" rx="6" fill="#eef1f7" stroke="#555" stroke-dasharray="5 4"/>
+<text x="120" y="75" text-anchor="middle" font-weight="700" fill="#1f3a68">Register File</text>
+<rect x="60" y="85" width="80" height="70" fill="#fff" stroke="#333"/><text x="100" y="125" text-anchor="middle">32 regs</text>
+<line x1="140" y1="95" x2="286" y2="95" stroke="#1f3a68" stroke-width="2" marker-end="url(#ah2)"/>
+<text x="215" y="90" text-anchor="middle" font-size="12" fill="#1f3a68">GA, RAout, BAout</text>
+<line x1="140" y1="120" x2="341" y2="120" stroke="#127a6a" stroke-width="2" marker-end="url(#ah2)"/>
+<text x="215" y="115" text-anchor="middle" font-size="12" fill="#127a6a">GB, RBout</text>
+<line x1="400" y1="150" x2="144" y2="150" stroke="#c0791b" stroke-width="2" marker-end="url(#ah2)"/>
+<text x="215" y="166" text-anchor="middle" font-size="12" fill="#c0791b">S<tspan font-size="10" dy="3">a,b,c</tspan><tspan dy="-3">, Rin</tspan></text>
+<rect x="30" y="205" width="180" height="170" rx="6" fill="#f3f7f6" stroke="#555" stroke-dasharray="5 4"/>
+<text x="55" y="225" font-weight="700" fill="#1f3a68">ALU</text>
+<line x1="290" y1="240" x2="85" y2="240" stroke="#1f3a68" stroke-width="2"/><line x1="85" y1="240" x2="85" y2="276" stroke="#1f3a68" stroke-width="2" marker-end="url(#ah2)"/>
+<line x1="345" y1="258" x2="165" y2="258" stroke="#127a6a" stroke-width="2"/><line x1="165" y1="258" x2="165" y2="276" stroke="#127a6a" stroke-width="2" marker-end="url(#ah2)"/>
+<path d="M50,280 L200,280 L175,330 L75,330 z" fill="#e3f1ef" stroke="#333"/>
+<text x="125" y="312" text-anchor="middle" font-weight="700">ALU</text>
+<line x1="125" y1="330" x2="125" y2="355" stroke="#333" stroke-width="2"/>
+<line x1="125" y1="355" x2="396" y2="355" stroke="#c0791b" stroke-width="2" marker-end="url(#ah2)"/>
+<text x="210" y="349" text-anchor="middle" font-size="12">ADD, SUB, …, C=B</text>
+<rect x="450" y="55" width="80" height="30" fill="#fff" stroke="#333"/><text x="490" y="76" text-anchor="middle">PC</text>
+<line x1="450" y1="63" x2="349" y2="63" stroke="#127a6a" stroke-width="2" marker-end="url(#ah2)"/>
+<line x1="400" y1="78" x2="446" y2="78" stroke="#c0791b" stroke-width="2" marker-end="url(#ah2)"/>
+<text x="540" y="75" font-size="12">PCout, PCin</text>
+<rect x="450" y="115" width="80" height="30" fill="#fff" stroke="#333"/><text x="490" y="136" text-anchor="middle">IR</text>
+<line x1="450" y1="123" x2="349" y2="123" stroke="#127a6a" stroke-width="2" marker-end="url(#ah2)"/>
+<line x1="400" y1="138" x2="446" y2="138" stroke="#c0791b" stroke-width="2" marker-end="url(#ah2)"/>
+<text x="540" y="135" font-size="12">IRin, C1out, C2out</text>
+<rect x="450" y="175" width="80" height="30" fill="#fff" stroke="#333"/><text x="490" y="196" text-anchor="middle">CON</text>
+<line x1="345" y1="190" x2="446" y2="190" stroke="#127a6a" stroke-width="2" marker-end="url(#ah2)"/>
+<text x="540" y="195" font-size="12">CONin</text>
+<rect x="450" y="235" width="80" height="30" fill="#fff" stroke="#333"/><text x="490" y="256" text-anchor="middle">MA</text>
+<line x1="345" y1="243" x2="446" y2="243" stroke="#127a6a" stroke-width="2" marker-end="url(#ah2)"/>
+<line x1="400" y1="258" x2="446" y2="258" stroke="#c0791b" stroke-width="2" marker-end="url(#ah2)"/>
+<text x="540" y="255" font-size="12">MAin^B, MAin^C</text>
+<rect x="450" y="295" width="80" height="30" fill="#fff" stroke="#333"/><text x="490" y="316" text-anchor="middle">MD</text>
+<line x1="450" y1="303" x2="349" y2="303" stroke="#127a6a" stroke-width="2" marker-end="url(#ah2)"/>
+<line x1="400" y1="318" x2="446" y2="318" stroke="#c0791b" stroke-width="2" marker-end="url(#ah2)"/>
+<text x="540" y="315" font-size="12">MDout, MDin</text>
+<rect x="450" y="355" width="80" height="30" fill="#fff" stroke="#333"/><text x="490" y="376" text-anchor="middle">n</text>
+<line x1="345" y1="370" x2="446" y2="370" stroke="#127a6a" stroke-width="2" marker-end="url(#ah2)"/>
+<text x="540" y="375" font-size="12">Ld, Decr, n=0</text>
+</svg>
+<div class="cap">איור א2: נתיב הנתונים של SRC עם 3 באסים, לפי איור 2 של רון <span class="slide">ת7 עמ' 3</span>. A ו-B מביאים אופרנדים ל-ALU, C מחזיר את התוצאה.</div>
+</div>
+
+<h3>מה השתנה לעומת 2-Bus? <span class="slide">ת7 עמ' 3</span></h3>
+<div class="rules">
+<div class="rule"><div class="rn">1</div><div><b>A-Bus ו-B-Bus משמשים שניהם להוצאת אוגרים</b>, כלומר להבאת האופרנדים ל-ALU. <b>C-Bus</b> מחזיר את התוצאה לאוגרים (התפקיד של A-Bus ב-2-Bus).</div></div>
+<div class="rule"><div class="rn">2</div><div><b>בחירת אוגר להוצאה:</b> GA עם RA<sub>out</sub> מוציא אוגר ל-A-Bus, ו-GB עם RB<sub>out</sub> מוציא אוגר ל-B-Bus. למשל GA<sub>b</sub>, RA<sub>out</sub> מוציאים את R[rb] ל-A-Bus. <b>הכתיבה</b> לאוגר נבחרת ע"י S<sub>a</sub>, S<sub>b</sub>, S<sub>c</sub> עם R<sub>in</sub>.</div></div>
+<div class="rule"><div class="rn">3</div><div>BA<sub>out</sub> יוצא ל-A-Bus. הקבועים c1, c2, ה-PC וה-MD יוצאים ל-B-Bus (לפי ההנחה של רון).</div></div>
+<div class="rule"><div class="rn">4</div><div><b>אין צורך באוגר A</b>: אפשר להעביר בו-זמנית 2 אופרנדים ותוצאה, ולכן <b>פעולה על 2 אופרנדים מתבצעת בצעד אחד</b>.</div></div>
+<div class="rule"><div class="rn">5</div><div><b>כתיבה ל-MA משני באסים:</b> מה-B-Bus (MA<sub>in</sub><sup>B</sup>) או מה-C-Bus (MA<sub>in</sub><sup>C</sup>).</div></div>
+<div class="rule"><div class="rn">6</div><div><b>שינוי ביחידת הזיכרון:</b> הכתובת מגיעה לזיכרון כבר במחזור שבו טוענים את MA, ולכן <b>קריאה מהזיכרון אפשרית באותו צעד</b> שבו טוענים את הכתובת.</div></div>
+</div>
+
+<h3>3.1 שלב ה-Fetch ב-3-Bus <span class="slide">ת7 עמ' 4</span></h3>
+<table class="rtn-t" style="width:100%">
+<tr><th>צעד</th><th>RTN קונקרטי</th><th>קווי בקרה</th></tr>
+<tr><td>T<sub>0</sub></td><td class="ltr">MA ← PC : MD ← M[MA] : PC ← PC + 4</td><td><span class="chip c-out">PCout</span><span class="chip c-in">MAin^B</span><span class="chip c-mem">Read</span><span class="chip c-mem">Wait</span><span class="chip c-op">INC4</span><span class="chip c-in">PCin</span></td></tr>
+<tr><td>T<sub>1</sub></td><td class="ltr">IR ← MD</td><td><span class="chip c-out">MDout</span><span class="chip c-op">C=B</span><span class="chip c-in">IRin</span></td></tr>
+</table>
+<div class="step"><div class="sh"><span class="tn">T<sub>0</sub></span><span class="rtn">MA ← PC : MD ← M[MA] : PC ← PC + 4</span></div>
+<div class="what">PC יוצא ל-B-Bus. שלושה דברים קורים במקביל:
+<ol>
+<li>MA קורא אותו <b>ישירות מה-B-Bus</b> (MA<sub>in</sub><sup>B</sup>), בלי לעבור דרך ה-ALU.</li>
+<li>במקביל ה-ALU מקבל את PC בכניסה B, מחשב PC+4, ומחזיר אותו ל-PC דרך ה-C-Bus.</li>
+<li>בזכות השינוי ביחידת הזיכרון (כלל 6), הקריאה מהזיכרון מתחילה כבר באותו צעד.</li>
+</ol>
+<span class="rem">הכתובת מגיעה לזיכרון כבר באותו צעד שבו טוענים את MA</span></div></div>
+<div class="step"><div class="sh"><span class="tn">T<sub>1</sub></span><span class="rtn">IR ← MD</span></div>
+<div class="what">MD יוצא ל-B, ה-ALU מעביר (C=B) ל-C-Bus, ומשם נכתב ל-IR.</div></div>
+<div class="ans"><b class="t">שורה תחתונה</b>שלב ה-Fetch ב-3-Bus נמשך <b>2 צעדים</b>. הקיצור מגיע מכך ש-MA יכול לקרוא ישירות מה-B-Bus ומהשינוי ביחידת הזיכרון <span class="slide">ת7 עמ' 4</span>.</div>
+
+<h3>דוגמה 2: <span class="m">add ra, rb, rc</span> ב-3-Bus <span class="slide">ת7 עמ' 4</span></h3>
+<table class="rtn-t" style="width:100%">
+<tr><th>צעד</th><th>RTN קונקרטי</th><th>קווי בקרה</th></tr>
+<tr><td>T<sub>2</sub></td><td class="ltr">R[ra] ← R[rb] + R[rc]</td><td><span class="chip c-sel">GAb</span><span class="chip c-out">RAout</span><span class="chip c-sel">GBc</span><span class="chip c-out">RBout</span><span class="chip c-op">ADD</span><span class="chip c-sel">Sa</span><span class="chip c-in">Rin</span><span class="chip c-ctl">end</span></td></tr>
+</table>
+<div class="step"><div class="sh"><span class="tn">T<sub>2</sub></span><span class="rtn">R[ra] ← R[rb] + R[rc]</span></div>
+<div class="what"><span class="rem">GA → A-Bus, GB → B-Bus, S → כתיבה מ-C-Bus</span>
+R[rb] יוצא ל-A-Bus, R[rc] יוצא ל-B-Bus, ה-ALU מחבר, והתוצאה חוזרת ב-C-Bus ונכתבת ל-R[ra]. הכול במחזור אחד.</div></div>
+
+<h2 id="cmp">4. השוואה בין שלוש הארכיטקטורות (מספר צעדים) <span class="slide">ת7 עמ' 4</span></h2>
+<table style="margin:auto">
+<tr><th></th><th>1-Bus</th><th>2-Bus</th><th>3-Bus</th></tr>
+<tr><td class="l">אוגרי עזר ב-ALU</td><td>A, C</td><td>A</td><td>אין</td></tr>
+<tr><td class="l">Fetch</td><td>3</td><td>3</td><td>2</td></tr>
+<tr><td class="l">add (execute)</td><td>3</td><td>2</td><td>1</td></tr>
+<tr><td class="l">add (כולל Fetch)</td><td>6</td><td>5</td><td>3</td></tr>
+</table>
+<div class="fig">
+<svg viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="14">
+<text x="20" y="45" text-anchor="start">1-Bus</text>
+<rect x="90" y="28" width="210" height="26" fill="#9fb7d9"/><rect x="300" y="28" width="210" height="26" fill="#f2b880"/>
+<text x="195" y="46" text-anchor="middle">Fetch: 3</text><text x="405" y="46" text-anchor="middle">execute: 3</text>
+<text x="20" y="105" text-anchor="start">2-Bus</text>
+<rect x="90" y="88" width="210" height="26" fill="#9fb7d9"/><rect x="300" y="88" width="140" height="26" fill="#f2b880"/>
+<text x="195" y="106" text-anchor="middle">Fetch: 3</text><text x="370" y="106" text-anchor="middle">exec: 2</text>
+<text x="20" y="165" text-anchor="start">3-Bus</text>
+<rect x="90" y="148" width="140" height="26" fill="#9fb7d9"/><rect x="230" y="148" width="70" height="26" fill="#f2b880"/>
+<text x="160" y="166" text-anchor="middle">Fetch: 2</text><text x="265" y="166" text-anchor="middle">1</text>
+<line x1="90" y1="190" x2="510" y2="190" stroke="#999"/>
+<g fill="#666" font-size="11"><text x="90" y="204">0</text><text x="160" y="204">1</text><text x="230" y="204">2</text><text x="300" y="204">3</text><text x="370" y="204">4</text><text x="440" y="204">5</text><text x="505" y="204">6</text></g>
+</svg>
+<div class="cap">איור א3 (השלמה שלי): מספר מחזורי השעון של add, Fetch בכחול ו-execute בכתום. זכרי שכל מחזור ב-3-Bus ארוך יותר!</div>
+</div>
+
+<!-- ---------------- MULT ---------------- -->
+<h2 id="mult">5. תרגיל 1: פקודת mult <span class="slide">ת7 עמ' 4–5</span></h2>
+<div class="q"><span class="qh">השאלה (תרגיל 1)</span>
+נתונה פקודה <span class="m">mult r<sub>a</sub>, r<sub>b</sub>, r<sub>c</sub></span> שמבצעת <span class="m">R[r<sub>a</sub>] ← R[r<sub>b</sub>] · R[r<sub>c</sub>]</span>. כמו כן נתון <span class="m">0 ≤ R[r<sub>c</sub>] ≤ 31</span>.<br>
+א. כתבי RTN קונקרטי וקווי בקרה עבור 2-Bus ועבור 3-Bus.<br>
+ב. חשבי את ה-Speedup של הפקודה במעבר מ-2-Bus ל-3-Bus, כאשר <span class="m">τ<sub>3-Bus</sub> = 1.5 τ<sub>2-Bus</sub></span> (τ – אורך מחזור שעון).</div>
+
+<div class="box intu"><b class="t">הרעיון של רון: כפל = חיבור חוזר</b>
+<span class="m">R[rb] · R[rc]</span> זה פשוט לחבר את R[rb] לעצמו R[rc] פעמים. מכיוון ש-<span class="m">0 ≤ R[rc] ≤ 31</span>, הערך נכנס ב-5 סיביות, ולכן טוענים אותו <b>למונה n</b> של יחידת ה-Shift Control, ונחבר את R[rb] ל-R[ra] בדיוק n פעמים (אחרי שאיפסנו את R[ra]).
+את R[rb] ואת R[rc] קוראים <b>לפני</b> איפוס R[ra], כי ייתכן ש-ra הוא אחד מהם <span class="slide">ת7 עמ' 4</span>.</div>
+
+<div class="remb"><b class="t">המונה n ולולאות (מתרגול 6)</b>
+<span class="chip c-ctl">Ld</span> טוען ל-n ערך מהבאס · <span class="chip c-ctl">Decr</span> מוריד את n ב-1 · <span class="chip c-ctl">n=0</span> אות שמציין שהמונה הגיע ל-0 · <span class="chip c-ctl">Goto<i>k</i></span> טוען למונה הצעדים את הערך k, כך שהצעד הבא שוב יהיה T<sub>k</sub>.<br>
+<span class="m">(n=0)</span> עם קו מעל = "n שונה מ-0". צעד הלולאה מתבצע <b>פעם אחת יותר</b> ממספר החזרות: בפעם האחרונה n=0 ורק מסיימים (end).</div>
+
+<h3>א. 2-Bus <span class="slide">ת7 עמ' 5</span></h3>
+<table class="rtn-t" style="width:100%">
+<tr><th>צעד</th><th>RTN קונקרטי</th><th>קווי בקרה</th></tr>
+<tr><td>T<sub>0</sub>–T<sub>2</sub></td><td>Fetch</td><td>Fetch</td></tr>
+<tr><td>T<sub>3</sub></td><td class="ltr">n ← R[rc]</td><td><span class="chip c-sel">Grc</span><span class="chip c-out">Rout</span><span class="chip c-ctl">Ld</span></td></tr>
+<tr><td>T<sub>4</sub></td><td class="ltr">A ← R[rb]</td><td><span class="chip c-sel">Grb</span><span class="chip c-out">Rout</span><span class="chip c-op">C=B</span><span class="chip c-in">Ain</span></td></tr>
+<tr><td>T<sub>5</sub></td><td class="ltr">R[ra] ← 0</td><td><span class="chip c-out">BAout</span><span class="chip c-op">C=B</span><span class="chip c-sel">Sra</span><span class="chip c-in">Rin</span></td></tr>
+<tr><td>T<sub>6</sub></td><td class="ltr">mult := ¬(n=0) → (R[ra] ← A + R[ra] : n ← n − 1 : mult);<br>(n=0) → (end)</td><td class="ltr">¬(n=0) → (Gra, Rout, ADD, Sra, Rin, Decr, Goto6);<br>(n=0) → (end)</td></tr>
+</table>
+
+<div class="step"><div class="sh"><span class="tn">T<sub>3</sub></span><span class="rtn">n ← R[rc]</span></div>
+<div class="what">R[rc] יוצא ל-B-Bus (Grc, Rout). <span class="rem">ב-2-Bus המונה n מחובר ל-B-Bus</span> לכן n נטען <b>ישירות מה-B-Bus</b> (Ld) ואין צורך ב-C=B <span class="slide">ת7 עמ' 5</span>.</div></div>
+<div class="step"><div class="sh"><span class="tn">T<sub>4</sub></span><span class="rtn">A ← R[rb]</span></div>
+<div class="what">שומרים את האופרנד R[rb] באוגר A, כי בכל סיבוב של הלולאה הוא צריך להיות בכניסה A של ה-ALU. <span class="rem">אוגר A נטען מה-A-Bus → צריך C=B</span></div></div>
+<div class="step"><div class="sh"><span class="tn">T<sub>5</sub></span><span class="rtn">R[ra] ← 0</span></div>
+<div class="what">BA<sub>out</sub> מוציא 0 ל-B-Bus, ה-ALU מעביר אותו (C=B) ל-A-Bus, ו-Sra, Rin כותבים אותו ל-R[ra]. עכשיו R[ra] הוא "צובר" שמתחיל מאפס.
+<span class="rem">BAout מוציא 0 (כמו ב-R[0] בכתובות)</span></div></div>
+<div class="step"><div class="sh"><span class="tn">T<sub>6</sub></span><span class="rtn">R[ra] ← A + R[ra] : n ← n − 1</span></div>
+<div class="what">אם n≠0: R[ra] יוצא ל-B-Bus (Gra, Rout), ה-ALU מחבר אותו עם A (=R[rb]), והתוצאה נכתבת חזרה ל-R[ra] (Sra, Rin). באותו צעד n יורד ב-1 (Decr) ו-Goto6 מחזיר אותנו שוב ל-T<sub>6</sub>.<br>
+<b>האוגר R[ra] נקרא (ל-B-Bus) ונכתב (מה-A-Bus) באותו מחזור</b> <span class="slide">ת7 עמ' 5</span>. אם n=0: end.</div></div>
+
+<div class="box mine"><b class="t">מעקב מספרי: R[rb] = 5, R[rc] = 3</b>
+<table style="margin:auto">
+<tr><th>מחזור</th><th>צעד</th><th>n לפני</th><th>מה קורה</th><th>R[ra] אחרי</th><th>n אחרי</th></tr>
+<tr><td>1–3</td><td>T<sub>0</sub>–T<sub>2</sub></td><td>–</td><td>Fetch</td><td>?</td><td>–</td></tr>
+<tr><td>4</td><td>T<sub>3</sub></td><td>–</td><td>n ← 3</td><td>?</td><td>3</td></tr>
+<tr><td>5</td><td>T<sub>4</sub></td><td>3</td><td>A ← 5</td><td>?</td><td>3</td></tr>
+<tr><td>6</td><td>T<sub>5</sub></td><td>3</td><td>R[ra] ← 0</td><td>0</td><td>3</td></tr>
+<tr><td>7</td><td>T<sub>6</sub></td><td>3</td><td>n≠0 → חיבור</td><td>5</td><td>2</td></tr>
+<tr><td>8</td><td>T<sub>6</sub></td><td>2</td><td>n≠0 → חיבור</td><td>10</td><td>1</td></tr>
+<tr><td>9</td><td>T<sub>6</sub></td><td>1</td><td>n≠0 → חיבור</td><td>15</td><td>0</td></tr>
+<tr><td>10</td><td>T<sub>6</sub></td><td>0</td><td>n=0 → end</td><td>15 ✓</td><td>0</td></tr>
+</table>
+T<sub>6</sub> רץ 4 פעמים = R[rc]+1, וסך הכול 10 מחזורים = 7 + 3, בדיוק לפי הנוסחה שלמטה.</div>
+
+<div class="ans"><b class="t">ספירת מחזורים ב-2-Bus <span class="slide">ת7 עמ' 5</span></b>
+T<sub>6</sub> מתבצע <span class="m">R[rc] + 1</span> פעמים: R[rc] חיבורים, ועוד פעם אחת שבה n = 0 והפקודה מסתיימת.
+<div class="eq">N<sub>2-Bus</sub> = 3 (Fetch) + 3 (T<sub>3</sub>–T<sub>5</sub>) + (R[rc] + 1) = 7 + R[rc]</div></div>
+
+<h3>א. 3-Bus <span class="slide">ת7 עמ' 5</span></h3>
+<table class="rtn-t" style="width:100%">
+<tr><th>צעד</th><th>RTN קונקרטי</th><th>קווי בקרה</th></tr>
+<tr><td>T<sub>0</sub>–T<sub>1</sub></td><td>Fetch</td><td>Fetch</td></tr>
+<tr><td>T<sub>2</sub></td><td class="ltr">n ← R[rc] : R[ra] ← 0</td><td><span class="chip c-sel">GBc</span><span class="chip c-out">RBout</span><span class="chip c-ctl">Ld</span><span class="chip c-out">BAout</span><span class="chip c-op">AND</span><span class="chip c-sel">Sa</span><span class="chip c-in">Rin</span></td></tr>
+<tr><td>T<sub>3</sub></td><td class="ltr">mult := ¬(n=0) → (R[ra] ← R[ra] + R[rb] : n ← n − 1 : mult);<br>(n=0) → (end)</td><td class="ltr">¬(n=0) → (GAa, RAout, GBb, RBout, ADD, Sa, Rin, Decr, Goto3);<br>(n=0) → (end)</td></tr>
+</table>
+<div class="step"><div class="sh"><span class="tn">T<sub>2</sub></span><span class="rtn">n ← R[rc] : R[ra] ← 0</span></div>
+<div class="what">ה-B-Bus מעביר את R[rc] גם ל-<b>מונה n</b> (Ld) וגם לכניסה B של ה-ALU. ה-A-Bus מעביר 0 (BA<sub>out</sub>). ה-ALU מחשב <span class="m">0 ∧ R[rc] = 0</span> (AND), והתוצאה נכתבת ל-R[ra] דרך ה-C-Bus.<br>
+<b>למה זה בטוח גם אם ra = rc?</b> R[rc] נקרא לפני שהכתיבה ל-R[ra] מתבצעת (בסוף המחזור), ולכן אין בעיה גם אם ra = rc <span class="slide">ת7 עמ' 5</span>.
+<span class="rem">קריאה = במהלך המחזור, כתיבה = בסוף המחזור</span></div></div>
+<div class="box intu"><b class="t">למה AND ולא C=B?</b>
+ה-ALU מקבל שתי כניסות: A = 0 (מ-BA<sub>out</sub>) ו-B = R[rc]. רוצים שהתוצאה תהיה 0. <span class="m">0 ∧ X = 0</span> לכל X, ולכן AND נותן 0 בלי קשר למה שיש ב-B-Bus. (C=B היה מעביר את R[rc], וזה לא מה שאנחנו רוצים.)</div>
+<div class="step"><div class="sh"><span class="tn">T<sub>3</sub></span><span class="rtn">R[ra] ← R[ra] + R[rb] : n ← n − 1</span></div>
+<div class="what">R[ra] יוצא ל-A-Bus, R[rb] יוצא ל-B-Bus, ה-ALU מחבר, והתוצאה חוזרת ב-C-Bus ל-R[ra]. אין צורך באוגר A: שני האופרנדים מגיעים באותו מחזור.<br>
+הלולאה נמצאת עכשיו ב-T<sub>3</sub> (ולא ב-T<sub>6</sub>), ולכן <b>דרוש אות בקרה חדש Goto3</b>, שטוען למונה הצעדים את הערך 3 (כמו goto7 בתרגול 6) <span class="slide">ת7 עמ' 5</span>.</div></div>
+
+<div class="box mine"><b class="t">נקודה עדינה ששווה לשים לב אליה: מה קורה אם ra = rb ב-3-Bus?</b>
+ב-2-Bus הפתרון שומר את R[rb] באוגר A <b>לפני</b> שמאפסים את R[ra], ולכן גם אם ra = rb הכפל נכון.
+בפתרון ה-3-Bus, R[rb] נקרא מחדש בכל סיבוב של T<sub>3</sub>, <b>אחרי</b> ש-R[ra] כבר אופס ב-T<sub>2</sub>. אם ra = rb, אז R[rb] = 0 בכל סיבוב והתוצאה תהיה 0. רון מבטיח רק את המקרה ra = rc, ולכן אם במבחן מבקשים פתרון שעובד לכל ra, rb, rc, כדאי לציין את ההנחה ra ≠ rb.</div>
+
+<div class="ans"><b class="t">ספירת מחזורים ב-3-Bus <span class="slide">ת7 עמ' 5</span></b>
+<div class="eq">N<sub>3-Bus</sub> = 2 (Fetch) + 1 (T<sub>2</sub>) + (R[rc] + 1) = 4 + R[rc]</div></div>
+
+<h3>ב. חישוב ה-Speedup <span class="slide">ת7 עמ' 5</span></h3>
+<div class="remb"><b class="t">שתי הנוסחאות שצריך כאן</b>
+<span class="m">T = N · τ</span> &nbsp;&nbsp;·&nbsp;&nbsp; <span class="m">Speedup(%) = (T<sub>old</sub> − T<sub>new</sub>) / T<sub>new</sub> · 100</span>. כאן old = 2-Bus ו-new = 3-Bus.</div>
+<div class="rules">
+<div class="rule"><div class="rn">1</div><div><b>זמני הביצוע.</b> נסמן <span class="m">τ = τ<sub>2-Bus</sub></span>:
+<div class="eq">T<sub>2-Bus</sub> = (7 + R[rc]) · τ,&nbsp;&nbsp;&nbsp;&nbsp; T<sub>3-Bus</sub> = (4 + R[rc]) · 1.5τ</div></div></div>
+<div class="rule"><div class="rn">2</div><div><b>מציבים בנוסחה.</b> ה-τ מצטמצם:
+<div class="eq">Speedup(%) = [(7 + R[rc]) − 1.5(4 + R[rc])] / [1.5(4 + R[rc])] · 100 = (1 − 0.5·R[rc]) / (6 + 1.5·R[rc]) · 100</div></div></div>
+<div class="rule"><div class="rn">3</div><div><b>התשובה תלויה ב-R[rc]</b>, כי מספר המחזורים תלוי בו. מציבים כמה ערכים:</div></div>
+</div>
+<table style="margin:auto">
+<tr><th>R[rc]</th><td>0</td><td>1</td><td>2</td><td>10</td><td>30</td></tr>
+<tr><th>Speedup</th><td>16.7%</td><td>6.7%</td><td>0%</td><td>−19%</td><td>−27.5%</td></tr>
+</table>
+<div class="box mine"><b class="t">בדיקה של שורה אחת, כדי לראות מאיפה המספרים מגיעים</b>
+R[rc] = 10: <span class="m">T<sub>2-Bus</sub> = 17τ</span>, <span class="m">T<sub>3-Bus</sub> = 14 · 1.5τ = 21τ</span>, ולכן <span class="m">(17 − 21)/21 = −0.19 → −19%</span>.</div>
+
+<div class="fig">
+<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="13">
+<line x1="60" y1="20" x2="60" y2="235" stroke="#999"/>
+<line x1="60" y1="110" x2="580" y2="110" stroke="#333"/>
+<text x="52" y="114" text-anchor="end">0%</text>
+<text x="52" y="54" text-anchor="end">+20%</text><line x1="56" y1="50" x2="580" y2="50" stroke="#eee"/>
+<text x="52" y="174" text-anchor="end">−20%</text><line x1="56" y1="170" x2="580" y2="170" stroke="#eee"/>
+<text x="52" y="234" text-anchor="end">−40%</text><line x1="56" y1="230" x2="580" y2="230" stroke="#eee"/>
+<line x1="60" y1="210" x2="580" y2="210" stroke="#c92a2a" stroke-dasharray="6 4"/>
+<text x="575" y="205" text-anchor="end" fill="#c92a2a" font-size="12">גבול: −33.3%</text>
+<g>
+<rect x="90" y="60" width="40" height="50" fill="#2b8a3e"/><text x="110" y="54" text-anchor="middle">16.7%</text><text x="110" y="128" text-anchor="middle">0</text>
+<rect x="160" y="90" width="40" height="20" fill="#2b8a3e"/><text x="180" y="84" text-anchor="middle">6.7%</text><text x="180" y="128" text-anchor="middle">1</text>
+<rect x="230" y="109" width="40" height="2" fill="#555"/><text x="250" y="102" text-anchor="middle">0%</text><text x="250" y="128" text-anchor="middle">2</text>
+<rect x="300" y="110" width="40" height="14" fill="#c92a2a"/><text x="320" y="140" text-anchor="middle">−4.8%</text><text x="320" y="102" text-anchor="middle">3</text>
+<rect x="370" y="110" width="40" height="57" fill="#c92a2a"/><text x="390" y="182" text-anchor="middle">−19%</text><text x="390" y="102" text-anchor="middle">10</text>
+<rect x="440" y="110" width="40" height="82" fill="#c92a2a"/><text x="460" y="207" text-anchor="middle" fill="#fff">−27.5%</text><text x="460" y="102" text-anchor="middle">30</text>
+</g>
+<text x="320" y="255" text-anchor="middle" fill="#555">R[rc]</text>
+</svg>
+<div class="cap">איור א4 (השלמה שלי, לפי הטבלה של רון): ה-Speedup כפונקציה של R[rc]. הערך R[rc] = 3 והגבול −33.3% חישבתי בעצמי.</div>
+</div>
+<div class="box intu"><b class="t">ההסבר של רון: למה 3-Bus מפסיד כשהלולאה ארוכה? <span class="slide">ת7 עמ' 5</span></b>
+כבר מ-<span class="m">R[rc] &gt; 2</span> ה-3-Bus <b>איטי יותר</b>. כל חזרה של הלולאה לוקחת צעד אחד בשתי הארכיטקטורות (ב-2-Bus האופרנד R[rb] כבר מחכה באוגר A), ולכן ה-3-Bus חוסך רק 3 צעדים ב-Fetch ובאתחול, בעוד שכל צעד שלו ארוך פי 1.5.</div>
+<div class="box mine"><b class="t">מאיפה מגיע הגבול −33.3%?</b>
+כש-R[rc] גדול מאוד, הקבועים 7 ו-4 זניחים, ונשאר <span class="m">T<sub>2</sub>/T<sub>3</sub> → R·τ / (R·1.5τ) = 1/1.5</span>. אז <span class="m">Speedup → 1/1.5 − 1 = −33.3%</span>. כלומר, בלולאות ארוכות המחיר הוא פשוט היחס בין אורכי המחזור. נקודת האיזון (0%) היא כש-<span class="m">1 − 0.5·R[rc] = 0</span>, כלומר R[rc] = 2.</div>
+
+<h2 id="s7">6. סיכום תרגול 7 – מה חייבים לזכור למבחן <span class="slide">ת7 עמ' 6</span></h2>
+<div class="rules">
+<div class="rule"><div class="rn">1</div><div><b>2-Bus:</b> אוגרים יוצאים ל-B-Bus ונכתבים מה-A-Bus. מעבר בלי חישוב דרך C=B. אין אוגר C, ויש את קווי הבחירה Sr<sub>a</sub>, Sr<sub>b</sub>, Sr<sub>c</sub> לכתיבה. Fetch = 3 צעדים, פעולה על 2 אופרנדים = 2 צעדים.</div></div>
+<div class="rule"><div class="rn">2</div><div><b>3-Bus:</b> שני אוגרים יוצאים (A-Bus, B-Bus) ואחד נכתב (C-Bus) באותו צעד. אין אוגרי עזר. קריאה מהזיכרון באותו צעד שבו טוענים את MA. Fetch = 2 צעדים, פעולה על 2 אופרנדים = צעד אחד.</div></div>
+<div class="rule"><div class="rn">3</div><div><b>לולאה:</b> הצעד עם Goto מתבצע פעם אחת יותר ממספר החזרות (הפעם האחרונה עם n = 0). אם הלולאה לא ב-T<sub>6</sub>, צריך אות Goto חדש.</div></div>
+<div class="rule"><div class="rn">4</div><div><b>Speedup:</b> תמיד לכפול את מספר המחזורים במשך המחזור. פחות מחזורים לא אומר בהכרח ביצוע מהיר יותר.</div></div>
+</div>
+
+<!-- ===================================================== PART B ===================================================== -->
+<div class="part" id="p8">חלק ב – תרגול 8: מחברים</div>
+<p>בתרגול הזה: ייצוג מספרים מסומנים בשיטת המשלים ל-b, חיבור וחיסור בשיטה זו; מחבר Full Adder לספרה אחת ומחבר/מחסר טורי (גלי) של m ספרות; ומחבר Carry Look Ahead (CLA) והמבנה ההיררכי שלו <span class="slide">ת8 עמ' 1</span>.</p>
+
+<h2 id="f8">טבלת נוסחאות ומושגים – תרגול 8</h2>
+<table class="ft">
+<tr><th>נושא</th><th>נוסחה</th><th>הערה</th></tr>
+<tr><td>טווח במשלים ל-b (n ספרות)</td><td>−⌊bⁿ/2⌋ ≤ x &lt; bⁿ/2</td><td><span class="slide">ת8 עמ' 1</span></td></tr>
+<tr><td>ייצוג x ≥ 0</td><td>x</td><td>המילים 0 עד ⌊(bⁿ−1)/2⌋</td></tr>
+<tr><td>ייצוג x &lt; 0</td><td>bⁿ − |x|</td><td>המילים שמעל, עד bⁿ−1</td></tr>
+<tr><td>חיבור במשלים</td><td>(X + Y) mod bⁿ</td><td>משמיטים את הנשא העליון</td></tr>
+<tr><td>חיסור</td><td>X − Y = X + (−Y)</td><td>ב-b=2: הופכים כל סיבית של Y ומוסיפים 1</td></tr>
+<tr><td>FA בבסיס b</td><td>S = (A+B+C<sub>in</sub>) mod b,&nbsp; C<sub>out</sub> = (A+B+C<sub>in</sub>) div b</td><td>C<sub>in</sub>, C<sub>out</sub> ∈ {0,1} <span class="slide">ת8 עמ' 2</span></td></tr>
+<tr><td>FA בינארי</td><td>S = A⊕B⊕C<sub>in</sub>,&nbsp; C<sub>out</sub> = AB + (A⊕B)C<sub>in</sub></td><td>ΔT<sub>FA</sub> = 2Δ</td></tr>
+<tr><td>מחבר/מחסר טורי, FA סגור</td><td>T = Δ + 2Δ·m = (2m+1)Δ</td><td><span class="slide">ת8 עמ' 3</span></td></tr>
+<tr><td>מחבר/מחסר טורי, FA בשערים</td><td>T = 3Δ + (m−1)Δ = (m+2)Δ</td><td>XOR = Δ, AND/OR = 0.5Δ</td></tr>
+<tr><td>Generate / Propagate</td><td>G<sub>j</sub> = x<sub>j</sub>·y<sub>j</sub>,&nbsp; P<sub>j</sub> = x<sub>j</sub>⊕y<sub>j</sub></td><td><span class="slide">ת8 עמ' 5</span></td></tr>
+<tr><td>נשא</td><td>c<sub>j+1</sub> = G<sub>j</sub> + P<sub>j</sub>c<sub>j</sub></td><td></td></tr>
+<tr><td>CLA של 4 סיביות</td><td>T = 1Δ + 2Δ + 2Δ = 5Δ</td><td>P,G → נשאים → FA <span class="slide">ת8 עמ' 7</span></td></tr>
+<tr><td>קבוצה (עלייה)</td><td>G = G<sub>L</sub> + P<sub>L</sub>G<sub>R</sub>,&nbsp; P = P<sub>L</sub>P<sub>R</sub></td><td><span class="slide">ת8 עמ' 8</span></td></tr>
+<tr><td>נשאים לבנים (ירידה)</td><td>c<sub>R</sub> = c,&nbsp; c<sub>L</sub> = G<sub>R</sub> + P<sub>R</sub>c</td><td></td></tr>
+<tr><td>CLA היררכי</td><td>T = (1 + 4·log<sub>k</sub> m)Δ</td><td>L = log<sub>k</sub> m רמות <span class="slide">ת8 עמ' 7</span></td></tr>
+<tr><td>זמן יציאה של יחידה</td><td>t(מוצא) = max(t(כניסות)) + 2Δ</td><td>סכום של מכפלות = AND ואז OR <span class="slide">ת8 עמ' 9</span></td></tr>
+</table>
+
+<!-- complement -->
+<h2 id="comp">1. ייצוג מספר מסומן בשיטת המשלים ל-b <span class="slide">ת8 עמ' 1</span></h2>
+<div class="remb"><b class="t">מה זה "מילה" של n ספרות בבסיס b</b>
+יש בדיוק <span class="m">bⁿ</span> מילים שונות: 0, 1, …, bⁿ−1. למשל n=4, b=2: 16 מילים 0000 עד 1111. בשיטת המשלים מחלקים את המילים האלה לחצי "חיובי" ולחצי "שלילי".</div>
+<div class="box def"><b class="t">ההגדרה</b>
+טווח המספרים שאפשר לייצג:
+<div class="eq">−⌊bⁿ/2⌋ ≤ x &lt; bⁿ/2</div>
+<table style="margin:auto">
+<tr><th>המספר x</th><th>הייצוג בשיטת המשלים ל-b</th></tr>
+<tr><td class="ltr">0 ≤ x &lt; bⁿ/2</td><td class="ltr">x</td></tr>
+<tr><td class="ltr">−bⁿ/2 ≤ x &lt; 0</td><td class="ltr">bⁿ − |x|</td></tr>
+</table>
+כלומר המילים מ-0 עד <span class="m">P<sub>2</sub> = ⌊(bⁿ−1)/2⌋</span> מייצגות את המספרים האי-שליליים, והמילים שמעליהן, עד <span class="m">P<sub>3</sub> = bⁿ − 1</span>, מייצגות את השליליים.</div>
+
+<div class="fig">
+<svg viewBox="0 0 700 150" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="12">
+<g>
+<!-- 16 cells -->
+<g fill="#d3f9d8" stroke="#2b8a3e">
+<rect x="20" y="40" width="40" height="40"/><rect x="60" y="40" width="40" height="40"/><rect x="100" y="40" width="40" height="40"/><rect x="140" y="40" width="40" height="40"/>
+<rect x="180" y="40" width="40" height="40"/><rect x="220" y="40" width="40" height="40"/><rect x="260" y="40" width="40" height="40"/><rect x="300" y="40" width="40" height="40"/></g>
+<g fill="#ffe3e3" stroke="#c92a2a">
+<rect x="340" y="40" width="40" height="40"/><rect x="380" y="40" width="40" height="40"/><rect x="420" y="40" width="40" height="40"/><rect x="460" y="40" width="40" height="40"/>
+<rect x="500" y="40" width="40" height="40"/><rect x="540" y="40" width="40" height="40"/><rect x="580" y="40" width="40" height="40"/><rect x="620" y="40" width="40" height="40"/></g>
+<g text-anchor="middle" font-family="Consolas,monospace" font-size="10">
+<text x="40" y="32">0000</text><text x="80" y="32">0001</text><text x="120" y="32">0010</text><text x="160" y="32">0011</text><text x="200" y="32">0100</text><text x="240" y="32">0101</text><text x="280" y="32">0110</text><text x="320" y="32">0111</text>
+<text x="360" y="32">1000</text><text x="400" y="32">1001</text><text x="440" y="32">1010</text><text x="480" y="32">1011</text><text x="520" y="32">1100</text><text x="560" y="32">1101</text><text x="600" y="32">1110</text><text x="640" y="32">1111</text></g>
+<g text-anchor="middle" font-size="15" font-weight="700">
+<text x="40" y="66">0</text><text x="80" y="66">1</text><text x="120" y="66">2</text><text x="160" y="66">3</text><text x="200" y="66">4</text><text x="240" y="66">5</text><text x="280" y="66">6</text><text x="320" y="66">7</text>
+<text x="360" y="66">−8</text><text x="400" y="66">−7</text><text x="440" y="66">−6</text><text x="480" y="66">−5</text><text x="520" y="66">−4</text><text x="560" y="66">−3</text><text x="600" y="66">−2</text><text x="640" y="66">−1</text></g>
+<g text-anchor="middle" font-size="11" fill="#555">
+<text x="180" y="97">ערך המילה = המספר עצמו</text>
+<text x="360" y="97">8</text><text x="400" y="97">9</text><text x="440" y="97">10</text><text x="480" y="97">11</text><text x="520" y="97">12</text><text x="560" y="97">13</text><text x="600" y="97">14</text><text x="640" y="97">15</text></g>
+<text x="180" y="125" text-anchor="middle" fill="#2b8a3e" font-size="13">MSB = 0 → אי-שלילי (P₁=0 … P₂=7)</text>
+<text x="500" y="125" text-anchor="middle" fill="#c92a2a" font-size="13">MSB = 1 → שלילי: ערך המילה = 16 − |x|</text>
+</g>
+</svg>
+<div class="cap">איור ב1 (השלמה שלי, לפי דוגמה 2 של רון): כל 16 המילים של n=4, b=2. השורה העליונה = המילה, באמצע = המספר שהיא מייצגת, למטה = ערך המילה כמספר לא מסומן.</div>
+</div>
+
+<h3>דוגמה 1: משלים ל-9, n = 3 <span class="slide">ת8 עמ' 1</span></h3>
+<div class="rules">
+<div class="rule"><div class="rn">1</div><div><b>הטווח:</b> <span class="m">−⌊9³/2⌋ ≤ x &lt; 9³/2 = 364.5</span>, ולכן <span class="m">−364 ≤ x ≤ 364</span>.</div></div>
+<div class="rule"><div class="rn">2</div><div><b>נקודות החלוקה:</b> <span class="m">P<sub>1</sub> = 0</span>, <span class="m">P<sub>2</sub> = ⌊(9³−1)/2⌋ = 364<sub>10</sub> = 444<sub>9</sub></span>, <span class="m">P<sub>3</sub> = 9³ − 1 = 728<sub>10</sub> = 888<sub>9</sub></span>.</div></div>
+<div class="rule"><div class="rn">3</div><div><b>ייצוגים:</b> <span class="m">+364<sub>10</sub> = 444<sub>9</sub></span>. <span class="m">−364<sub>10</sub> → 9³ − 364 = 365<sub>10</sub> = 445<sub>9</sub></span>.
+<span class="rem">בדיקת המרה: 4·81 + 4·9 + 5 = 365 ✓</span></div></div>
+</div>
+<div class="box intu"><b class="t">אינטואיציה: למה bⁿ − |x|?</b>
+חיבור של מילים בגודל n ספרות הוא תמיד <b>mod bⁿ</b> (הנשא העליון "נופל"). לכן <span class="m">bⁿ − |x|</span> מתנהג בדיוק כמו <span class="m">−|x|</span>: אם נחבר אותו ל-|x| נקבל bⁿ, שהוא 0 אחרי ה-mod. זה כמו שעון: 11 שעות קדימה זה כמו שעה אחת אחורה בשעון של 12.</div>
+
+<h3>דוגמה 2: משלים ל-2, n = 4 <span class="slide">ת8 עמ' 1</span></h3>
+<ul>
+<li>הטווח: <span class="m">−2⁴/2 ≤ x &lt; 2⁴/2</span>, כלומר <span class="m">−8 ≤ x ≤ 7</span>.</li>
+<li><span class="m">P<sub>1</sub> = 0</span>, <span class="m">P<sub>2</sub> = ⌊(2⁴−1)/2⌋ = 7<sub>10</sub> = 0111<sub>2</sub></span>, <span class="m">P<sub>3</sub> = 2⁴ − 1 = 15<sub>10</sub> = 1111<sub>2</sub></span>.</li>
+<li><span class="m">7<sub>10</sub> = 0111<sub>2</sub></span>, <span class="m">−8<sub>10</sub> → 2⁴ − 8 = 8<sub>10</sub> = 1000<sub>2</sub></span>, <span class="m">−6<sub>10</sub> → 2⁴ − 6 = 10<sub>10</sub> = 1010<sub>2</sub></span>.</li>
+</ul>
+<div class="box warn"><b class="t">הערה של רון</b>
+במקרה הבינארי (b=2) סיבית ה-MSB היא סיבית הסימן: 0 = מספר חיובי (או 0), 1 = מספר שלילי <span class="slide">ת8 עמ' 1</span>.</div>
+<div class="box mine"><b class="t">קיצור דרך לחישוב bⁿ − |x| (משמש בדרך 2 של דוגמה 5)</b>
+<span class="m">bⁿ − |x| = [(bⁿ − 1) − |x|] + 1</span>. המספר <span class="m">bⁿ − 1</span> הוא "כל הספרות b−1" (888 בבסיס 9, 1111 בבסיס 2), ולכן החיסור ממנו נעשה ספרה-ספרה בלי לווים. כלומר: <b>להחליף כל ספרה d ב-(b−1−d), ואז להוסיף 1</b>. בבסיס 2 זה "להפוך את כל הסיביות ולהוסיף 1".<br>
+דוגמה: −6 ב-n=4, b=2: 6 = 0110 → הופכים: 1001 → +1: 1010 ✓.</div>
+
+<!-- FA -->
+<h2 id="fa">2. מחבר Full Adder לספרה אחת <span class="slide">ת8 עמ' 2</span></h2>
+<p>מחבר FA מחבר שתי ספרות A, B ונשא נכנס C<sub>in</sub>, ומוציא ספרת סכום S ונשא יוצא C<sub>out</sub>:</p>
+<table style="margin:auto">
+<tr><th>בסיס b כללי</th><th>בסיס 2</th></tr>
+<tr><td class="ltr">S = (A + B + C<sub>in</sub>) mod b</td><td class="ltr">S = A ⊕ B ⊕ C<sub>in</sub></td></tr>
+<tr><td class="ltr">C<sub>out</sub> = (A + B + C<sub>in</sub>) div b</td><td class="ltr">C<sub>out</sub> = AB + (A ⊕ B) C<sub>in</sub></td></tr>
+<tr><td colspan="2" class="ltr">0 ≤ A, B, S ≤ b − 1,&nbsp;&nbsp; 0 ≤ C<sub>in</sub>, C<sub>out</sub> ≤ 1</td></tr>
+</table>
+<div class="box intu"><b class="t">למה הנשא תמיד 0 או 1, בכל בסיס?</b>
+המקרה הגדול ביותר: <span class="m">(b−1) + (b−1) + 1 = 2b − 1</span>, וזה פחות מ-2b, ולכן <span class="m">div b</span> הוא לכל היותר 1. למשל בבסיס 9: <span class="m">8 + 8 + 1 = 17 = 18<sub>9</sub></span> → נשא 1, ספרה 8 <span class="slide">ת8 עמ' 4</span>.</div>
+<div class="box intu"><b class="t">איך לקרוא את C<sub>out</sub> = AB + (A⊕B)C<sub>in</sub> במילים</b>
+יש נשא יוצא אם (1) <b>שתי</b> הסיביות הן 1 – אז נוצר נשא בכל מקרה (AB), <b>או</b> (2) בדיוק אחת מהן 1 (A⊕B) והגיע נשא מלמטה – אז הנשא "עובר הלאה". זה בדיוק הרעיון של G ו-P שנראה ב-CLA.</div>
+
+<div class="fig">
+<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="14">
+<defs><marker id="ah3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="20" y="44">A</text><text x="20" y="74">B</text><text x="20" y="184">C<tspan font-size="10" dy="3">in</tspan></text>
+<line x1="35" y1="40" x2="150" y2="40" stroke="#333"/><line x1="35" y1="70" x2="150" y2="70" stroke="#333"/>
+<!-- XOR1 -->
+<path d="M145,30 Q170,55 145,80 Q200,80 225,55 Q200,30 145,30 z" fill="#e7f5ff" stroke="#1c7ed6"/>
+<path d="M138,30 Q163,55 138,80" fill="none" stroke="#1c7ed6"/>
+<text x="185" y="60" text-anchor="middle" font-size="11">XOR</text>
+<text x="190" y="22" fill="#c92a2a" font-size="12">1Δ</text>
+<line x1="225" y1="55" x2="330" y2="55" stroke="#333"/>
+<!-- XOR2 -->
+<line x1="290" y1="55" x2="290" y2="110" stroke="#333"/>
+<line x1="35" y1="180" x2="300" y2="180" stroke="#333"/>
+<line x1="300" y1="180" x2="300" y2="75" stroke="#333"/><line x1="300" y1="75" x2="335" y2="75" stroke="#333"/>
+<path d="M335,40 Q360,62 335,85 Q390,85 415,62 Q390,40 335,40 z" fill="#e7f5ff" stroke="#1c7ed6"/>
+<path d="M328,40 Q353,62 328,85" fill="none" stroke="#1c7ed6"/>
+<text x="375" y="67" text-anchor="middle" font-size="11">XOR</text>
+<text x="380" y="32" fill="#c92a2a" font-size="12">1Δ</text>
+<line x1="415" y1="62" x2="600" y2="62" stroke="#333" marker-end="url(#ah3)"/><text x="610" y="67">S</text>
+<!-- AND1: (A⊕B)Cin -->
+<line x1="290" y1="110" x2="340" y2="110" stroke="#333"/><line x1="300" y1="140" x2="340" y2="140" stroke="#333"/><line x1="300" y1="140" x2="300" y2="180" stroke="#333"/>
+<path d="M340,98 L370,98 A27,27 0 0 1 370,152 L340,152 z" fill="#ebfbee" stroke="#2b8a3e"/>
+<text x="362" y="130" text-anchor="middle" font-size="11">AND</text>
+<text x="370" y="168" fill="#c92a2a" font-size="12">0.5Δ</text>
+<!-- AND2: AB -->
+<line x1="60" y1="40" x2="60" y2="205" stroke="#333"/><line x1="60" y1="205" x2="340" y2="205" stroke="#333"/>
+<line x1="80" y1="70" x2="80" y2="225" stroke="#333"/><line x1="80" y1="225" x2="340" y2="225" stroke="#333"/>
+<circle cx="60" cy="40" r="3"/><circle cx="80" cy="70" r="3"/><circle cx="290" cy="55" r="3"/><circle cx="300" cy="180" r="3"/>
+<path d="M340,195 L370,195 A20,20 0 0 1 370,235 L340,235 z" fill="#ebfbee" stroke="#2b8a3e"/>
+<text x="360" y="219" text-anchor="middle" font-size="11">AND</text>
+<text x="395" y="240" fill="#c92a2a" font-size="12">0.5Δ</text>
+<!-- OR -->
+<line x1="397" y1="125" x2="450" y2="125" stroke="#333"/><line x1="450" y1="125" x2="450" y2="160" stroke="#333"/><line x1="450" y1="160" x2="475" y2="160" stroke="#333"/>
+<line x1="390" y1="215" x2="450" y2="215" stroke="#333"/><line x1="450" y1="215" x2="450" y2="185" stroke="#333"/><line x1="450" y1="185" x2="475" y2="185" stroke="#333"/>
+<path d="M468,150 Q490,172 468,195 Q520,195 545,172 Q520,150 468,150 z" fill="#fff9db" stroke="#f08c00"/>
+<text x="505" y="177" text-anchor="middle" font-size="11">OR</text>
+<text x="510" y="143" fill="#c92a2a" font-size="12">0.5Δ</text>
+<line x1="545" y1="172" x2="600" y2="172" stroke="#333" marker-end="url(#ah3)"/><text x="605" y="177">C<tspan font-size="10" dy="3">out</tspan></text>
+</svg>
+<div class="cap">איור ב2: מימוש FA בינארי בשערים, לפי איור 1 של רון <span class="slide">ת8 עמ' 2</span>. השהיית XOR = 1Δ, השהיית AND, OR = 0.5Δ.</div>
+</div>
+<div class="ans"><b class="t">השהיית ה-FA <span class="slide">ת8 עמ' 2</span></b>
+S עובר דרך שני שערי XOR: <span class="m">1Δ + 1Δ = 2Δ</span>. C<sub>out</sub> עובר דרך XOR, AND ו-OR: <span class="m">1 + 0.5 + 0.5 = 2Δ</span>. לכן <span class="m">ΔT<sub>FA</sub> = 2Δ</span>.</div>
+
+<!-- ripple -->
+<h2 id="ripple">3. מחבר/מחסר טורי באורך m ספרות <span class="slide">ת8 עמ' 2–4</span></h2>
+<div class="fig">
+<svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="14">
+<defs><marker id="ah4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<line x1="80" y1="70" x2="600" y2="70" stroke="#c92a2a" stroke-width="2"/>
+<text x="605" y="66" fill="#c92a2a" font-size="12">subtract</text><text x="605" y="80" fill="#c92a2a" font-size="12">control</text>
+<line x1="590" y1="70" x2="590" y2="160" stroke="#c92a2a" stroke-width="2"/><line x1="590" y1="160" x2="574" y2="160" stroke="#c92a2a" stroke-width="2" marker-end="url(#ah4)"/>
+<text x="585" y="185" fill="#c92a2a" font-size="12">C₀</text>
+<!-- 4 columns at x = 110, 240, 370, 500 -->
+<g>
+<text x="100" y="25">X₃</text><text x="130" y="25">Y₃</text>
+<line x1="105" y1="32" x2="105" y2="136" stroke="#333" marker-end="url(#ah4)"/>
+<line x1="135" y1="32" x2="135" y2="76" stroke="#333"/><circle cx="135" cy="88" r="10" fill="#fff" stroke="#c92a2a"/><text x="135" y="93" text-anchor="middle" fill="#c92a2a">⊕</text>
+<line x1="135" y1="70" x2="145" y2="70" stroke="#c92a2a"/>
+<line x1="135" y1="98" x2="135" y2="136" stroke="#333" marker-end="url(#ah4)"/>
+<rect x="90" y="140" width="64" height="44" fill="#eef1f7" stroke="#333"/><text x="122" y="167" text-anchor="middle">FA</text>
+<line x1="122" y1="184" x2="122" y2="214" stroke="#333" marker-end="url(#ah4)"/><text x="115" y="235">S₃</text>
+<line x1="90" y1="162" x2="50" y2="162" stroke="#333" marker-end="url(#ah4)"/><text x="18" y="167">C₄</text>
+</g>
+<g>
+<text x="230" y="25">X₂</text><text x="260" y="25">Y₂</text>
+<line x1="235" y1="32" x2="235" y2="136" stroke="#333" marker-end="url(#ah4)"/>
+<line x1="265" y1="32" x2="265" y2="76" stroke="#333"/><circle cx="265" cy="88" r="10" fill="#fff" stroke="#c92a2a"/><text x="265" y="93" text-anchor="middle" fill="#c92a2a">⊕</text>
+<line x1="265" y1="98" x2="265" y2="136" stroke="#333" marker-end="url(#ah4)"/>
+<rect x="220" y="140" width="64" height="44" fill="#eef1f7" stroke="#333"/><text x="252" y="167" text-anchor="middle">FA</text>
+<line x1="252" y1="184" x2="252" y2="214" stroke="#333" marker-end="url(#ah4)"/><text x="245" y="235">S₂</text>
+<line x1="220" y1="162" x2="158" y2="162" stroke="#333" marker-end="url(#ah4)"/><text x="182" y="155" font-size="12">C₃</text>
+</g>
+<g>
+<text x="360" y="25">X₁</text><text x="390" y="25">Y₁</text>
+<line x1="365" y1="32" x2="365" y2="136" stroke="#333" marker-end="url(#ah4)"/>
+<line x1="395" y1="32" x2="395" y2="76" stroke="#333"/><circle cx="395" cy="88" r="10" fill="#fff" stroke="#c92a2a"/><text x="395" y="93" text-anchor="middle" fill="#c92a2a">⊕</text>
+<line x1="395" y1="98" x2="395" y2="136" stroke="#333" marker-end="url(#ah4)"/>
+<rect x="350" y="140" width="64" height="44" fill="#eef1f7" stroke="#333"/><text x="382" y="167" text-anchor="middle">FA</text>
+<line x1="382" y1="184" x2="382" y2="214" stroke="#333" marker-end="url(#ah4)"/><text x="375" y="235">S₁</text>
+<line x1="350" y1="162" x2="288" y2="162" stroke="#333" marker-end="url(#ah4)"/><text x="312" y="155" font-size="12">C₂</text>
+</g>
+<g>
+<text x="490" y="25">X₀</text><text x="520" y="25">Y₀</text>
+<line x1="495" y1="32" x2="495" y2="136" stroke="#333" marker-end="url(#ah4)"/>
+<line x1="525" y1="32" x2="525" y2="76" stroke="#333"/><circle cx="525" cy="88" r="10" fill="#fff" stroke="#c92a2a"/><text x="525" y="93" text-anchor="middle" fill="#c92a2a">⊕</text>
+<line x1="525" y1="98" x2="525" y2="136" stroke="#333" marker-end="url(#ah4)"/>
+<rect x="480" y="140" width="64" height="44" fill="#eef1f7" stroke="#333"/><text x="512" y="167" text-anchor="middle">FA</text>
+<line x1="512" y1="184" x2="512" y2="214" stroke="#333" marker-end="url(#ah4)"/><text x="505" y="235">S₀</text>
+<line x1="480" y1="162" x2="418" y2="162" stroke="#333" marker-end="url(#ah4)"/><text x="442" y="155" font-size="12">C₁</text>
+</g>
+</svg>
+<div class="cap">איור ב3: מחבר/מחסר טורי של 4 סיביות, לפי איור 2 של רון <span class="slide">ת8 עמ' 2</span>. בקו האדום: קו ה-subtract control, שנכנס לשערי ה-XOR וגם ל-C₀.</div>
+</div>
+<ul>
+<li><b>שרשרת של m רכיבי FA:</b> הנשא היוצא מכל ספרה נכנס לספרה שמשמאלה.</li>
+<li><b>חיסור:</b> <span class="m">X − Y = X + (−Y)</span>. כאשר קו ה-subtract control הוא 1, שערי ה-XOR הופכים את כל הסיביות של Y, ו-<span class="m">C<sub>0</sub> = 1</span> מוסיף 1. כך מתקבל המשלים ל-2 של Y. כאשר הקו הוא 0, Y עובר ללא שינוי ו-<span class="m">C<sub>0</sub> = 0</span> <span class="slide">ת8 עמ' 2</span>.
+<span class="rem">X ⊕ 1 = X̄ ,&nbsp; X ⊕ 0 = X</span> <span class="rem">−Y = הופכים סיביות + 1</span></li>
+</ul>
+
+<h3>מה זמן ההשהיה של המחבר/מחסר? <span class="slide">ת8 עמ' 3</span></h3>
+<p>התשובה תלויה ברמת הפירוט שבה מסתכלים על רכיב ה-FA, ולכן בודקים שני מקרים:</p>
+<div class="grid2">
+<div class="box def"><b class="t">א. FA כמודול סגור ("קופסה שחורה")</b>
+לא מסתכלים על המבנה הפנימי. יודעים רק שההשהיה מכל כניסה לכל יציאה היא 2Δ. שער XOR הוא Δ. הנשא עובר טורית דרך m רכיבי FA, אחרי שער XOR אחד בכניסה:
+<div class="eq">T<sub>delay</sub> = Δ + 2Δm = (2m + 1)Δ</div></div>
+<div class="box def"><b class="t">ב. FA ממומש בשערים (כמו באיור ב2)</b>
+XOR = Δ, AND ו-OR = 0.5Δ. הביטוי A⊕B לא תלוי בנשא, ולכן מחושב בכל הדרגות <b>במקביל, כבר בהתחלה</b>. הנשא עצמו עובר בכל דרגה רק דרך AND ו-OR.
+<div class="eq">T<sub>delay</sub> = 3Δ + (m − 1)Δ = (m + 2)Δ</div></div>
+</div>
+<div class="step"><div class="sh"><span class="tn">מקרה ב'</span><span class="rtn">פירוק הזמן</span></div>
+<div class="what">
+<ul>
+<li><b>עד הנשא הראשון:</b> XOR בכניסה (subtract), XOR ב-FA (A⊕B), ואז AND ו-OR: <span class="m">1 + 1 + 0.5 + 0.5 = 3Δ</span>.</li>
+<li><b>בכל אחת מ-m−1 הדרגות הנוספות:</b> רק AND ו-OR, כלומר <span class="m">Δ</span>.</li>
+<li>גם ספרת הסכום העליונה מוכנה באותו זמן: הנשא שנכנס אליה מוכן ב-<span class="m">(m+1)Δ</span>, ועוד שער XOR אחד.</li>
+</ul></div></div>
+
+<div class="fig">
+<svg viewBox="0 0 660 200" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="13">
+<line x1="70" y1="170" x2="640" y2="170" stroke="#999"/>
+<g font-size="11" fill="#666" text-anchor="middle"><text x="70" y="188">0</text><text x="150" y="188">1Δ</text><text x="230" y="188">2Δ</text><text x="310" y="188">3Δ</text><text x="390" y="188">4Δ</text><text x="470" y="188">5Δ</text><text x="550" y="188">6Δ</text></g>
+<text x="60" y="32" text-anchor="end">Y⊕sub</text><rect x="70" y="20" width="80" height="18" fill="#ffd8a8"/>
+<text x="60" y="57" text-anchor="end">A⊕B (כולם)</text><rect x="150" y="45" width="80" height="18" fill="#a5d8ff"/>
+<text x="60" y="82" text-anchor="end">c₁</text><rect x="230" y="70" width="80" height="18" fill="#b2f2bb"/>
+<text x="60" y="107" text-anchor="end">c₂</text><rect x="310" y="95" width="80" height="18" fill="#b2f2bb"/>
+<text x="60" y="132" text-anchor="end">c₃</text><rect x="390" y="120" width="80" height="18" fill="#b2f2bb"/>
+<text x="60" y="157" text-anchor="end">c₄ / S₃</text><rect x="470" y="145" width="80" height="18" fill="#b2f2bb"/>
+<text x="560" y="159" fill="#c92a2a" font-weight="700">= (4+2)Δ = 6Δ</text>
+</svg>
+<div class="cap">איור ב4 (השלמה שלי): ציר זמן של מקרה ב' עבור m = 4. אחרי 3Δ הנשא הראשון מוכן, ומשם כל נשא מוסיף רק Δ. S₃ = c₃ (5Δ) + XOR (Δ) = 6Δ, כמו c₄.</div>
+</div>
+<div class="box intu"><b class="t">למה המקרה השני מהיר יותר? <span class="slide">ת8 עמ' 3</span></b>
+במודול סגור מניחים שכל מעבר של הנשא דרך FA עולה 2Δ. בפועל רק חצי מזה נמצא על המסלול של הנשא, כי את A⊕B מחשבים מראש. יתרון המבנה הוא בפשטותו, אבל ברור שההשהיה גדלה <b>ליניארית</b> עם אורך וקטורי הכניסה m.</div>
+
+<h3>דוגמאות 3–5: חיבור וחיסור במשלים <span class="slide">ת8 עמ' 3</span></h3>
+<div class="remb"><b class="t">המתכון</b>(1) הופכים את החיסור לחיבור: <span class="m">X − Y = X + (−Y)</span>. (2) כותבים את −Y כ-<span class="m">bⁿ − Y</span>. (3) מחברים. (4) משמיטים את הנשא העליון, כלומר לוקחים <span class="m">mod bⁿ</span>.</div>
+<div class="step"><div class="sh"><span class="tn">דוגמה 3</span><span class="rtn">b = 2, n = 4</span></div>
+<div class="eq">1 − 5 = 1 + (−5) = 0001₂ + 1011₂ = 1100₂ = −4₁₀</div>
+<div class="what"><span class="rem">−5 → 16 − 5 = 11 = 1011</span> התוצאה 1100 מתחילה ב-1 → שלילית: <span class="m">16 − 12 = 4</span>, כלומר −4 ✓.</div>
+<div class="eq">7 − 5 = 7 + (−5) = 0111₂ + 1011₂ = <b>1</b>0010₂ → (10010) mod 2⁴ = 0010₂ = 2₁₀</div>
+<div class="what">הנשא היוצא מהסיבית העליונה מושמט (לוקחים את התוצאה mod bⁿ).</div></div>
+<div class="step"><div class="sh"><span class="tn">דוגמה 4</span><span class="rtn">b = 10, n = 3</span></div>
+<div class="eq">75 − 25 = 75 + (−25) = 75 + 975 = <b>1</b>050 → (1050) mod 10³ = 50</div>
+<div class="what"><span class="rem">−25 → 10³ − 25 = 975</span></div></div>
+<div class="step"><div class="sh"><span class="tn">דוגמה 5</span><span class="rtn">b = 9, n = 3: &nbsp;75₁₀ − 25₁₀ = 83₉ − 27₉ = ?</span></div>
+<div class="what"><b>דרך 1 – דרך בסיס 10:</b></div>
+<div class="eq">75 + (9³ − 25) = 75 + 704 = 779₁₀ = <b>1</b>055₉ → (1055) mod 9³ = 55₉ = 50₁₀</div>
+<div class="what"><span class="rem">בדיקה: 1·729 + 0·81 + 5·9 + 5 = 779 ✓ · 5·9 + 5 = 50 ✓</span></div>
+<div class="what"><b>דרך 2 – ישירות בבסיס 9:</b> המשלים של 027₉ הוא <span class="m">888₉ − 027₉ + 1 = 862₉</span>, ומחברים ספרה-ספרה:</div>
+<div class="eq">083₉ + 862₉ = <b>1</b>055₉ → 055₉ = 50₁₀</div></div>
+
+<div class="fig">
+<svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="15">
+<defs><marker id="ah5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<g>
+<rect x="60" y="60" width="70" height="50" fill="#eef1f7" stroke="#333"/><text x="95" y="82" text-anchor="middle">FA</text><text x="95" y="102" text-anchor="middle" font-size="12">b=9</text>
+<rect x="210" y="60" width="70" height="50" fill="#eef1f7" stroke="#333"/><text x="245" y="82" text-anchor="middle">FA</text><text x="245" y="102" text-anchor="middle" font-size="12">b=9</text>
+<rect x="360" y="60" width="70" height="50" fill="#eef1f7" stroke="#333"/><text x="395" y="82" text-anchor="middle">FA</text><text x="395" y="102" text-anchor="middle" font-size="12">b=9</text>
+</g>
+<g font-weight="700" text-anchor="middle">
+<text x="80" y="25" fill="#1f3a68">0</text><text x="110" y="25" fill="#c92a2a">8</text>
+<text x="230" y="25" fill="#1f3a68">8</text><text x="260" y="25" fill="#c92a2a">6</text>
+<text x="380" y="25" fill="#1f3a68">3</text><text x="410" y="25" fill="#c92a2a">2</text></g>
+<g stroke="#333">
+<line x1="80" y1="30" x2="80" y2="56" marker-end="url(#ah5)"/><line x1="110" y1="30" x2="110" y2="56" marker-end="url(#ah5)"/>
+<line x1="230" y1="30" x2="230" y2="56" marker-end="url(#ah5)"/><line x1="260" y1="30" x2="260" y2="56" marker-end="url(#ah5)"/>
+<line x1="380" y1="30" x2="380" y2="56" marker-end="url(#ah5)"/><line x1="410" y1="30" x2="410" y2="56" marker-end="url(#ah5)"/>
+<line x1="470" y1="85" x2="434" y2="85" marker-end="url(#ah5)"/>
+<line x1="360" y1="85" x2="284" y2="85" marker-end="url(#ah5)"/>
+<line x1="210" y1="85" x2="134" y2="85" marker-end="url(#ah5)"/>
+<line x1="60" y1="85" x2="24" y2="85" marker-end="url(#ah5)"/>
+<line x1="95" y1="110" x2="95" y2="140" marker-end="url(#ah5)"/><line x1="245" y1="110" x2="245" y2="140" marker-end="url(#ah5)"/><line x1="395" y1="110" x2="395" y2="140" marker-end="url(#ah5)"/>
+</g>
+<g fill="#7b2cbf" font-weight="700" text-anchor="middle">
+<text x="480" y="90">0</text><text x="322" y="78">0</text><text x="172" y="78">1</text><text x="14" y="90">1</text>
+<text x="95" y="160">0</text><text x="245" y="160">5</text><text x="395" y="160">5</text></g>
+<g font-size="12" fill="#555" text-anchor="middle">
+<text x="395" y="185">3+2+0 = 5</text><text x="245" y="185">8+6+0 = 14 = 15₉</text><text x="95" y="185">0+8+1 = 9 = 10₉</text></g>
+</svg>
+<div class="cap">איור ב5: החיבור 083₉ + 862₉ בשרשרת FA בבסיס 9, לפי איור 3 של רון <span class="slide">ת8 עמ' 4</span>. בשורה התחתונה (השלמה שלי) – החשבון בכל ספרה. הנשא השמאלי (1) מושמט.</div>
+</div>
+
+<!-- Ex 1: 3-number adder -->
+<h2 id="ex81">4. תרגיל 1: מחבר ל-3 מספרים <span class="slide">ת8 עמ' 4–5</span></h2>
+<div class="q"><span class="qh">השאלה (תרגיל 1)</span>
+תכננו מחבר ל-3 מספרים בינאריים ללא סימן, בני n סיביות כל אחד: <span class="m">S = x + y + z</span>. ידוע שמתקיים
+<div class="eq">∀j ∈ {0, …, n−1}:&nbsp;&nbsp; x<sub>j</sub> · y<sub>j</sub> · z<sub>j</sub> = 0</div>
+(כלומר, בשום דרגה שלוש הסיביות לא דולקות יחד).<br>
+א. שרטטו דיאגרמה מלבנית של המחבר.<br>
+ב. תכננו ושרטטו מודול חיבור לדרגה ה-j (ברשותכם רכיבי FA ו-HA) עבור מחבר גלי.</div>
+
+<div class="step"><div class="sh"><span class="tn">סעיף א</span><span class="rtn">כמה סיביות במוצא?</span></div>
+<div class="what">לפי הנתון, בכל דרגה לכל היותר <b>שתיים</b> מהסיביות דולקות. לכן הסכום קטן או שווה ל-<span class="m">(2ⁿ − 1) + (2ⁿ − 1) = 2ⁿ⁺¹ − 2</span>, שנכנס ב-<b>n+1 סיביות</b>.
+<div class="box mine" style="margin:8px 0"><b class="t">למה דווקא כך?</b>
+אם בכל דרגה רק שתיים מהשלוש דולקות, אפשר "להעביר" את כל הסיביות הדולקות לשני מספרים בלבד בלי לשנות את הסכום, וכל אחד מהם הוא לכל היותר 2ⁿ−1. בלי הנתון, הסכום יכול להגיע ל-3(2ⁿ−1), שדורש n+2 סיביות.</div>
+<div class="fig" style="margin:6px 0"><svg viewBox="0 0 260 170" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="14"><defs><marker id="ah6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="80" y="18" text-anchor="middle" font-style="italic">x</text><text x="130" y="18" text-anchor="middle" font-style="italic">y</text><text x="180" y="18" text-anchor="middle" font-style="italic">z</text>
+<g stroke="#333"><line x1="80" y1="24" x2="80" y2="56" marker-end="url(#ah6)"/><line x1="130" y1="24" x2="130" y2="56" marker-end="url(#ah6)"/><line x1="180" y1="24" x2="180" y2="56" marker-end="url(#ah6)"/>
+<line x1="74" y1="44" x2="86" y2="36"/><line x1="124" y1="44" x2="136" y2="36"/><line x1="174" y1="44" x2="186" y2="36"/></g>
+<g font-size="11"><text x="90" y="42">n</text><text x="140" y="42">n</text><text x="190" y="42">n</text></g>
+<rect x="55" y="60" width="150" height="55" fill="#eef1f7" stroke="#333"/><text x="130" y="93" text-anchor="middle">מחבר 3 מספרים</text>
+<line x1="130" y1="115" x2="130" y2="150" stroke="#333" marker-end="url(#ah6)"/><line x1="124" y1="137" x2="136" y2="129" stroke="#333"/><text x="142" y="135" font-size="11">n+1</text>
+<text x="130" y="166" text-anchor="middle" font-style="italic">S</text></svg>
+<div class="cap">איור ב6: דיאגרמה מלבנית, לפי איור 4 של רון <span class="slide">ת8 עמ' 4</span>.</div></div></div></div>
+
+<div class="step"><div class="sh"><span class="tn">סעיף ב</span><span class="rtn">מודול לדרגה j</span></div>
+<div class="what">בכל דרגה מחברים <b>3 סיביות ונשא נכנס</b>, כלומר לכל היותר <span class="m">2 + 1 = 3 = 11₂</span>. לכן מספיק <b>נשא יוצא אחד</b> <span class="slide">ת8 עמ' 4</span>.
+<span class="rem">HA = Half Adder: מחבר 2 סיביות בלי נשא נכנס. S = a⊕b, C = a·b</span>
+<ol>
+<li><b>FA</b> מחבר את <span class="m">y<sub>j</sub>, z<sub>j</sub>, c<sub>j</sub></span> ונותן סיבית סכום s<sub>1</sub> (משקל 2<sup>j</sup>) ונשא k<sub>1</sub> (משקל 2<sup>j+1</sup>):
+<div class="eq">y<sub>j</sub> + z<sub>j</sub> + c<sub>j</sub> = s<sub>1</sub> + 2k<sub>1</sub></div></li>
+<li><b>HA</b> מחבר את s<sub>1</sub> עם x<sub>j</sub>. סיבית הסכום שלו היא כבר S<sub>j</sub>, והנשא שלו הוא k<sub>2</sub> (משקל 2<sup>j+1</sup>):
+<div class="eq">s<sub>1</sub> + x<sub>j</sub> = S<sub>j</sub> + 2k<sub>2</sub></div></li>
+<li><b>HA נוסף</b> מחבר את שני הנשאים k<sub>1</sub>, k<sub>2</sub>, שניהם במשקל 2<sup>j+1</sup>, ולכן סיבית הסכום שלו היא הנשא לדרגה הבאה c<sub>j+1</sub>.</li>
+</ol>
+בסך הכול <span class="slide">ת8 עמ' 5</span>:
+<div class="eq">x<sub>j</sub> + y<sub>j</sub> + z<sub>j</sub> + c<sub>j</sub> = S<sub>j</sub> + 2(k<sub>1</sub> + k<sub>2</sub>) = S<sub>j</sub> + 2c<sub>j+1</sub></div></div>
+<div class="fig" style="margin:6px 0"><svg viewBox="0 0 420 250" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="14"><defs><marker id="ah7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<rect x="110" y="40" width="230" height="160" fill="none" stroke="#999" stroke-dasharray="5 4"/>
+<text x="210" y="18" font-style="italic">xⱼ</text><text x="275" y="18" font-style="italic">yⱼ</text><text x="305" y="18" font-style="italic">zⱼ</text>
+<rect x="260" y="60" width="60" height="40" fill="#eef1f7" stroke="#333"/><text x="290" y="85" text-anchor="middle">FA</text>
+<line x1="280" y1="22" x2="280" y2="56" stroke="#333" marker-end="url(#ah7)"/><line x1="310" y1="22" x2="310" y2="56" stroke="#333" marker-end="url(#ah7)"/>
+<line x1="390" y1="80" x2="324" y2="80" stroke="#333" marker-end="url(#ah7)"/><text x="395" y="85" font-style="italic">cⱼ</text>
+<line x1="290" y1="100" x2="290" y2="120" stroke="#333"/><line x1="290" y1="120" x2="245" y2="120" stroke="#333"/><line x1="245" y1="120" x2="245" y2="141" stroke="#333" marker-end="url(#ah7)"/><text x="298" y="116" font-size="12">s₁</text>
+<line x1="215" y1="22" x2="215" y2="141" stroke="#333" marker-end="url(#ah7)"/>
+<line x1="260" y1="80" x2="150" y2="80" stroke="#333"/><line x1="150" y1="80" x2="150" y2="141" stroke="#333" marker-end="url(#ah7)"/><text x="190" y="74" font-size="12">k₁</text>
+<rect x="200" y="145" width="60" height="35" fill="#eef1f7" stroke="#333"/><text x="230" y="168" text-anchor="middle">HA</text>
+<rect x="125" y="145" width="55" height="35" fill="#eef1f7" stroke="#333"/><text x="152" y="168" text-anchor="middle">HA</text>
+<line x1="200" y1="162" x2="190" y2="162" stroke="#333"/><line x1="190" y1="162" x2="190" y2="135" stroke="#333"/><line x1="190" y1="135" x2="170" y2="135" stroke="#333"/><line x1="170" y1="135" x2="170" y2="141" stroke="#333" marker-end="url(#ah7)"/><text x="178" y="130" font-size="12">k₂</text>
+<line x1="125" y1="162" x2="50" y2="162" stroke="#333" marker-end="url(#ah7)"/><text x="18" y="167" font-style="italic">cⱼ₊₁</text>
+<line x1="230" y1="180" x2="230" y2="225" stroke="#333" marker-end="url(#ah7)"/><text x="225" y="244" font-style="italic">Sⱼ</text>
+<line x1="152" y1="180" x2="152" y2="192" stroke="#333"/><line x1="144" y1="192" x2="160" y2="192" stroke="#333"/><text x="165" y="197" font-size="11">unused</text>
+</svg>
+<div class="cap">איור ב7: מודול החיבור לדרגה j, לפי איור 5 של רון <span class="slide">ת8 עמ' 5</span>.</div></div></div>
+
+<div class="box intu"><b class="t">למה הנשא היוצא של ה-HA השני לא בשימוש? <span class="slide">ת8 עמ' 5</span></b>
+אם <span class="m">k<sub>1</sub> = k<sub>2</sub> = 1</span>, הסכום בדרגה הוא לפחות <span class="m">2k<sub>1</sub> + 2k<sub>2</sub> = 4</span>. אבל הסכום בדרגה הוא לכל היותר 3, ולכן k<sub>1</sub> ו-k<sub>2</sub> אף פעם לא דולקים יחד. הנשא היוצא של ה-HA השני הוא <span class="m">k<sub>1</sub>k<sub>2</sub></span>, ולכן הוא תמיד 0.</div>
+<div class="box warn"><b class="t">הערה של רון</b>
+כיוון ש-<span class="m">k<sub>1</sub>k<sub>2</sub> = 0</span>, שער XOR ושער OR על k<sub>1</sub>, k<sub>2</sub> נותנים אותה תוצאה. לכן אפשר להחליף את ה-HA השני בשער OR בודד: <span class="m">c<sub>j+1</sub> = k<sub>1</sub> + k<sub>2</sub></span> <span class="slide">ת8 עמ' 5</span>.</div>
+<div class="box mine"><b class="t">בדיקה מספרית: x<sub>j</sub>=1, y<sub>j</sub>=1, z<sub>j</sub>=0, c<sub>j</sub>=1</b>
+FA: <span class="m">1 + 0 + 1 = 2</span> → s<sub>1</sub> = 0, k<sub>1</sub> = 1.
+HA: <span class="m">s<sub>1</sub> + x<sub>j</sub> = 0 + 1 = 1</span> → S<sub>j</sub> = 1, k<sub>2</sub> = 0.
+HA שני: <span class="m">k<sub>1</sub> + k<sub>2</sub> = 1</span> → c<sub>j+1</sub> = 1.
+בדיקה: <span class="m">1 + 1 + 0 + 1 = 3 = S<sub>j</sub> + 2c<sub>j+1</sub> = 1 + 2</span> ✓.</div>
+
+<!-- CLA -->
+<h2 id="cla">5. Carry Look Ahead <span class="slide">ת8 עמ' 5–7</span></h2>
+<div class="remb"><b class="t">הבעיה שה-CLA פותר</b>
+במחבר טורי כל נשא מחכה לנשא שלפניו, ולכן ההשהיה גדלה ליניארית ב-m. ב-CLA מנסים <b>לייצר את הנשא מהר יותר</b>, ולבצע את החישובים במקביל.</div>
+<div class="box def"><b class="t">שני פרמטרים חדשים לכל ביט j <span class="slide">ת8 עמ' 5</span></b>
+<ul>
+<li><b>G<sub>j</sub> (Generate)</b> – מקבל 1 כאשר <b>נוצר</b> נשא בחיבור הביטים ה-j: <span class="m">G<sub>j</sub> = x<sub>j</sub> · y<sub>j</sub></span>.</li>
+<li><b>P<sub>j</sub> (Propagate)</b> – מקבל 1 כאשר נשא המוצא של הדרגה <b>שווה לנשא הכניסה</b> שלה (C<sub>in</sub> = C<sub>out</sub>): <span class="m">P<sub>j</sub> = x<sub>j</sub> ⊕ y<sub>j</sub></span>. (ניתן גם להגדיר <span class="m">P<sub>j</sub> = x<sub>j</sub> + y<sub>j</sub></span>; במקרה זה P<sub>j</sub> כולל את G<sub>j</sub> עבור x<sub>j</sub> = y<sub>j</sub> = 1.)</li>
+</ul></div>
+<div class="grid2">
+<table style="margin:auto">
+<tr><th>x<sub>j</sub></th><th>y<sub>j</sub></th><th>G<sub>j</sub> = x<sub>j</sub>·y<sub>j</sub></th><th>P<sub>j</sub> = x<sub>j</sub>⊕y<sub>j</sub></th><th>מה קורה לנשא</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td class="l">נבלע (kill): c<sub>j+1</sub> = 0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td class="l">מועבר: c<sub>j+1</sub> = c<sub>j</sub></td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td class="l">מועבר: c<sub>j+1</sub> = c<sub>j</sub></td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td class="l">נוצר: c<sub>j+1</sub> = 1</td></tr>
+</table>
+<div class="box intu" style="margin:0"><b class="t">אינטואיציה: שרשרת דליים</b>
+כל דרגה היא אדם בשרשרת. G = "אני מייצר דלי בעצמי". P = "אם תביאו לי דלי, אעביר אותו הלאה". הנשא יוצא מדרגה j אם היא מייצרת, <b>או</b> אם היא מעבירה וגם קיבלה. זה בדיוק:
+<div class="eq">c<sub>j+1</sub> = G<sub>j</sub> + P<sub>j</sub>c<sub>j</sub></div>
+(הטבלה משמאל: העמודה האחרונה היא השלמה שלי.)</div>
+</div>
+
+<p>ניתן לרשום את הנשא בכל שלב בצורה הבאה, על ידי הצבה חוזרת <span class="slide">ת8 עמ' 5</span>:</p>
+<div class="eq" style="text-align:left;display:inline-block;width:100%">
+c<sub>1</sub> = G<sub>0</sub> + P<sub>0</sub>c<sub>0</sub><br>
+c<sub>2</sub> = G<sub>1</sub> + P<sub>1</sub>c<sub>1</sub> = G<sub>1</sub> + P<sub>1</sub>G<sub>0</sub> + P<sub>1</sub>P<sub>0</sub>c<sub>0</sub><br>
+c<sub>3</sub> = G<sub>2</sub> + P<sub>2</sub>G<sub>1</sub> + P<sub>2</sub>P<sub>1</sub>G<sub>0</sub> + P<sub>2</sub>P<sub>1</sub>P<sub>0</sub>c<sub>0</sub><br>
+c<sub>4</sub> = G<sub>3</sub> + P<sub>3</sub>(G<sub>2</sub> + P<sub>2</sub>G<sub>1</sub> + P<sub>2</sub>P<sub>1</sub>G<sub>0</sub> + P<sub>2</sub>P<sub>1</sub>P<sub>0</sub>c<sub>0</sub>)</div>
+<div class="box intu"><b class="t">איך לקרוא את c<sub>3</sub> במילים</b>
+יש נשא לדרגה 3 אם: דרגה 2 ייצרה (G<sub>2</sub>), <b>או</b> דרגה 1 ייצרה ודרגה 2 העבירה (P<sub>2</sub>G<sub>1</sub>), <b>או</b> דרגה 0 ייצרה ו-2, 1 העבירו (P<sub>2</sub>P<sub>1</sub>G<sub>0</sub>), <b>או</b> הגיע c<sub>0</sub> וכולן העבירו. כל איבר = "מקור" של נשא + "כל מי שבדרך מעביר".
+<b>הנקודה החשובה: אין כאן c<sub>1</sub> או c<sub>2</sub></b>, רק G, P ו-c<sub>0</sub>, שכולם מוכנים מוקדם.</div>
+<ul>
+<li>כדי לייצר את G<sub>j</sub>, P<sub>j</sub> צריך רק את x<sub>j</sub>, y<sub>j</sub>, ואפשר לייצר אותם ב-Δ אחד.</li>
+<li>חישוב כל c<sub>j</sub> הוא סכום של מכפלות, כלומר שתי רמות שערים: 2Δ.</li>
+<li>ולבסוף חישוב מוצא ה-FA: 2Δ <span class="slide">ת8 עמ' 6</span>.</li>
+</ul>
+<div class="box warn"><b class="t">שימו לב – בעיית ה-Fan-in <span class="slide">ת8 עמ' 6</span></b>
+מכאן ניתן לייצר את כל מוצאי המערכת בזמן של 5Δ בלבד! הבעיה: ככל ש-j גדל, המשוואה של c<sub>j</sub> דורשת שערי AND ו-OR עם יותר כניסות (בעיית ה-Fan-in). בדרך כלל שערים לוגיים בעלי כניסות מרובות איטיים יותר משערים בעלי כניסות מועטות. הפתרון הוא ביצוע <b>היררכי</b> של ה-CLA.</div>
+
+<h3>דוגמה 6: זמן הריצה של בלוק CLA של 4 סיביות <span class="slide">ת8 עמ' 7</span></h3>
+<div class="remb"><b class="t">ההנחות של רון בדוגמה הזו</b>
+כל שער (AND, OR, XOR) הוא Δ. בתוך הבלוק אין הגבלת Fan-in. רכיב FA נספר כמודול סגור של 2Δ.</div>
+<div class="step"><div class="sh"><span class="tn">שלב 0</span><span class="rtn">t = 0</span></div><div class="what">הכניסות x<sub>j</sub>, y<sub>j</sub> ו-c<sub>0</sub> זמינות.</div></div>
+<div class="step"><div class="sh"><span class="tn">שלב 1</span><span class="rtn">P, G של כל סיבית (1Δ)</span></div>
+<div class="what"><span class="m">G<sub>j</sub> = x<sub>j</sub>·y<sub>j</sub></span> (AND), <span class="m">P<sub>j</sub> = x<sub>j</sub> ⊕ y<sub>j</sub></span> (XOR). לכל סיבית שער אחד לכל ביטוי, וכל 8 השערים עובדים במקביל. לכן כל ה-P וה-G מוכנים ב-<span class="m">t = 1Δ</span>.</div></div>
+<div class="step"><div class="sh"><span class="tn">שלב 2</span><span class="rtn">יחידת ה-CLA מחשבת את הנשאים (2Δ)</span></div>
+<div class="what">c<sub>1</sub>, c<sub>2</sub>, c<sub>3</sub> לפי הנוסחאות שלמעלה. כל ביטוי הוא סכום של מכפלות: רמה של שערי AND במקביל (Δ), ואחריה שער OR אחד (Δ). כל הנשאים מחושבים במקביל, ולכן כולם מוכנים ב-<span class="m">1Δ + 2Δ = 3Δ</span>.
+<b>זה ההבדל מהמחבר הטורי:</b> c<sub>3</sub> לא מחכה ל-c<sub>2</sub>, אלא מחושב ישירות מה-P וה-G.
+באותו זמן היחידה מחשבת גם את <span class="m">P<sub>0</sub><sup>1</sup>, G<sub>0</sub><sup>1</sup></span> של הקבוצה כולה, שעולים לרמה הבאה (אם יש כזו). בבלוק בודד לא משתמשים בהם.</div></div>
+<div class="step"><div class="sh"><span class="tn">שלב 3</span><span class="rtn">ה-FA (2Δ)</span></div>
+<div class="what">כל FA מקבל את x<sub>j</sub>, y<sub>j</sub> כבר מ-t=0 ואת c<sub>j</sub> ב-3Δ, ומוציא את S<sub>j</sub> אחרי 2Δ. כל ה-FA עובדים במקביל, ולכן S<sub>0</sub>,…,S<sub>3</sub> וגם C<sub>4</sub> שיוצא מ-FA<sub>3</sub> מוכנים ב-<span class="m">3Δ + 2Δ = 5Δ</span>.</div></div>
+<table style="margin:auto"><tr><th>זמן</th><th>מה מוכן</th></tr>
+<tr><td>1Δ</td><td class="l">P<sub>j</sub>, G<sub>j</sub> של כל הסיביות</td></tr>
+<tr><td>3Δ</td><td class="l">c<sub>1</sub>, c<sub>2</sub>, c<sub>3</sub> (וגם P<sub>0</sub><sup>1</sup>, G<sub>0</sub><sup>1</sup>)</td></tr>
+<tr><td>5Δ</td><td class="l">S<sub>0</sub>,…,S<sub>3</sub> ו-C<sub>4</sub></td></tr></table>
+<div class="eq">T = 1Δ (P,G) + 2Δ (נשאים) + 2Δ (FA) = 5Δ</div>
+<p>לשם השוואה, מחבר טורי של 4 סיביות עם FA של 2Δ נמשך <span class="m">4 · 2Δ = 8Δ</span>. בנוסחה הכללית שבהמשך, זה המקרה <span class="m">m = k = 4</span>, כלומר רמה אחת (<span class="m">L = log<sub>4</sub>4 = 1</span>): <span class="m">T = (1 + 4·1)Δ = 5Δ</span> <span class="slide">ת8 עמ' 7</span>.</p>
+
+<!-- hierarchical -->
+<h2 id="hcla">6. Carry Look Ahead היררכי <span class="slide">ת8 עמ' 6–12</span></h2>
+<p>במבנה הזה מבצעים את החישובים בצורה היררכית, כך שבכל פעם מבצעים חישובים עם כמות מוגבלת של ביטים (k).</p>
+<div class="box def"><b class="t">נוסחאות הרמה הראשונה, k = 2 <span class="slide">ת8 עמ' 6</span></b>
+<div class="eq">c<sub>1</sub> = G<sub>0</sub> + P<sub>0</sub>c<sub>0</sub>,&nbsp;&nbsp;&nbsp; G<sub>0</sub><sup>1</sup> = G<sub>1</sub> + P<sub>1</sub>G<sub>0</sub>,&nbsp;&nbsp;&nbsp; P<sub>0</sub><sup>1</sup> = P<sub>1</sub>P<sub>0</sub></div>
+יחידת ה-CLA מחשבת את הנשא לבניה, ומעבירה לרמה שמעליה את <span class="m">P<sub>0</sub><sup>1</sup>, G<sub>0</sub><sup>1</sup></span>, שמתארים את הקבוצה כולה: הקבוצה <b>מייצרת</b> נשא אם <span class="m">G<sub>0</sub><sup>1</sup> = 1</span>, ו<b>מעבירה</b> את נשא הכניסה שלה אם <span class="m">P<sub>0</sub><sup>1</sup> = 1</span>.<br>
+עבור k = 4 (בלוק הבסיס):
+<div class="eq">c<sub>4</sub> = G<sub>0</sub><sup>1</sup> + P<sub>0</sub><sup>1</sup>c<sub>0</sub> (יוצא מהדרגה מעל),&nbsp;&nbsp; G<sub>0</sub><sup>1</sup> = G<sub>3</sub> + P<sub>3</sub>G<sub>2</sub> + P<sub>3</sub>P<sub>2</sub>G<sub>1</sub> + P<sub>3</sub>P<sub>2</sub>P<sub>1</sub>G<sub>0</sub>,&nbsp;&nbsp; P<sub>0</sub><sup>1</sup> = P<sub>3</sub>P<sub>2</sub>P<sub>1</sub>P<sub>0</sub></div></div>
+
+<div class="box def"><b class="t">מה עושה כל יחידה? (נוסח כללי מתרגיל 2) <span class="slide">ת8 עמ' 8</span></b>
+לכל יחידה שני בנים: בן ימני, שמכסה את החצי התחתון של הסיביות שלה, ובן שמאלי, שמכסה את החצי העליון. נסמן את ה-P, G של הבן הימני ב-P<sub>R</sub>, G<sub>R</sub> ושל הבן השמאלי ב-P<sub>L</sub>, G<sub>L</sub>. היחידה עושה שתי עבודות:
+<ol>
+<li><b>בעלייה – מסכמת את הקבוצה ומעבירה למעלה:</b>
+<div class="eq">G = G<sub>L</sub> + P<sub>L</sub>G<sub>R</sub>,&nbsp;&nbsp;&nbsp;&nbsp; P = P<sub>L</sub>P<sub>R</sub></div>
+הקבוצה כולה <b>מייצרת</b> נשא אם החצי השמאלי מייצר נשא בעצמו, או שהחצי הימני מייצר נשא והחצי השמאלי מעביר אותו הלאה. הקבוצה <b>מעבירה</b> את נשא הכניסה שלה רק אם שני החצאים מעבירים.</li>
+<li><b>בירידה – מחלקת נשאים לבנים:</b> היחידה מקבלת מלמעלה את נשא הכניסה שלה, c, ומחשבת:
+<div class="eq">c<sub>R</sub> = c,&nbsp;&nbsp;&nbsp;&nbsp; c<sub>L</sub> = G<sub>R</sub> + P<sub>R</sub>c</div>
+הבן הימני מתחיל באותה סיבית כמו היחידה, ולכן הוא מקבל את c כמו שהוא, בחוט, בלי שערים ובלי השהיה. הנשא של הבן השמאלי הוא הנשא שיוצא מהחצי הימני: החצי הימני מייצר נשא (G<sub>R</sub>), או מעביר את c (P<sub>R</sub>c). זו בדיוק הנוסחה <span class="m">c<sub>j+1</sub> = G<sub>j</sub> + P<sub>j</sub>c<sub>j</sub></span>, רק עם קבוצה במקום סיבית.</li>
+</ol></div>
+<div class="remb"><b class="t">כמה זמן לוקחת כל נוסחה? <span class="slide">ת8 עמ' 9</span></b>
+כל הנוסחאות האלה הן סכום של מכפלות: שער AND ואחריו שער OR, כלומר 2Δ. לכן:
+<div class="eq">t(מוצא) = max(t(כניסות)) + 2Δ</div>
+יחידה לא מחכה ל"תור" שלה. זה מעגל צירופי, ולכן כל מוצא מוכן 2Δ אחרי שהכניסה האחרונה שלו מגיעה.</div>
+
+<h3>תרגיל 2: זמן הריצה לחיבור שני מספרים של 8 סיביות, CLA היררכי עם k = 2 <span class="slide">ת8 עמ' 8–11</span></h3>
+<div class="fig">
+<svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="12">
+<defs>
+<marker id="up" markerWidth="7" markerHeight="7" refX="3.5" refY="1" orient="auto"><path d="M0,7 L3.5,0 L7,7 z" fill="#333"/></marker>
+<marker id="dn" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#127a6a"/></marker>
+<marker id="dk" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker>
+</defs>
+<!-- root -->
+<rect x="40" y="20" width="680" height="32" fill="#f3e8f5" stroke="#333"/><text x="380" y="41" text-anchor="middle" font-size="14">P₀³ G₀³ (השורש)</text>
+<text x="728" y="41" fill="#127a6a">← c₀</text>
+<!-- level 2 -->
+<rect x="40" y="95" width="330" height="32" fill="#f3e8f5" stroke="#333"/><text x="205" y="116" text-anchor="middle" font-size="14">P₁² G₁²</text>
+<rect x="390" y="95" width="330" height="32" fill="#f3e8f5" stroke="#333"/><text x="555" y="116" text-anchor="middle" font-size="14">P₀² G₀²</text>
+<line x1="350" y1="52" x2="350" y2="91" stroke="#127a6a" stroke-width="2" marker-end="url(#dn)"/><text x="295" y="75" fill="#c92a2a" font-weight="700">c₄ : 7Δ</text>
+<line x1="700" y1="52" x2="700" y2="91" stroke="#127a6a" stroke-width="2" marker-end="url(#dn)"/><text x="705" y="75" fill="#127a6a">c₀</text>
+<!-- level 1 -->
+<g fill="#f3e8f5" stroke="#333">
+<rect x="40" y="170" width="155" height="32"/><rect x="215" y="170" width="155" height="32"/><rect x="390" y="170" width="155" height="32"/><rect x="565" y="170" width="155" height="32"/></g>
+<g text-anchor="middle" font-size="14"><text x="117" y="191">P₃¹ G₃¹</text><text x="292" y="191">P₂¹ G₂¹</text><text x="467" y="191">P₁¹ G₁¹</text><text x="642" y="191">P₀¹ G₀¹</text></g>
+<g stroke="#127a6a" stroke-width="2">
+<line x1="180" y1="127" x2="180" y2="166" marker-end="url(#dn)"/><line x1="355" y1="127" x2="355" y2="166" marker-end="url(#dn)"/>
+<line x1="530" y1="127" x2="530" y2="166" marker-end="url(#dn)"/><line x1="705" y1="127" x2="705" y2="166" marker-end="url(#dn)"/></g>
+<text x="125" y="150" fill="#c92a2a" font-weight="700">c₆ : 9Δ</text><text x="360" y="150" fill="#127a6a">c₄ (7Δ)</text>
+<text x="475" y="150" fill="#127a6a">c₂ : 5Δ</text><text x="710" y="150" fill="#127a6a">c₀</text>
+<!-- up arrows (gray) -->
+<g stroke="#888" stroke-dasharray="3 3"><line x1="117" y1="170" x2="117" y2="129" marker-end="url(#up)"/><line x1="292" y1="170" x2="292" y2="129"/><line x1="467" y1="170" x2="467" y2="129"/><line x1="642" y1="170" x2="642" y2="129"/>
+<line x1="205" y1="95" x2="205" y2="54"/><line x1="555" y1="95" x2="555" y2="54"/></g>
+<!-- bits -->
+<g font-size="12" text-anchor="middle">
+<text x="80" y="245">P₇G₇</text><text x="160" y="245">P₆G₆</text><text x="255" y="245">P₅G₅</text><text x="335" y="245">P₄G₄</text>
+<text x="430" y="245">P₃G₃</text><text x="510" y="245">P₂G₂</text><text x="605" y="245">P₁G₁</text><text x="685" y="245">P₀G₀</text></g>
+<g stroke="#127a6a" stroke-width="2">
+<line x1="100" y1="202" x2="100" y2="296" marker-end="url(#dn)"/><line x1="180" y1="202" x2="180" y2="296" marker-end="url(#dn)"/>
+<line x1="275" y1="202" x2="275" y2="296" marker-end="url(#dn)"/><line x1="355" y1="202" x2="355" y2="296" marker-end="url(#dn)"/>
+<line x1="450" y1="202" x2="450" y2="296" marker-end="url(#dn)"/><line x1="530" y1="202" x2="530" y2="296" marker-end="url(#dn)"/>
+<line x1="625" y1="202" x2="625" y2="296" marker-end="url(#dn)"/><line x1="705" y1="202" x2="705" y2="296" marker-end="url(#dn)"/></g>
+<g font-size="11" fill="#127a6a">
+<text x="104" y="280" fill="#c92a2a" font-weight="700">c₇:11Δ</text><text x="184" y="280" fill="#c92a2a" font-weight="700">c₆:9Δ</text>
+<text x="279" y="280">c₅:9Δ</text><text x="359" y="280">c₄:7Δ</text>
+<text x="454" y="280">c₃:7Δ</text><text x="534" y="280">c₂:5Δ</text>
+<text x="629" y="280">c₁:3Δ</text><text x="709" y="280">c₀:0</text></g>
+<!-- FA row -->
+<g fill="#eef1f7" stroke="#333">
+<rect x="60" y="300" width="60" height="36"/><rect x="140" y="300" width="60" height="36"/><rect x="235" y="300" width="60" height="36"/><rect x="315" y="300" width="60" height="36"/>
+<rect x="410" y="300" width="60" height="36"/><rect x="490" y="300" width="60" height="36"/><rect x="585" y="300" width="60" height="36"/><rect x="665" y="300" width="60" height="36"/></g>
+<g text-anchor="middle" font-size="13"><text x="90" y="323">FA</text><text x="170" y="323">FA</text><text x="265" y="323">FA</text><text x="345" y="323">FA</text><text x="440" y="323">FA</text><text x="520" y="323">FA</text><text x="615" y="323">FA</text><text x="695" y="323">FA</text></g>
+<g stroke="#333"><line x1="90" y1="336" x2="90" y2="360" marker-end="url(#dk)"/><line x1="170" y1="336" x2="170" y2="360" marker-end="url(#dk)"/><line x1="265" y1="336" x2="265" y2="360" marker-end="url(#dk)"/><line x1="345" y1="336" x2="345" y2="360" marker-end="url(#dk)"/><line x1="440" y1="336" x2="440" y2="360" marker-end="url(#dk)"/><line x1="520" y1="336" x2="520" y2="360" marker-end="url(#dk)"/><line x1="615" y1="336" x2="615" y2="360" marker-end="url(#dk)"/><line x1="695" y1="336" x2="695" y2="360" marker-end="url(#dk)"/>
+<line x1="60" y1="318" x2="30" y2="318" marker-end="url(#dk)"/></g>
+<text x="12" y="312">C₈</text>
+<g text-anchor="middle" font-size="12"><text x="90" y="378" fill="#c92a2a" font-weight="700">S₇</text><text x="170" y="378">S₆</text><text x="265" y="378">S₅</text><text x="345" y="378">S₄</text><text x="440" y="378">S₃</text><text x="520" y="378">S₂</text><text x="615" y="378">S₁</text><text x="695" y="378">S₀</text>
+<text x="90" y="394" fill="#c92a2a" font-weight="700">13Δ</text><text x="170" y="394">11Δ</text><text x="265" y="394">11Δ</text><text x="345" y="394">9Δ</text><text x="440" y="394">9Δ</text><text x="520" y="394">7Δ</text><text x="615" y="394">5Δ</text><text x="695" y="394">2Δ</text></g>
+<text x="380" y="420" text-anchor="middle" font-size="12" fill="#555">חיצים אפורים מקווקווים: P, G עולים למעלה. חיצים ירוקים: נשאים יורדים. באדום: המסלול הקריטי</text>
+</svg>
+<div class="cap">איור ב8: CLA היררכי של 8 סיביות עם k = 2, לפי איור 8 של רון <span class="slide">ת8 עמ' 8</span>, עם הזמנים מהטבלה שלו <span class="slide">ת8 עמ' 10</span>. היחידה [P<sub>u</sub><sup>1</sup>, G<sub>u</sub><sup>1</sup>] מכסה את הסיביות 2u, 2u+1, והיחידה [P<sub>u</sub><sup>2</sup>, G<sub>u</sub><sup>2</sup>] מכסה את 4u,…,4u+3.</div>
+</div>
+
+<div class="box intu"><b class="t">לפני הפירוט: התמונה הכללית</b>
+לפי הנוסחה, עבור k = 2, m = 8 יש <span class="m">L = log<sub>2</sub>8 = 3</span> רמות, ולכן <span class="m">T = (1 + 4·3)Δ = 13Δ</span>. מפרטים שלב אחר שלב מאיפה מגיע כל Δ. הנחות: כמו בדוגמה הקודמת, כל שער הוא Δ ורכיב FA הוא מודול סגור של 2Δ <span class="slide">ת8 עמ' 8</span>.</div>
+
+<div class="step"><div class="sh"><span class="tn">שלב 0</span><span class="rtn">t = 0</span></div><div class="what">הכניסות x<sub>j</sub>, y<sub>j</sub> ו-c<sub>0</sub> זמינות.</div></div>
+<div class="step"><div class="sh"><span class="tn">שלב 1</span><span class="rtn">P, G של כל סיבית (t = 1Δ)</span></div>
+<div class="what"><span class="m">G<sub>j</sub> = x<sub>j</sub>·y<sub>j</sub>, P<sub>j</sub> = x<sub>j</sub> ⊕ y<sub>j</sub></span>: שער אחד לכל ביטוי, וכל הסיביות במקביל.</div></div>
+<div class="step"><div class="sh"><span class="tn">שלב 2</span><span class="rtn">עלייה לרמה 1 (t = 3Δ)</span></div>
+<div class="what">ארבע היחידות ברמה 1 מסכמות זוגות של סיביות: <span class="rem">G = G<sub>L</sub> + P<sub>L</sub>G<sub>R</sub>, P = P<sub>L</sub>P<sub>R</sub></span>
+<div class="eq">G<sub>u</sub><sup>1</sup> = G<sub>2u+1</sub> + P<sub>2u+1</sub>G<sub>2u</sub>,&nbsp;&nbsp; P<sub>u</sub><sup>1</sup> = P<sub>2u+1</sub>P<sub>2u</sub>,&nbsp;&nbsp; u = 0,…,3</div>
+למשל <span class="m">G<sub>0</sub><sup>1</sup> = G<sub>1</sub> + P<sub>1</sub>G<sub>0</sub></span> ו-<span class="m">P<sub>0</sub><sup>1</sup> = P<sub>1</sub>P<sub>0</sub></span>. הכניסות מוכנות ב-1Δ, ולכן המוצאים מוכנים ב-<span class="m">1Δ + 2Δ = 3Δ</span>.<br>
+<b>באותו זמן נוצר גם הנשא הראשון.</b> היחידה <span class="m">[P<sub>0</sub><sup>1</sup>, G<sub>0</sub><sup>1</sup>]</span> מקבלת את c<sub>0</sub> בחוט ישר מהשורש (בקצה הימני של האיור), ומחשבת את הנשא לבן השמאלי שלה, FA<sub>1</sub>:
+<span class="rem">c<sub>L</sub> = G<sub>R</sub> + P<sub>R</sub>c</span>
+<div class="eq">c<sub>1</sub> = G<sub>0</sub> + P<sub>0</sub>c<sub>0</sub>,&nbsp;&nbsp;&nbsp; t(c<sub>1</sub>) = max(1Δ, 0) + 2Δ = 3Δ</div></div></div>
+<div class="step"><div class="sh"><span class="tn">שלב 3</span><span class="rtn">עלייה לרמה 2 (t = 5Δ)</span></div>
+<div class="what"><div class="eq">G<sub>u</sub><sup>2</sup> = G<sub>2u+1</sub><sup>1</sup> + P<sub>2u+1</sub><sup>1</sup>G<sub>2u</sub><sup>1</sup>,&nbsp;&nbsp; P<sub>u</sub><sup>2</sup> = P<sub>2u+1</sub><sup>1</sup>P<sub>2u</sub><sup>1</sup>,&nbsp;&nbsp; u = 0, 1</div>
+הכניסות מוכנות ב-3Δ, ולכן המוצאים מוכנים ב-5Δ.<br>
+באותו זמן, היחידה <span class="m">[P<sub>0</sub><sup>2</sup>, G<sub>0</sub><sup>2</sup>]</span>, שמקבלת את c<sub>0</sub>, מחשבת את הנשא לבן השמאלי שלה, <span class="m">[P<sub>1</sub><sup>1</sup>, G<sub>1</sub><sup>1</sup>]</span>:
+<div class="eq">c<sub>2</sub> = G<sub>0</sub><sup>1</sup> + P<sub>0</sub><sup>1</sup>c<sub>0</sub>,&nbsp;&nbsp;&nbsp; t(c<sub>2</sub>) = max(3Δ, 0) + 2Δ = 5Δ</div></div></div>
+<div class="step"><div class="sh"><span class="tn">שלב 4</span><span class="rtn">השורש (t = 7Δ)</span></div>
+<div class="what">השורש מקבל את c<sub>0</sub> ומחשב את הנשא לבן השמאלי שלו, <span class="m">[P<sub>1</sub><sup>2</sup>, G<sub>1</sub><sup>2</sup>]</span>:
+<div class="eq">c<sub>4</sub> = G<sub>0</sub><sup>2</sup> + P<sub>0</sub><sup>2</sup>c<sub>0</sub>,&nbsp;&nbsp;&nbsp; t(c<sub>4</sub>) = max(5Δ, 0) + 2Δ = 7Δ</div>
+השורש יכול לחשב גם את <span class="m">G<sub>0</sub><sup>3</sup> = G<sub>1</sub><sup>2</sup> + P<sub>1</sub><sup>2</sup>G<sub>0</sub><sup>2</sup></span> ו-<span class="m">P<sub>0</sub><sup>3</sup> = P<sub>1</sub><sup>2</sup>P<sub>0</sub><sup>2</sup></span>, שמוכנים ב-7Δ, אבל אין רמה מעליו ולכן לא משתמשים בהם.<br>
+באותו זמן, היחידה <span class="m">[P<sub>1</sub><sup>1</sup>, G<sub>1</sub><sup>1</sup>]</span> מקבלת את c<sub>2</sub> (מוכן ב-5Δ), מעבירה אותו בחוט ל-FA<sub>2</sub>, ומחשבת את הנשא ל-FA<sub>3</sub>:
+<div class="eq">c<sub>3</sub> = G<sub>2</sub> + P<sub>2</sub>c<sub>2</sub>,&nbsp;&nbsp;&nbsp; t(c<sub>3</sub>) = max(1Δ, 5Δ) + 2Δ = 7Δ</div></div></div>
+<div class="step"><div class="sh"><span class="tn">שלב 5</span><span class="rtn">ירידה מרמה 2 (t = 9Δ)</span></div>
+<div class="what">הנשא c<sub>4</sub> יורד ליחידה <span class="m">[P<sub>1</sub><sup>2</sup>, G<sub>1</sub><sup>2</sup>]</span>. היא מעבירה אותו בחוט לבן הימני, <span class="m">[P<sub>2</sub><sup>1</sup>, G<sub>2</sub><sup>1</sup>]</span>, ומחשבת את הנשא לבן השמאלי, <span class="m">[P<sub>3</sub><sup>1</sup>, G<sub>3</sub><sup>1</sup>]</span>:
+<div class="eq">c<sub>6</sub> = G<sub>2</sub><sup>1</sup> + P<sub>2</sub><sup>1</sup>c<sub>4</sub>,&nbsp;&nbsp;&nbsp; t(c<sub>6</sub>) = max(3Δ, 7Δ) + 2Δ = 9Δ</div>
+במקביל, היחידה <span class="m">[P<sub>2</sub><sup>1</sup>, G<sub>2</sub><sup>1</sup>]</span> מקבלת את c<sub>4</sub>, מעבירה אותו בחוט ל-FA<sub>4</sub>, ומחשבת את הנשא ל-FA<sub>5</sub>:
+<div class="eq">c<sub>5</sub> = G<sub>4</sub> + P<sub>4</sub>c<sub>4</sub>,&nbsp;&nbsp;&nbsp; t(c<sub>5</sub>) = max(1Δ, 7Δ) + 2Δ = 9Δ</div></div></div>
+<div class="step"><div class="sh"><span class="tn">שלב 6</span><span class="rtn">ירידה מרמה 1 (t = 11Δ)</span></div>
+<div class="what">היחידה <span class="m">[P<sub>3</sub><sup>1</sup>, G<sub>3</sub><sup>1</sup>]</span> מקבלת את c<sub>6</sub>, מעבירה אותו בחוט ל-FA<sub>6</sub>, ומחשבת את הנשא ל-FA<sub>7</sub>:
+<div class="eq">c<sub>7</sub> = G<sub>6</sub> + P<sub>6</sub>c<sub>6</sub>,&nbsp;&nbsp;&nbsp; t(c<sub>7</sub>) = max(1Δ, 9Δ) + 2Δ = 11Δ</div></div></div>
+<div class="step"><div class="sh"><span class="tn">שלב 7</span><span class="rtn">ה-FA (t = 13Δ)</span></div>
+<div class="what">כל FA<sub>j</sub> מוציא את S<sub>j</sub> אחרי 2Δ מהרגע שהנשא c<sub>j</sub> שלו מגיע. האחרון הוא FA<sub>7</sub>, וממנו יוצאים S<sub>7</sub> ו-C<sub>8</sub>:
+<span class="rem">FA = מודול סגור של 2Δ</span>
+<div class="eq">t(S<sub>7</sub>) = t(c<sub>7</sub>) + 2Δ = 11Δ + 2Δ = 13Δ</div></div></div>
+
+<h4>כל הנשאים בטבלה אחת <span class="slide">ת8 עמ' 10</span></h4>
+<table style="margin:auto">
+<tr><th>נשא</th><th>מי מחשב</th><th>נוסחה</th><th>הנשא מוכן ב-</th><th>S<sub>j</sub> מוכן ב-</th></tr>
+<tr><td>c<sub>0</sub></td><td>כניסה</td><td>–</td><td>0</td><td>2Δ</td></tr>
+<tr><td>c<sub>1</sub></td><td class="ltr">[P₀¹, G₀¹]</td><td class="ltr">G₀ + P₀c₀</td><td>3Δ</td><td>5Δ</td></tr>
+<tr><td>c<sub>2</sub></td><td class="ltr">[P₀², G₀²]</td><td class="ltr">G₀¹ + P₀¹c₀</td><td>5Δ</td><td>7Δ</td></tr>
+<tr><td>c<sub>3</sub></td><td class="ltr">[P₁¹, G₁¹]</td><td class="ltr">G₂ + P₂c₂</td><td>7Δ</td><td>9Δ</td></tr>
+<tr><td>c<sub>4</sub></td><td>השורש</td><td class="ltr">G₀² + P₀²c₀</td><td>7Δ</td><td>9Δ</td></tr>
+<tr><td>c<sub>5</sub></td><td class="ltr">[P₂¹, G₂¹]</td><td class="ltr">G₄ + P₄c₄</td><td>9Δ</td><td>11Δ</td></tr>
+<tr><td>c<sub>6</sub></td><td class="ltr">[P₁², G₁²]</td><td class="ltr">G₂¹ + P₂¹c₄</td><td>9Δ</td><td>11Δ</td></tr>
+<tr><td>c<sub>7</sub></td><td class="ltr">[P₃¹, G₃¹]</td><td class="ltr">G₆ + P₆c₆</td><td>11Δ</td><td>13Δ</td></tr>
+</table>
+
+<h4>המסלול הקריטי <span class="slide">ת8 עמ' 10</span></h4>
+<div class="fig">
+<svg viewBox="0 0 720 110" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="14">
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c92a2a"/></marker></defs>
+<g text-anchor="middle">
+<rect x="10" y="30" width="62" height="32" rx="6" fill="#fff" stroke="#333"/><text x="41" y="51">x₀,y₀</text>
+<rect x="102" y="30" width="62" height="32" rx="6" fill="#e7f5ff" stroke="#1c7ed6"/><text x="133" y="51">G₀</text>
+<rect x="194" y="30" width="62" height="32" rx="6" fill="#f3e8f5" stroke="#7b2cbf"/><text x="225" y="51">G₀¹</text>
+<rect x="286" y="30" width="62" height="32" rx="6" fill="#f3e8f5" stroke="#7b2cbf"/><text x="317" y="51">G₀²</text>
+<rect x="378" y="30" width="62" height="32" rx="6" fill="#d3f9d8" stroke="#2b8a3e"/><text x="409" y="51">c₄</text>
+<rect x="470" y="30" width="62" height="32" rx="6" fill="#d3f9d8" stroke="#2b8a3e"/><text x="501" y="51">c₆</text>
+<rect x="562" y="30" width="62" height="32" rx="6" fill="#d3f9d8" stroke="#2b8a3e"/><text x="593" y="51">c₇</text>
+<rect x="654" y="30" width="56" height="32" rx="6" fill="#ffe3e3" stroke="#c92a2a"/><text x="682" y="51">S₇</text></g>
+<g stroke="#c92a2a" stroke-width="2"><line x1="72" y1="46" x2="99" y2="46" marker-end="url(#ar)"/><line x1="164" y1="46" x2="191" y2="46" marker-end="url(#ar)"/><line x1="256" y1="46" x2="283" y2="46" marker-end="url(#ar)"/><line x1="348" y1="46" x2="375" y2="46" marker-end="url(#ar)"/><line x1="440" y1="46" x2="467" y2="46" marker-end="url(#ar)"/><line x1="532" y1="46" x2="559" y2="46" marker-end="url(#ar)"/><line x1="624" y1="46" x2="651" y2="46" marker-end="url(#ar)"/></g>
+<g text-anchor="middle" font-size="12" fill="#c92a2a"><text x="86" y="24">1Δ</text><text x="178" y="24">2Δ</text><text x="270" y="24">2Δ</text><text x="362" y="24">2Δ</text><text x="454" y="24">2Δ</text><text x="546" y="24">2Δ</text><text x="638" y="24">2Δ</text></g>
+<g text-anchor="middle" font-size="12" fill="#555"><text x="133" y="82">1Δ</text><text x="225" y="82">3Δ</text><text x="317" y="82">5Δ</text><text x="409" y="82">7Δ</text><text x="501" y="82">9Δ</text><text x="593" y="82">11Δ</text><text x="682" y="82">13Δ</text></g>
+<g font-size="12" fill="#333" text-anchor="middle"><text x="179" y="102">עלייה ×2</text><text x="364" y="102">שורש</text><text x="548" y="102">ירידה ×2</text><text x="682" y="102">FA</text></g>
+</svg></div>
+<div class="eq">T = 1Δ (P,G) + 2·2Δ (עלייה) + 2Δ (שורש) + 2·2Δ (ירידה) + 2Δ (FA) = 13Δ = (1 + 4 log<sub>2</sub> 8)Δ</div>
+
+<div class="box intu"><b class="t">למה דווקא S<sub>7</sub> הוא האחרון? <span class="slide">ת8 עמ' 10</span></b>
+הנשא c<sub>7</sub> הולך <b>לבן השמאלי בכל רמה</b>: c<sub>4</sub> הוא הנשא לבן השמאלי של השורש, c<sub>6</sub> לבן השמאלי של <span class="m">[P<sub>1</sub><sup>2</sup>, G<sub>1</sub><sup>2</sup>]</span>, ו-c<sub>7</sub> לבן השמאלי של <span class="m">[P<sub>3</sub><sup>1</sup>, G<sub>3</sub><sup>1</sup>]</span>. בכל רמה כזו מחכים 2Δ לחישוב. נשא שהולך לבן ימני רק עובר בחוט. לכן c<sub>4</sub>, למשל, מוכן כבר ב-7Δ, למרות שהוא רחוק מ-c<sub>0</sub>. בניגוד למחבר טורי, c<sub>4</sub> לא מחכה ל-c<sub>3</sub>: שניהם מוכנים ב-7Δ.</div>
+<div class="box def"><b class="t">בדיקה: ההיררכיה לא משנה את התוצאה <span class="slide">ת8 עמ' 10</span></b>
+אם פותחים את הנוסחה של c<sub>4</sub>, מקבלים בדיוק את הנוסחה של ה-CLA שאינו היררכי:
+<div class="eq">G<sub>0</sub><sup>2</sup> = G<sub>1</sub><sup>1</sup> + P<sub>1</sub><sup>1</sup>G<sub>0</sub><sup>1</sup> = (G<sub>3</sub> + P<sub>3</sub>G<sub>2</sub>) + P<sub>3</sub>P<sub>2</sub>(G<sub>1</sub> + P<sub>1</sub>G<sub>0</sub>),&nbsp;&nbsp; P<sub>0</sub><sup>2</sup> = P<sub>1</sub><sup>1</sup>P<sub>0</sub><sup>1</sup> = P<sub>3</sub>P<sub>2</sub>P<sub>1</sub>P<sub>0</sub></div>
+<div class="eq">c<sub>4</sub> = G<sub>0</sub><sup>2</sup> + P<sub>0</sub><sup>2</sup>c<sub>0</sub> = G<sub>3</sub> + P<sub>3</sub>G<sub>2</sub> + P<sub>3</sub>P<sub>2</sub>G<sub>1</sub> + P<sub>3</sub>P<sub>2</sub>P<sub>1</sub>G<sub>0</sub> + P<sub>3</sub>P<sub>2</sub>P<sub>1</sub>P<sub>0</sub>c<sub>0</sub></div>
+ההיררכיה רק מפרקת את השערים הגדולים לשערים של 2 כניסות (ופותרת את בעיית ה-Fan-in), במחיר של יותר רמות. לשם השוואה, מחבר טורי של 8 סיביות עם FA של 2Δ נמשך <span class="m">8 · 2Δ = 16Δ</span>.</div>
+
+<h4>סיכום לפי זמנים <span class="slide">ת8 עמ' 11</span></h4>
+<table style="margin:auto"><tr><th>זמן</th><th>מה מוכן</th></tr>
+<tr><td>1Δ</td><td class="l">G<sub>j</sub>, P<sub>j</sub> של כל הסיביות</td></tr>
+<tr><td>3Δ</td><td class="l">G<sup>1</sup>, P<sup>1</sup>, וגם c<sub>1</sub></td></tr>
+<tr><td>5Δ</td><td class="l">G<sup>2</sup>, P<sup>2</sup>, וגם c<sub>2</sub></td></tr>
+<tr><td>7Δ</td><td class="l">G<sub>0</sub><sup>3</sup>, P<sub>0</sub><sup>3</sup>, וגם c<sub>3</sub>, c<sub>4</sub></td></tr>
+<tr><td>9Δ</td><td class="l">c<sub>5</sub>, c<sub>6</sub></td></tr>
+<tr><td>11Δ</td><td class="l">c<sub>7</sub></td></tr>
+<tr><td>13Δ</td><td class="l">מוצא ה-FA האחרון (S<sub>7</sub>)</td></tr></table>
+
+<h3>הנוסחה הכללית: זמן הריצה של CLA היררכי <span class="slide">ת8 עמ' 7</span></h3>
+<div class="box def"><b class="t">עבור מחבר של m סיביות עם קבוצות בגודל k, יש L = log<sub>k</sub> m רמות</b>
+<div class="eq">T = (1 + 4 log<sub>k</sub> m)Δ</div>
+<ul>
+<li><b>1Δ</b> – חישוב P<sub>j</sub>, G<sub>j</sub> של הביטים.</li>
+<li><b>עלייה:</b> בכל רמה עד השורש, חישוב P, G של הקבוצה – 2Δ.</li>
+<li><b>ירידה:</b> בכל רמה, מהשורש ועד הביטים, חישוב הנשאים לבנים – 2Δ.</li>
+<li><b>2Δ</b> – מוצא ה-FA.</li>
+</ul>
+סה"כ: <span class="m">1 + 2(L−1) + 2 + 2(L−1) + 2 = 1 + 4L</span>. השורש לא צריך לחשב P, G משלו, רק את הנשאים לבניו.</div>
+<div class="box mine"><b class="t">איך לזכור את ה-4L</b>
+כל רמה "עולה" לנו פעמיים 2Δ: פעם אחת בדרך למעלה (מסכמים P, G) ופעם אחת בדרך למטה (מחלקים נשאים). בשורש הדרך למעלה והדרך למטה מתמזגות, ובמקומן יש את ה-2Δ של ה-FA בסוף. לכן 2Δ·2·L, ועוד 1Δ של P, G בהתחלה.</div>
+
+<h3>תרגיל 3: חיבור מספרים קצרים במחבר ארוך <span class="slide">ת8 עמ' 11–12</span></h3>
+<div class="q"><span class="qh">השאלה (תרגיל 3)</span>
+נתון מחבר CLA של מספרים בני 16 סיביות (k = 2). מצאו ביטוי לזמן פעולת המחבר הנתון עבור 2 מספרים בני 12 סיביות כל אחד. (מה יקרה עבור מספרים בני 14 סיביות?)</div>
+<div class="remb"><b class="t">מה צריך כאן</b>
+<span class="m">T = (1 + 4 log<sub>k</sub> m)Δ</span> הוא הזמן של <b>כל</b> המחבר. אבל אם הסיביות העליונות לא מעניינות אותנו, אולי לא צריך לחכות לנשאים שלהן. השאלה האמיתית: <b>עד איזו רמה יורד הנשא של הסיבית האחרונה שבאמת צריך?</b></div>
+<div class="step"><div class="sh"><span class="tn">1</span><span class="rtn">מה בכלל צריך?</span></div>
+<div class="what">בחיבור 12 סיביות התוצאה היא בת 13 סיביות (S<sub>0</sub>,…,S<sub>12</sub>). הסיביות S<sub>13</sub>, S<sub>14</sub>, S<sub>15</sub> לא מעניינות אותנו <span class="slide">ת8 עמ' 11</span>.</div></div>
+<div class="step"><div class="sh"><span class="tn">2</span><span class="rtn">הסיביות 12–15</span></div>
+<div class="what">הכניסות שלהן הן 0 (<span class="m">x<sub>j</sub> = y<sub>j</sub> = 0</span>), ולכן <span class="m">S<sub>12</sub> = c<sub>12</sub></span>. הנשא c<sub>12</sub> מחושב ברמה 3, ביחידה <span class="m">[P<sub>1</sub><sup>3</sup>, G<sub>1</sub><sup>3</sup>]</span>, ב-11Δ. משם הוא יורד בחוטים בלבד (הוא עובר כל פעם לבן הימני) עד FA<sub>12</sub>, ולכן S<sub>12</sub> מוכן ב-13Δ.
+<span class="rem">בן ימני = חוט, בלי השהיה</span></div></div>
+<div class="step"><div class="sh"><span class="tn">3</span><span class="rtn">מה מזניחים</span></div>
+<div class="what">הסיביות S<sub>13</sub>, S<sub>14</sub>, S<sub>15</sub> והנשא C<sub>16</sub> לא מעניינים אותנו, ולכן גם לא הנשאים c<sub>13</sub>, c<sub>14</sub>, c<sub>15</sub>, שמחושבים רק בשבילן. דרכם עובר המסלול הארוך ביותר של המחבר המלא:
+<div class="eq">c<sub>12</sub> (11Δ) → c<sub>14</sub> (13Δ) → c<sub>15</sub> (15Δ) → S<sub>15</sub> (17Δ)</div></div></div>
+<div class="step"><div class="sh"><span class="tn">4</span><span class="rtn">באדום: הסיבית האיטית ביותר שכן צריך, S<sub>11</sub></span></div>
+<div class="what"><div class="eq">c<sub>8</sub> (9Δ) → c<sub>10</sub> (11Δ) → c<sub>11</sub> (13Δ) → S<sub>11</sub> (15Δ)</div>
+השורש מחשב את c<sub>8</sub> ב-9Δ, והוא עובר בחוט לבן הימני <span class="m">[P<sub>2</sub><sup>2</sup>, G<sub>2</sub><sup>2</sup>]</span>. בדרך ל-S<sub>15</sub>, לעומת זאת, c<sub>12</sub> הולך לבן השמאלי ולכן דורש חישוב נוסף של 2Δ. זה ה"דילוג" על רמה אחת בירידה <span class="slide">ת8 עמ' 12</span>.</div></div>
+
+<div class="fig">
+<svg viewBox="0 0 700 230" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="13">
+<defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c92a2a"/></marker>
+<marker id="gr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#999"/></marker>
+<marker id="tl2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#127a6a"/></marker></defs>
+<text x="20" y="30" font-weight="700">רמה</text>
+<g font-size="12" fill="#555"><text x="20" y="62">4 (שורש)</text><text x="20" y="102">3</text><text x="20" y="142">2</text><text x="20" y="182">1</text><text x="20" y="218">FA</text></g>
+<!-- red path S11 -->
+<g text-anchor="middle">
+<rect x="380" y="45" width="80" height="26" rx="5" fill="#f3e8f5" stroke="#333"/><text x="420" y="63">שורש</text>
+<rect x="380" y="85" width="80" height="26" rx="5" fill="#f3e8f5" stroke="#333"/><text x="420" y="103">P₁³G₁³</text>
+<rect x="380" y="125" width="80" height="26" rx="5" fill="#f3e8f5" stroke="#333"/><text x="420" y="143">P₂²G₂²</text>
+<rect x="380" y="165" width="80" height="26" rx="5" fill="#f3e8f5" stroke="#333"/><text x="420" y="183">P₅¹G₅¹</text>
+<rect x="380" y="200" width="80" height="26" rx="5" fill="#ffe3e3" stroke="#c92a2a"/><text x="420" y="218">S₁₁: 15Δ</text></g>
+<g stroke="#c92a2a" stroke-width="2"><line x1="420" y1="71" x2="420" y2="83" marker-end="url(#ar2)"/><line x1="420" y1="111" x2="420" y2="123" marker-end="url(#ar2)"/><line x1="420" y1="151" x2="420" y2="163" marker-end="url(#ar2)"/><line x1="420" y1="191" x2="420" y2="198" marker-end="url(#ar2)"/></g>
+<g font-size="12" fill="#c92a2a"><text x="468" y="81">c₈ : 9Δ (חישוב)</text><text x="468" y="121">c₈ (חוט, ימני)</text><text x="468" y="161">c₁₀ : 11Δ (חישוב)</text><text x="468" y="197">c₁₁ : 13Δ (חישוב)</text></g>
+<!-- gray path S15 -->
+<g text-anchor="middle">
+<rect x="160" y="85" width="80" height="26" rx="5" fill="#f8f9fa" stroke="#999" stroke-dasharray="4 3"/><text x="200" y="103" fill="#999">P₁³G₁³</text>
+<rect x="160" y="125" width="80" height="26" rx="5" fill="#f8f9fa" stroke="#999" stroke-dasharray="4 3"/><text x="200" y="143" fill="#999">P₃²G₃²</text>
+<rect x="160" y="165" width="80" height="26" rx="5" fill="#f8f9fa" stroke="#999" stroke-dasharray="4 3"/><text x="200" y="183" fill="#999">P₇¹G₇¹</text>
+<rect x="160" y="200" width="80" height="26" rx="5" fill="#f8f9fa" stroke="#999" stroke-dasharray="4 3"/><text x="200" y="218" fill="#999">S₁₅: 17Δ</text></g>
+<g stroke="#999" stroke-dasharray="4 3"><line x1="200" y1="111" x2="200" y2="123" marker-end="url(#gr2)"/><line x1="200" y1="151" x2="200" y2="163" marker-end="url(#gr2)"/><line x1="200" y1="191" x2="200" y2="198" marker-end="url(#gr2)"/></g>
+<g font-size="11" fill="#999" text-anchor="end"><text x="155" y="121">c₁₂ : 11Δ</text><text x="155" y="161">c₁₄ : 13Δ</text><text x="155" y="197">c₁₅ : 15Δ</text></g>
+<!-- teal S12 -->
+<g text-anchor="middle"><rect x="270" y="200" width="80" height="26" rx="5" fill="#d3f9d8" stroke="#2b8a3e"/><text x="310" y="218">S₁₂: 13Δ</text></g>
+<path d="M240,98 L310,98 L310,198" fill="none" stroke="#127a6a" stroke-width="2" marker-end="url(#tl2)"/>
+<text x="318" y="160" font-size="11" fill="#127a6a">c₁₂ בחוטים</text>
+</svg>
+<div class="cap">איור ב9 (השלמה שלי, מתומצת מאיור 9 של רון <span class="slide">ת8 עמ' 11</span>): באדום המסלול הקריטי של מה שצריך (S₁₁ = 15Δ), בירוק S₁₂ = c₁₂ שיורד בחוטים, ובאפור מקווקו המסלול של S₁₅ שמזניחים.</div>
+</div>
+
+<div class="ans"><b class="t">התשובה <span class="slide">ת8 עמ' 12</span></b>
+<ul>
+<li>מחבר של 16 סיביות מלא נמשך <span class="m">(1 + 4 log<sub>2</sub>16)Δ = 17Δ</span>. ה-17Δ נדרשים רק לסיבית S<sub>15</sub>, שהנשא שלה יורד דרך כל הרמות של החצי העליון.</li>
+<li>הסיבית האחרונה שאנחנו צריכים, S<sub>12</sub>, מקבלת את הנשא c<sub>12</sub> כבר מהרמה השלישית, ומוכנה ב-13Δ. בסיביות 8–11 הנשא יורד רמה אחת פחות מאשר ב-S<sub>15</sub>, ולכן "מדלגים" על רמה אחת בירידה.</li>
+</ul>
+<div class="eq">T = ((2 log<sub>k</sub> m − 1) · 2 + 1)Δ = Δ (GP) + 6 · 2Δ (levels) + 2Δ (FA) = 7 · 2Δ + Δ = 15Δ</div>
+דרך נוספת לחישוב מתוך הנוסחה:
+<div class="eq">T = (1 + 4 log<sub>k</sub> m)Δ − 2Δ = 17Δ − 2Δ = 15Δ</div>
+עבור חיבור 14 סיביות (תוצאה של 15 סיביות, עד S<sub>14</sub>) ניתן גם כן לדלג על הרמה האחרונה בירידה, ולכן גם כאן <span class="m">T = 15Δ</span>.<br>
+באופן כללי, עבור מחבר CLA עם m סיביות, אם נכניס מספרים בני m−2 סיביות, ניתן לדלג על הרמה האחרונה בירידה (לפני האחרונה, אם מחשיבים את ה-FA כרמה).</div>
+<div class="box mine"><b class="t">למה 14 סיביות עדיין 15Δ? (הסבר שלי)</b>
+עם 14 סיביות צריך עד S<sub>14</sub>, כלומר עד c<sub>14</sub>. הנשא c<sub>14</sub> הוא הנשא לבן השמאלי של <span class="m">[P<sub>3</sub><sup>2</sup>, G<sub>3</sub><sup>2</sup>]</span> ומוכן ב-13Δ (ראי באיור: c<sub>12</sub> ב-11Δ ועוד 2Δ), ולכן S<sub>14</sub> מוכן ב-15Δ. מה שחוסכים הוא רק את הצעד האחרון, c<sub>15</sub>, שהוא הנשא לבן השמאלי ברמה 1. זה אותו "דילוג" על רמה אחת, ולכן אותה תוצאה. רק עם 15 סיביות (צריך את S<sub>15</sub>) חוזרים ל-17Δ.</div>
+
+<h2 id="s8">7. סיכום תרגול 8 – מה חייבים לזכור למבחן <span class="slide">ת8 עמ' 12</span></h2>
+<div class="rules">
+<div class="rule"><div class="rn">1</div><div><b>משלים ל-b:</b> טווח <span class="m">−⌊bⁿ/2⌋ ≤ x &lt; bⁿ/2</span>. מספר שלילי מיוצג כ-<span class="m">bⁿ − |x|</span>. בחיבור משמיטים את הנשא העליון (mod bⁿ).</div></div>
+<div class="rule"><div class="rn">2</div><div><b>FA:</b> <span class="m">S = A ⊕ B ⊕ C<sub>in</sub></span>, <span class="m">C<sub>out</sub> = AB + (A ⊕ B)C<sub>in</sub></span>. בכל בסיס הנשא הוא 0 או 1.</div></div>
+<div class="rule"><div class="rn">3</div><div><b>מחבר/מחסר טורי:</b> חיסור ע"י XOR על Y ו-<span class="m">C<sub>0</sub> = 1</span>. השהיה ליניארית ב-m: <span class="m">(2m+1)Δ</span> עם FA של 2Δ, או <span class="m">(m+2)Δ</span> עם שערים של 0.5Δ.</div></div>
+<div class="rule"><div class="rn">4</div><div><b>CLA:</b> <span class="m">G<sub>j</sub> = x<sub>j</sub>y<sub>j</sub></span>, <span class="m">P<sub>j</sub> = x<sub>j</sub> ⊕ y<sub>j</sub></span>, <span class="m">c<sub>j+1</sub> = G<sub>j</sub> + P<sub>j</sub>c<sub>j</sub></span>. במבנה היררכי: <span class="m">T = (1 + 4 log<sub>k</sub> m)Δ</span>.</div></div>
+<div class="rule"><div class="rn">5</div><div><b>מספרים קצרים במחבר ארוך:</b> בודקים עד איזו רמה הנשא של הסיבית האחרונה שצריך באמת יורד.</div></div>
+</div>
+
+<div class="box legend" style="margin-top:40px"><b class="t">על המסמך</b>
+נבנה ישירות מקבצי ה-PDF של רון ב-<b>raw/recitations-ron/</b> (אין עדיין תמלול שלהם ב-<b>ai data</b>). כל טבלאות ה-RTN, הנוסחאות, הזמנים והתשובות לקוחים מהתרגולים, עם הפניה לעמוד. האיורים שורטטו מחדש. הקופסאות הסגולות, הטבלה של ה-1-Bus, המעקב המספרי בפקודת mult, הגרף של ה-Speedup, הנקודה על ra = rb ב-3-Bus, ציר הזמן של המחבר הטורי והבדיקות המספריות הם השלמות שלי.</div>
+
+</main></body></html>
