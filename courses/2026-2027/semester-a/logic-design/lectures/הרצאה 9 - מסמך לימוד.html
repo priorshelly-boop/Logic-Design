@@ -455,6 +455,22 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <li><b>כותבים לביטים:</b> <span class="m">ê = e + bias</span></li>
 <li><b>קוראים מהביטים:</b> <span class="m">e = ê − bias</span></li>
 </ul>
+<b>רגע, מה זה single ומה זה double?</b>
+תקן IEEE מגדיר <b>שני גדלים</b> של מספר בנקודה צפה. שניהם בנויים מאותם שלושה חלקים (סימן, אקספוננט, fraction) ועובדים באותן נוסחאות. ההבדל הוא רק בכמות הביטים שכל חלק מקבל:
+<table>
+<tr><th></th><th>single precision (דיוק יחיד)</th><th>double precision (דיוק כפול)</th></tr>
+<tr><td>גודל כולל</td><td>32 ביט (4 בתים)</td><td>64 ביט (8 בתים), <b>פי 2</b>, ומכאן השם "כפול"</td></tr>
+<tr><td>סימן</td><td>1 ביט</td><td>1 ביט</td></tr>
+<tr><td>אקספוננט (k)</td><td>8 ביט</td><td>11 ביט</td></tr>
+<tr><td>fraction (m)</td><td>23 ביט</td><td>52 ביט</td></tr>
+<tr><td>בשפות תכנות</td><td class="mono">float</td><td class="mono">double</td></tr>
+<tr><td>דיוק (הצעד ליד 1, <span class="m">2<sup>−m</sup></span>)</td><td class="m">2<sup>−23</sup> ≈ 1.2·10<sup>−7</sup></td><td class="m">2<sup>−52</sup> ≈ 2.2·10<sup>−16</sup></td></tr>
+<tr><td>בערך כמה ספרות עשרוניות מדויקות</td><td>7</td><td>16</td></tr>
+<tr><td>טווח (בערך)</td><td class="m">10<sup>−38</sup> … 10<sup>38</sup></td><td class="m">10<sup>−308</sup> … 10<sup>308</sup></td></tr>
+</table>
+<b>מה זה אומר בפועל:</b> יותר ביטי <b>fraction</b> נותנים יותר <b>דיוק</b> (יותר ספרות אחרי הנקודה), ויותר ביטי <b>אקספוננט</b> נותנים <b>טווח</b> גדול יותר (מספרים גדולים וקטנים יותר). double טוב יותר בשניהם, אבל תופס פי 2 זיכרון.
+המילה precision (דיוק) בשם מתייחסת בעיקר למספר ביטי ה-fraction. single מפורט בחלק 9, ו-double בחלק 11.<br>
+<b>הקשר ל-bias:</b> ה-bias תלוי רק ב-k, מספר ביטי האקספוננט. לכן הוא שונה בשני הפורמטים: 127 ב-single (k = 8) ו-1023 ב-double (k = 11). הנה איך מחשבים אותו:<br>
 <b>הנוסחה ל-bias, שלב אחר שלב</b> (k = מספר ביטי האקספוננט):
 <ol>
 <li>כמות הערכים ש-k ביטים יכולים להחזיק: <span class="m">2<sup>k</sup></span>. (לא מספר הביטים! למשל 8 ביטים מחזיקים 256 ערכים.)</li>
