@@ -499,9 +499,87 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <tr><td class="mono">11111111</td><td>= 0</td><td class="l">אינסוף</td><td>±∞</td></tr>
 <tr><td class="mono">11111111</td><td>≠ 0</td><td class="l">NaN, Not a Number (למשל 0/0)</td><td>–</td></tr>
 </table>
-<h4>הדוגמאות מהשקף, מפוענחות שלב אחר שלב</h4>
+
+<h4>קודם כול: מה זה "מנורמל" ומה זה "לא מנורמל"?</h4>
+<div class="box intu"><b class="t">מנורמל = כתיב מדעי "רגיל"</b>
+בכתיב מדעי עשרוני כותבים כל מספר כך שלפני הנקודה יש <b>ספרה אחת שאינה 0</b>: <span class="m">3.2·10⁵</span> ולא <span class="m">32·10⁴</span> ולא <span class="m">0.32·10⁶</span>. זה נקרא <b>מספר מנורמל</b>.<br>
+בבינארי הספרה היחידה שאינה 0 היא 1, ולכן כל מספר מנורמל נראה כך: <span class="m">1.xxxx × 2<sup>e</sup></span>. ה-1 הזה תמיד שם, ולכן לא שומרים אותו בביטים (זה "ה-1 הנסתר"). בביטים שומרים רק את ה-xxxx, וזה ה-fraction.</div>
+<div class="box intu"><b class="t">הבעיה: החזקה "נגמרת" למטה</b>
+ב-single החזקה הקטנה ביותר שמותרת למספר מנורמל היא <span class="m">e = −126</span> (כש-<span class="m">ê = 1</span>). לכן המספר המנורמל הקטן ביותר הוא <span class="m">1.000…0 × 2<sup>−126</sup></span>.<br>
+מה עושים עם מספר קטן יותר, למשל <span class="m">2<sup>−127</sup></span>? אי אפשר להקטין עוד את החזקה. הפתרון: <b>משאירים את החזקה תקועה על −126</b>, ומתחילים לכתוב <b>0 לפני הנקודה</b> ואפסים אחרי הנקודה:
+<span class="m">2<sup>−127</sup> = 0.1₂ × 2<sup>−126</sup></span>, <span class="m">2<sup>−128</sup> = 0.01₂ × 2<sup>−126</sup></span>, וכן הלאה.
+מספר שכתוב כך, עם <span class="m">0.</span> לפני הנקודה, הוא <b>לא מנורמל</b> (denormalized), כי הוא לא בצורה הרגילה <span class="m">1.xxx</span>.<br>
+<b>איך החומרה יודעת שאין 1 נסתר?</b> לפי השדה <span class="m">ê</span>: כשהוא כולו אפסים (<span class="m">ê = 0</span>), זה סימן מוסכם שאומר "כאן לפני הנקודה יש 0, לא 1".</div>
+<div class="box mine"><b class="t">"סולם" המספרים הכי קטנים, מלמעלה למטה</b>
+<table>
+<tr><th>ביטים (s ê fraction)</th><th>סוג</th><th>חישוב</th><th>ערך</th></tr>
+<tr><td class="mono">0 00000010 000…0</td><td>מנורמל</td><td class="l"><span class="m">ê = 2</span>, <span class="m">e = 2 − 127 = −125</span>, מנטיסה <span class="m">1.0</span></td><td class="m">2<sup>−125</sup></td></tr>
+<tr><td class="mono">0 00000001 111…1</td><td>מנורמל</td><td class="l"><span class="m">ê = 1</span>, <span class="m">e = 1 − 127 = −126</span>, מנטיסה <span class="m">1.111…1 = 2 − 2<sup>−23</sup></span></td><td class="m">(2 − 2<sup>−23</sup>)·2<sup>−126</sup> ≈ 2<sup>−125</sup></td></tr>
+<tr><td class="mono">0 00000001 000…0</td><td>מנורמל (הקטן ביותר)</td><td class="l"><span class="m">ê = 1</span>, <span class="m">e = −126</span>, מנטיסה <span class="m">1.0</span></td><td class="m">2<sup>−126</sup></td></tr>
+<tr><td class="mono">0 00000000 111…1</td><td><b>לא מנורמל</b> (הגדול ביותר)</td><td class="l"><span class="m">ê = 0</span>, החזקה <span class="m">−126</span>, מנטיסה <span class="m">0.111…1 = 1 − 2<sup>−23</sup></span></td><td class="m">(1 − 2<sup>−23</sup>)·2<sup>−126</sup>, צעד אחד מתחת ל-2<sup>−126</sup></td></tr>
+<tr><td class="mono">0 00000000 100…0</td><td>לא מנורמל</td><td class="l">מנטיסה <span class="m">0.1₂ = 0.5</span></td><td class="m">0.5·2<sup>−126</sup> = 2<sup>−127</sup></td></tr>
+<tr><td class="mono">0 00000000 010…0</td><td>לא מנורמל</td><td class="l">מנטיסה <span class="m">0.01₂ = 0.25</span></td><td class="m">0.25·2<sup>−126</sup> = 2<sup>−128</sup></td></tr>
+<tr><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+<tr><td class="mono">0 00000000 000…01</td><td>לא מנורמל (הקטן ביותר)</td><td class="l">מנטיסה <span class="m">0.000…01 = 2<sup>−23</sup></span></td><td class="m">2<sup>−23</sup>·2<sup>−126</sup> = 2<sup>−149</sup></td></tr>
+<tr><td class="mono">0 00000000 000…00</td><td>אפס</td><td class="l">מנטיסה <span class="m">0.0</span></td><td class="m">0</td></tr>
+</table>
+רואים שהמספרים יורדים ברצף, בלי קפיצות, מ-<span class="m">2<sup>−125</sup></span> דרך <span class="m">2<sup>−126</sup></span> ועד 0. בלי האזור הלא מנורמל, המספר הבא אחרי <span class="m">2<sup>−126</sup></span> כלפי מטה היה ישר 0.</div>
+
+<h4>הטבלה משקף 24, עמודה אחר עמודה</h4>
+<table>
+<tr><th>ê</th><th>e</th><th>Value</th><th>Type</th></tr>
+<tr><td>255</td><td>none</td><td>none</td><td>Infinity or NaN</td></tr>
+<tr><td>254</td><td>127</td><td class="m">(−1)<sup>s</sup>×(1.f₁f₂…)×2<sup>127</sup></td><td>Normalized</td></tr>
+<tr><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+<tr><td>2</td><td class="m">−125</td><td class="m">(−1)<sup>s</sup>×(1.f₁f₂…)×2<sup>−125</sup></td><td>Normalized</td></tr>
+<tr><td>1</td><td class="m">−126</td><td class="m">(−1)<sup>s</sup>×(1.f₁f₂…)×2<sup>−126</sup></td><td>Normalized</td></tr>
+<tr><td>0</td><td class="m">−126</td><td class="m">(−1)<sup>s</sup>×(<b>0</b>.f₁f₂…)×2<sup>−126</sup></td><td>Denormalized</td></tr>
+</table>
+<div class="box def"><b class="t">מה כל עמודה אומרת</b>
+<ul>
+<li><b>ê</b>: מה ש<b>כתוב בפועל</b> ב-8 ביטי האקספוננט, כמספר לא מסומן. 8 ביטים נותנים <span class="m">2⁸ = 256</span> ערכים, מ-0 עד 255.</li>
+<li><b>e</b>: <b>החזקה האמיתית</b> של 2 שבה כופלים. בשורות הרגילות <span class="m">e = ê − 127</span>.</li>
+<li><b>Value</b>: הנוסחה שנותנת את הערך: סימן, כפול מנטיסה, כפול <span class="m">2<sup>e</sup></span>.</li>
+<li><b>Type</b>: איזה סוג מספר זה.</li>
+</ul></div>
+<div class="box def"><b class="t">שורה אחר שורה, עם החישוב</b>
+<ol>
+<li><b>ê = 255</b> (בביטים <span class="mono">11111111</span>): ערך שמור. אם ה-fraction כולו 0 זה ±∞ (לפי s), ואחרת זה NaN. אין כאן חזקה אמיתית, ולכן בטבלה כתוב none.</li>
+<li><b>ê = 254</b> (<span class="mono">11111110</span>): <span class="m">e = 254 − 127 = 127</span>. זו החזקה הגדולה ביותר. מנטיסה <span class="m">1.f</span>, מנורמל.</li>
+<li><b>…</b>: כל השורות באמצע, מ-<span class="m">ê = 253</span> עד <span class="m">ê = 3</span>, עובדות באותה צורה: <span class="m">e = ê − 127</span>, מנטיסה <span class="m">1.f</span>.</li>
+<li><b>ê = 2</b> (<span class="mono">00000010</span>): <span class="m">e = 2 − 127 = −125</span>. מנורמל.</li>
+<li><b>ê = 1</b> (<span class="mono">00000001</span>): <span class="m">e = 1 − 127 = −126</span>. מנורמל, והחזקה הקטנה ביותר של מספר מנורמל.</li>
+<li><b>ê = 0</b> (<span class="mono">00000000</span>): <b>לא מנורמל</b>. כאן שני דברים משתנים: (א) לפני הנקודה <b>0</b> ולא 1; (ב) החזקה היא <span class="m">−126</span>, ו<b>לא</b> <span class="m">0 − 127 = −127</span> כפי שהיינו מצפים מהנוסחה.</li>
+</ol></div>
+<div class="box warn"><b class="t">למה ב-ê = 0 החזקה היא −126 ולא −127?</b>
+הכלל בשקף 21: החזקה של לא מנורמל היא <span class="m">1 − bias = 1 − 127 = −126</span>, כלומר <b>אותה חזקה כמו ב-ê = 1</b>. הסיבה: רציפות, שלא יישאר חור בין המספרים.<br>
+<b>מה קורה עם −126 (כמו בתקן):</b> הלא מנורמלים הם <span class="m">0.f × 2<sup>−126</sup></span>, מ-0 עד <span class="m">0.111…1 × 2<sup>−126</sup></span>, שזה צעד אחד בדיוק מתחת למנורמל הקטן ביותר <span class="m">1.000…0 × 2<sup>−126</sup></span>. הכול רציף.<br>
+<b>מה היה קורה עם −127:</b> הלא מנורמלים היו <span class="m">0.f × 2<sup>−127</sup></span>, והגדול שבהם <span class="m">0.111…1 × 2<sup>−127</sup> ≈ 2<sup>−127</sup></span>, כלומר חצי מ-<span class="m">2<sup>−126</sup></span>. בין <span class="m">2<sup>−127</sup></span> ל-<span class="m">2<sup>−126</sup></span> לא היה אף מספר: חור.</div>
+<div class="box mine"><b class="t">דוגמה מוקטנת שרואים בה הכול: פורמט "צעצוע" של 6 ביטים</b>
+נניח פורמט עם ביט סימן, <b>3 ביטי אקספוננט</b> ו-<b>2 ביטי fraction</b>. אז <span class="m">bias = 2<sup>3−1</sup> − 1 = 3</span>, מנורמלים ב-<span class="m">ê = 1…6</span>, וחזקת הלא מנורמלים <span class="m">1 − 3 = −2</span>. נרשום את כל המספרים החיוביים הקטנים (ביחידות של <span class="m">1/16</span>):
+<table>
+<tr><th>ê</th><th>fraction</th><th>סוג</th><th>חישוב</th><th>ערך</th></tr>
+<tr><td>000</td><td>00</td><td>אפס</td><td class="m">0.00₂ × 2<sup>−2</sup></td><td class="m">0</td></tr>
+<tr><td>000</td><td>01</td><td>לא מנורמל</td><td class="m">0.01₂ × 2<sup>−2</sup> = 0.25 × 0.25</td><td class="m">1/16</td></tr>
+<tr><td>000</td><td>10</td><td>לא מנורמל</td><td class="m">0.10₂ × 2<sup>−2</sup> = 0.5 × 0.25</td><td class="m">2/16</td></tr>
+<tr><td>000</td><td>11</td><td>לא מנורמל</td><td class="m">0.11₂ × 2<sup>−2</sup> = 0.75 × 0.25</td><td class="m">3/16</td></tr>
+<tr><td>001</td><td>00</td><td>מנורמל</td><td class="m">1.00₂ × 2<sup>1−3</sup> = 1 × 0.25</td><td class="m">4/16</td></tr>
+<tr><td>001</td><td>01</td><td>מנורמל</td><td class="m">1.01₂ × 2<sup>−2</sup> = 1.25 × 0.25</td><td class="m">5/16</td></tr>
+<tr><td>001</td><td>10</td><td>מנורמל</td><td class="m">1.10₂ × 2<sup>−2</sup> = 1.5 × 0.25</td><td class="m">6/16</td></tr>
+<tr><td>001</td><td>11</td><td>מנורמל</td><td class="m">1.11₂ × 2<sup>−2</sup> = 1.75 × 0.25</td><td class="m">7/16</td></tr>
+<tr><td>010</td><td>00</td><td>מנורמל</td><td class="m">1.00₂ × 2<sup>2−3</sup> = 1 × 0.5</td><td class="m">8/16</td></tr>
+</table>
+הערכים: <span class="m">0, 1, 2, 3, 4, 5, 6, 7, 8</span> (כפול <span class="m">1/16</span>). <b>רצף מושלם</b>, והמעבר מ-3/16 (לא מנורמל) ל-4/16 (מנורמל) הוא באותו צעד כמו כל השאר.<br>
+<b>ואם הלא מנורמלים היו עם חזקה <span class="m">0 − 3 = −3</span>?</b> אז היו מתקבלים <span class="m">0.01₂ × 2<sup>−3</sup> = 1/32</span>, <span class="m">0.10₂ × 2<sup>−3</sup> = 2/32</span>, <span class="m">0.11₂ × 2<sup>−3</sup> = 3/32</span>, כלומר <span class="m">0.5/16, 1/16, 1.5/16</span>, והמספר הבא כבר <span class="m">4/16</span>. בין <span class="m">1.5/16</span> ל-<span class="m">4/16</span> אין אף מספר: בדיוק החור שהתקן רוצה למנוע.</div>
+<h4>12 הדוגמאות שמתחת לטבלה בשקף, מפוענחות שלב אחר שלב</h4>
 <table>
 <tr><th>s ê fraction</th><th>פענוח</th><th>ערך</th></tr>
+<tr><td class="mono">0 00000000 000…0</td><td class="l">s=0. <span class="m">ê = 0</span> וגם fraction = 0: לפי הכלל זה אפס</td><td class="m">+0</td></tr>
+<tr><td class="mono">1 00000000 000…0</td><td class="l">s=1. <span class="m">ê = 0</span> וגם fraction = 0: אפס עם סימן מינוס. ערכו כמו 0, אבל הביטים שונים</td><td class="m">−0</td></tr>
+<tr><td class="mono">0 11111111 000…0</td><td class="l">s=0. <span class="m">ê = 255</span> (כל הביטים 1) ו-fraction = 0</td><td class="m">+∞</td></tr>
+<tr><td class="mono">1 11111111 000…0</td><td class="l">s=1. <span class="m">ê = 255</span> ו-fraction = 0</td><td class="m">−∞</td></tr>
+<tr><td class="mono">0 11111111 0000010…0</td><td class="l"><span class="m">ê = 255</span> ו-fraction ≠ 0 (יש ביט 1 אחד): לא מספר. הסימן לא משנה</td><td>NaN</td></tr>
+<tr><td class="mono">1 11111111 00100010001001010101010</td><td class="l"><span class="m">ê = 255</span> ו-fraction ≠ 0: גם NaN. כל fraction שאינו 0 עם ê = 255 הוא NaN</td><td>NaN</td></tr>
 <tr><td class="mono">0 10000000 000…0</td><td class="l">s=0 (חיובי). <span class="m">ê = 10000000₂ = 128</span>, ולכן <span class="m">e = 128 − 127 = 1</span>. fraction כולו אפסים, ולכן המנטיסה <span class="m">1.000… = 1.0</span></td><td class="m">+1.0·2¹ = 2</td></tr>
 <tr><td class="mono">0 10000001 101000…0</td><td class="l">s=0 (חיובי). <span class="m">ê = 10000001₂ = 128 + 1 = 129</span>, ולכן <span class="m">e = 129 − 127 = 2</span>. המנטיסה <span class="m">1.101₂ = 1 + 0.5 + 0 + 0.125 = 1.625</span></td><td class="m">+1.625·2² = 1.625·4 = 6.5</td></tr>
 <tr><td class="mono">1 10000001 101000…0</td><td class="l">s=1 (שלילי). <span class="m">ê = 10000001₂ = 128 + 1 = 129</span>, ולכן <span class="m">e = 129 − 127 = 2</span>. המנטיסה <span class="m">1.101₂ = 1 + 0.5 + 0 + 0.125 = 1.625</span></td><td class="m">−1.625·2² = −1.625·4 = −6.5</td></tr>
