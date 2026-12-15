@@ -68,7 +68,7 @@
   <li><a href="#add">חיבור וחיסור בנקודה צפה, והחומרה</a> <span class="slide">שקפים 31–34</span></li>
   <li><a href="#mul">כפל וחילוק בנקודה צפה</a> <span class="slide">שקפים 35–36</span></li>
   <li><a href="#round">שיטות עיגול וסיכום ביניים</a> <span class="slide">שקפים 37–38</span></li>
-  <li><a href="#exam">שאלות מבחינות (תרגילים 1–6)</a> <span class="slide">שקפים 39–44</span></li>
+  <li><a href="#exam">שאלות מבחינות (תרגילים 1–7)</a> <span class="slide">שקפים 39–44</span></li>
   <li><a href="#end">סיכום ההרצאה</a> <span class="slide">שקפים 45–46</span></li>
   <li><a href="#sum">דף נוסחאות מרוכז וטעויות נפוצות</a></li>
 </ol>
@@ -972,7 +972,7 @@ k = מספר ביטי האקספוננט, m = מספר ביטי ה-fraction. ב-
 </ul>
 
 <!-- ================================================================== -->
-<h2 id="exam">16. שאלות מבחינות <span class="slide">שקפים 39–44 + שאלה 6 מההרצאה</span></h2>
+<h2 id="exam">16. שאלות מבחינות <span class="slide">שקפים 39–44 + שאלות 6 ו-8 מההרצאה</span></h2>
 
 <div class="box def"><b class="t">כלים שחוזרים בכל השאלות כאן (כדאי לקרוא לפני)</b>
 <ul>
@@ -1232,6 +1232,106 @@ A הוא פשוט השלם 1344: הוא קטן מ-<span class="m">2<sup>23</sup>
 <li>להציב בנוסחה של התקן, בדיוק כפי שהיא כתובה, ולפשט לצורה של התשובות (<span class="m">שלם · 2<sup>חזקה</sup></span>).</li>
 </ol></div>
 
+
+<h3>תרגיל 7: לקודד את −7.5 באותו תקן של 12 ביט <span class="slide">שאלה 8 שהוצגה בהרצאה · מבחן תכן לוגי 2023 חורף מועד ב, שאלה 10</span></h3>
+<p><b>הנתונים (כפי שהוצגו בהרצאה):</b> "נתון מספר −7.5 בייצוג עשרוני. רשום את המספר על פי הייצוג בתקן floating point החדש (בטא בבסיס הקסהדצימלי)."</p>
+<p>זה אותו תקן כמו בתרגיל 6 (אותו מבחן, אותה הגדרה). הפעם הכיוון הפוך: מקבלים מספר עשרוני וצריך לבנות ממנו את 12 הביטים.</p>
+
+<div class="box def"><b class="t">תזכורת: התקן</b>
+12 ביטים: <b>S</b> (1 ביט), אחריו <b>e</b> (6 ביטים, unsigned), ואחריו <b>f</b> (5 ביטים).
+<div class="eq"><span class="m">value = 0.f<sub>1</sub>…f<sub>5</sub> · 2<sup>(e−31)</sup> · (−1)<sup>S</sup></span></div>
+<b>המטרה:</b> לכתוב את −7.5 בדיוק בצורה <span class="m">(−1)<sup>S</sup> · 0.f<sub>1</sub>…f<sub>5</sub> · 2<sup>E</sup></span>, ואז לחלץ ממנה S, f ו-<span class="m">e = E + 31</span>.
+<span class="why">(כאן E היא החזקה האמיתית. מהנוסחה <span class="m">E = e − 31</span>, ולכן בכיוון ההפוך <span class="m">e = E + 31</span>. זה בדיוק <span class="m">ê = e + bias</span> של IEEE, עם <span class="m">bias = 2<sup>6−1</sup> − 1 = 31</span>.)</span></div>
+
+<div class="box def"><b class="t">שלב 1: הסימן</b>
+<p>הנוסחה <span class="m">(−1)<sup>S</sup></span>: כדי לקבל −1 צריך <span class="m">S = 1</span>, כי <span class="m">(−1)<sup>1</sup> = −1</span>. לכן <b><span class="m">S = 1</span></b>.</p>
+<p>מעכשיו עובדים רק עם הגודל, <span class="m">7.5</span>, בלי המינוס. <span class="why">(בתקן הזה הסימן נשמר בביט נפרד, "גודל וסימן", ולכן <b>לא</b> עושים משלים ל-2.)</span></p></div>
+
+<div class="box def"><b class="t">שלב 2: 7.5 לבינארי</b>
+<p>מפרידים לחלק שלם (7) ולחלק שבור (0.5), וממירים כל אחד בשיטה שלו.</p>
+<p><b>החלק השלם, 7:</b> מחלקים ב-2 שוב ושוב ורושמים את השארית. <span class="why">(כל שארית היא הביט הבא מימין לשמאל, ולכן קוראים אותן מלמטה למעלה.)</span></p>
+<ol>
+<li><span class="m">7 ÷ 2 = 3</span>, שארית <b>1</b></li>
+<li><span class="m">3 ÷ 2 = 1</span>, שארית <b>1</b></li>
+<li><span class="m">1 ÷ 2 = 0</span>, שארית <b>1</b> (הגענו ל-0, עוצרים)</li>
+</ol>
+<p>מלמטה למעלה: <span class="m">7 = 111<sub>2</sub></span>. בדיקה: <span class="m">4 + 2 + 1 = 7</span> ✓.</p>
+<p><b>החלק השבור, 0.5:</b> כופלים ב-2 שוב ושוב. החלק השלם של התוצאה (0 או 1) הוא הביט הבא אחרי הנקודה. <span class="why">(הכפלה ב-2 מזיזה את הנקודה מקום אחד ימינה, ולכן הביט הראשון אחרי הנקודה "קופץ" לחלק השלם.)</span></p>
+<ol>
+<li><span class="m">0.5 × 2 = 1.0</span>: החלק השלם <b>1</b>, ונשאר <span class="m">0.0</span>. נשאר 0, ולכן עוצרים.</li>
+</ol>
+<p>כלומר <span class="m">0.5 = 0.1<sub>2</sub></span>. בדיקה: <span class="m">1 · 2<sup>−1</sup> = ½</span> ✓.</p>
+<p><b>יחד:</b> <span class="m">7.5 = 111.1<sub>2</sub></span>. בדיקה: <span class="m">4 + 2 + 1 + 0.5 = 7.5</span> ✓.</p></div>
+
+<div class="box def"><b class="t">שלב 3: מביאים לצורה <span class="m">0.f · 2<sup>E</sup></span></b>
+<p>בתקן הזה המנטיסה היא <span class="m">0.f</span>: הנקודה צריכה לעמוד <b>לפני</b> כל הספרות. כרגע <span class="m">111.1</span>, ולכן מזיזים את הנקודה שמאלה עד שהיא עומדת לפני ה-1 הראשון:</p>
+<pre class="mono" dir="ltr" style="text-align:left">111.1   =  11.11 · 2^1   =  1.111 · 2^2   =  0.1111 · 2^3</pre>
+<p><b>למה מוסיפים 1 לחזקה בכל הזזה?</b> כל הזזה של הנקודה מקום אחד שמאלה מחלקת את המספר ב-2. כדי שהערך לא ישתנה, כופלים ב-2, כלומר מעלים את החזקה ב-1. הזזנו 3 מקומות, ולכן <b><span class="m">E = 3</span></b>.</p>
+<p><b>בדיקה:</b> <span class="m">0.1111<sub>2</sub> = ½ + ¼ + ⅛ + 1/16 = 8/16 + 4/16 + 2/16 + 1/16 = 15/16</span>, ו-<span class="m">15/16 · 2<sup>3</sup> = 15/16 · 8 = 120/16 = 7.5</span> ✓.</p>
+<p><b>למה עוצרים דווקא כשהספרה הראשונה אחרי הנקודה היא 1?</b> כך אין אפסים מיותרים בתחילת ה-f, וכל 5 הביטים מנוצלים לספרות אמיתיות, וזה נותן הכי הרבה דיוק. זה ה"נרמול" של התקן הזה. שימי לב שכאן ה-1 הראשון <b>נשמר</b> בביט <span class="m">f<sub>1</sub></span>: אין 1 נסתר כמו ב-IEEE.</p></div>
+
+<div class="box def"><b class="t">שלב 4: שדה f (5 ביטים)</b>
+<p>הספרות אחרי הנקודה הן <span class="m">1111</span>, כלומר 4 ספרות, אבל לשדה יש 5 ביטים. משלימים <b>באפס מימין</b>: <bdo dir="ltr" class="mono">11110</bdo>.</p>
+<p><span class="why">למה מימין? כי אלה ספרות אחרי הנקודה. אפס בסוף שבר לא משנה את ערכו (<span class="m">0.1111 = 0.11110</span>, כמו ש-0.5 = 0.50). אפס משמאל היה מזיז את כל הספרות ומשנה את הערך (<span class="m">0.01111 ≠ 0.1111</span>).</span></p>
+<p>בדיקה: <span class="m">0.11110<sub>2</sub> = (11110 כשלם)/2<sup>5</sup> = (16+8+4+2)/32 = 30/32 = 15/16</span> ✓.</p></div>
+
+<div class="box def"><b class="t">שלב 5: שדה e (6 ביטים)</b>
+<p><b>הנוסחה:</b> <span class="m">e = E + 31</span> <span class="why">(כי בנוסחת התקן החזקה היא <span class="m">e − 31</span>, ו-31 הוא ה-bias: <span class="m">2<sup>6−1</sup> − 1</span>)</span>. מציבים <span class="m">E = 3</span>: <span class="m">e = 3 + 31 = 34</span>.</p>
+<p><b>34 לבינארי</b>, חילוק חוזר ב-2:</p>
+<ol>
+<li><span class="m">34 ÷ 2 = 17</span>, שארית <b>0</b></li>
+<li><span class="m">17 ÷ 2 = 8</span>, שארית <b>1</b></li>
+<li><span class="m">8 ÷ 2 = 4</span>, שארית <b>0</b></li>
+<li><span class="m">4 ÷ 2 = 2</span>, שארית <b>0</b></li>
+<li><span class="m">2 ÷ 2 = 1</span>, שארית <b>0</b></li>
+<li><span class="m">1 ÷ 2 = 0</span>, שארית <b>1</b></li>
+</ol>
+<p>מלמטה למעלה: <span class="m">34 = 100010<sub>2</sub></span>. בדיקה: <span class="m">32 + 2 = 34</span> ✓. יצאו בדיוק 6 ביטים, כך שאין צורך לרפד. <span class="why">(אילו יצאו פחות, היינו מרפדים באפסים <b>משמאל</b>, כי זה מספר שלם, ואפס בתחילת שלם לא משנה אותו.)</span></p>
+<p>בדיקה שהערך בטווח: e הוא 6 ביטים unsigned, כלומר בין 0 ל-<span class="m">2<sup>6</sup> − 1 = 63</span>. 34 בתוך הטווח ✓.</p></div>
+
+<div class="box def"><b class="t">שלב 6: מרכיבים 12 ביטים וממירים להקסה</b>
+<p>לפי הסדר של התקן, S, אחריו e, אחריו f:</p>
+<pre class="mono" dir="ltr" style="text-align:left">S | e      | f
+1 | 100010 | 11110    →   110001011110</pre>
+<p><b>מקבצים לרביעיות, מימין לשמאל</b> <span class="why">(כל ספרת הקסה = 4 ביטים; 12 ביטים = 3 ספרות)</span>:</p>
+<ol>
+<li><bdo dir="ltr" class="mono">1100</bdo> = <span class="m">8 + 4 = 12</span> = <b>C</b></li>
+<li><bdo dir="ltr" class="mono">0101</bdo> = <span class="m">4 + 1 = 5</span> = <b>5</b></li>
+<li><bdo dir="ltr" class="mono">1110</bdo> = <span class="m">8 + 4 + 2 = 14</span> = <b>E</b></li>
+</ol>
+<p>שימי לב: גם כאן גבולות הרביעיות (אחרי ביט 4 ואחרי ביט 8) לא נופלים על גבולות השדות (אחרי ביט 1 ואחרי ביט 7). לכן קודם מרכיבים את כל 12 הביטים, ורק אז חותכים לרביעיות.</p>
+<p><b>התשובה:</b> <span class="m">−7.5 = C5E</span> (בהקסה). זו תשובה א' במבחן, וזו גם התשובה שמסומנת בפתרון הרשמי.</p></div>
+
+<div class="fig"><svg viewBox="0 0 860 210" width="860" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="14"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#33415c"/></marker><marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker></defs><text x="155.0" y="22" font-size="12" fill="#5b6475" text-anchor="middle" font-weight="normal" direction="rtl">S</text><text x="330.0" y="22" font-size="12" fill="#5b6475" text-anchor="middle" font-weight="normal" direction="rtl">e (6 ביט, unsigned)</text><text x="605.0" y="22" font-size="12" fill="#5b6475" text-anchor="middle" font-weight="normal" direction="rtl">f₁…f₅ (5 ביט)</text><text x="155.0" y="44" font-size="13" fill="#33415c" text-anchor="middle" font-weight="700">S = 1</text><text x="330" y="44" font-size="13" fill="#33415c" text-anchor="middle" font-weight="700">e = 34 = 100010₂</text><text x="605.0" y="44" font-size="13" fill="#33415c" text-anchor="middle" font-weight="700">f = 11110</text><rect x="130" y="56" width="50" height="34" fill="#cfe8ff" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="155.0" y="78.6" font-size="16" fill="#33415c" text-anchor="middle" font-weight="600">1</text><text x="155.0" y="104" font-size="11" fill="#5b6475" text-anchor="middle" font-weight="normal">11</text><rect x="180" y="56" width="50" height="34" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="205.0" y="78.6" font-size="16" fill="#33415c" text-anchor="middle" font-weight="600">1</text><text x="205.0" y="104" font-size="11" fill="#5b6475" text-anchor="middle" font-weight="normal">10</text><rect x="230" y="56" width="50" height="34" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="255.0" y="78.6" font-size="16" fill="#33415c" text-anchor="middle" font-weight="600">0</text><text x="255.0" y="104" font-size="11" fill="#5b6475" text-anchor="middle" font-weight="normal">9</text><rect x="280" y="56" width="50" height="34" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="305.0" y="78.6" font-size="16" fill="#33415c" text-anchor="middle" font-weight="600">0</text><text x="305.0" y="104" font-size="11" fill="#5b6475" text-anchor="middle" font-weight="normal">8</text><rect x="330" y="56" width="50" height="34" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="355.0" y="78.6" font-size="16" fill="#33415c" text-anchor="middle" font-weight="600">0</text><text x="355.0" y="104" font-size="11" fill="#5b6475" text-anchor="middle" font-weight="normal">7</text><rect x="380" y="56" width="50" height="34" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="405.0" y="78.6" font-size="16" fill="#33415c" text-anchor="middle" font-weight="600">1</text><text x="405.0" y="104" font-size="11" fill="#5b6475" text-anchor="middle" font-weight="normal">6</text><rect x="430" y="56" width="50" height="34" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="455.0" y="78.6" font-size="16" fill="#33415c" text-anchor="middle" font-weight="600">0</text><text x="455.0" y="104" font-size="11" fill="#5b6475" text-anchor="middle" font-weight="normal">5</text><rect x="480" y="56" width="50" height="34" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="505.0" y="78.6" font-size="16" fill="#33415c" text-anchor="middle" font-weight="600">1</text><text x="505.0" y="104" font-size="11" fill="#5b6475" text-anchor="middle" font-weight="normal">4</text><rect x="530" y="56" width="50" height="34" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="555.0" y="78.6" font-size="16" fill="#33415c" text-anchor="middle" font-weight="600">1</text><text x="555.0" y="104" font-size="11" fill="#5b6475" text-anchor="middle" font-weight="normal">3</text><rect x="580" y="56" width="50" height="34" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="605.0" y="78.6" font-size="16" fill="#33415c" text-anchor="middle" font-weight="600">1</text><text x="605.0" y="104" font-size="11" fill="#5b6475" text-anchor="middle" font-weight="normal">2</text><rect x="630" y="56" width="50" height="34" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="655.0" y="78.6" font-size="16" fill="#33415c" text-anchor="middle" font-weight="600">1</text><text x="655.0" y="104" font-size="11" fill="#5b6475" text-anchor="middle" font-weight="normal">1</text><rect x="680" y="56" width="50" height="34" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="705.0" y="78.6" font-size="16" fill="#33415c" text-anchor="middle" font-weight="600">0</text><text x="705.0" y="104" font-size="11" fill="#5b6475" text-anchor="middle" font-weight="normal">0</text><rect x="130" y="120" width="200" height="26" fill="#f4f6fb" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="230" y="138" font-size="15" fill="#0b63b6" text-anchor="middle" font-weight="700">C</text><rect x="330" y="120" width="200" height="26" fill="#f4f6fb" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="430" y="138" font-size="15" fill="#0b63b6" text-anchor="middle" font-weight="700">5</text><rect x="530" y="120" width="200" height="26" fill="#f4f6fb" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="630" y="138" font-size="15" fill="#0b63b6" text-anchor="middle" font-weight="700">E</text><text x="430" y="185" font-size="15" fill="#0b63b6" text-anchor="middle" font-weight="700">−7.5 = −0.11110₂·2^3 = 0xC5E</text></svg></div>
+
+<div class="box def"><b class="t">שלב 7: בדיקה, מפענחים בחזרה (כמו בתרגיל 6)</b>
+<ol>
+<li>מהקסה לבינארי ולשדות: <bdo dir="ltr" class="mono">C5E → 1100 0101 1110 → S=1 | e=100010 | f=11110</bdo>.</li>
+<li>סימן: <span class="m">(−1)<sup>1</sup> = −1</span>.</li>
+<li>חזקה: <span class="m">e = 32 + 2 = 34</span>, ו-<span class="m">e − 31 = 3</span>.</li>
+<li>מנטיסה: <span class="m">0.11110<sub>2</sub> = 30/32 = 15/16</span>.</li>
+<li>ערך: <span class="m">−1 · 15/16 · 2<sup>3</sup> = −15/16 · 8 = −120/16 = −7.5</span> ✓.</li>
+</ol></div>
+
+<div class="box warn"><b class="t">מלכודות בשאלה הזו (ומה הן נותנות)</b>
+<ol>
+<li><b>להשמיט 1 נסתר כמו ב-IEEE:</b> לכתוב <span class="m">1.111·2<sup>2</sup></span>, לשמור <span class="m">f = 11100</span> ו-<span class="m">e = 2 + 31 = 33</span>. יוצא <span class="mono">C3C</span>, שערכו <span class="m">−0.111<sub>2</sub>·2<sup>2</sup> = −3.5</span>. לא נכון: בתקן הזה אין 1 נסתר.</li>
+<li><b>לשכוח להוסיף 31:</b> <span class="m">e = 3 = 000011</span>, ויוצא <span class="mono">87E</span>.</li>
+<li><b>לרפד את f משמאל:</b> <span class="m">f = 01111</span> בלי לשנות את החזקה מקבלים ערך של חצי, <span class="m">−3.75</span>.</li>
+<li><b>לעשות משלים ל-2 ל-7.5:</b> הסימן נמצא רק בביט S, והגודל נשמר כמו שהוא.</li>
+<li><b>לא לנרמל:</b> <span class="m">0.01111·2<sup>4</sup></span> שווה גם הוא 7.5 ונותן <span class="mono">C6F</span> (<span class="m">e = 35</span>). אבל הוא מבזבז ביט על אפס מוביל, ולא מופיע בתשובות. הצורה המקובלת היא עם <span class="m">f<sub>1</sub> = 1</span>.</li>
+</ol></div>
+
+<div class="box mine"><b class="t">המתכון הכללי לקידוד מספר עשרוני בתקן "חדש"</b>
+<ol>
+<li>סימן: שלילי → S = 1, חיובי → S = 0. ממשיכים עם הגודל.</li>
+<li>ממירים לבינארי: חלק שלם בחילוק ב-2 (שאריות מלמטה למעלה), חלק שבור בכפל ב-2 (ביטים מלמעלה למטה).</li>
+<li>מזיזים את הנקודה לצורה שהתקן דורש (כאן <span class="m">0.1xxx</span>; ב-IEEE <span class="m">1.xxx</span>). כל הזזה שמאלה מוסיפה 1 לחזקה, וכל הזזה ימינה מורידה 1.</li>
+<li>f: הספרות אחרי הנקודה (ב-IEEE בלי ה-1 שלפני הנקודה), מרופדות באפסים <b>מימין</b>.</li>
+<li>e: <span class="m">E + bias</span>, בבינארי, מרופד באפסים <b>משמאל</b> לאורך השדה.</li>
+<li>מרכיבים S | e | f, חותכים לרביעיות מימין, וממירים כל רביעייה לספרת הקסה. בסוף בודקים בפענוח הפוך.</li>
+</ol></div>
+
 <h2 id="end">17. סיכום ההרצאה <span class="slide">שקפים 45–46</span></h2>
 <ul>
 <li>מימוש shifter: עם MUX מורכב (8→1), ועם MUX פשוט (2→1) ברמות.</li>
@@ -1249,7 +1349,7 @@ A הוא פשוט השלם 1344: הוא קטן מ-<span class="m">2<sup>23</sup>
 <table>
 <tr><th>נושא</th><th>נוסחה / עובדה</th><th>איפה</th></tr>
 <tr><td>ערך מספר בינארי</td><td class="l"><span class="m">(x<sub>n−1</sub>…x<sub>0</sub>.x<sub>−1</sub>…x<sub>−q</sub>)<sub>2</sub> = Σ x<sub>k</sub>·2<sup>k</sup></span>. משקלות: <span class="m">…8, 4, 2, 1 . ½, ¼, ⅛…</span></td><td>2, 5</td></tr>
-<tr><td>עשרוני → בינארי, חלק שלם</td><td class="l">מחלקים ב-2 שוב ושוב, רושמים שאריות, וקוראים אותן <b>מלמטה למעלה</b></td><td>16 תרגיל 5</td></tr>
+<tr><td>עשרוני → בינארי, חלק שלם</td><td class="l">מחלקים ב-2 שוב ושוב, רושמים שאריות, וקוראים אותן <b>מלמטה למעלה</b></td><td>16 תרגילים 5, 7</td></tr>
 <tr><td>עשרוני → בינארי, חלק שבור</td><td class="l">כופלים ב-2 שוב ושוב, החלק השלם (0 או 1) הוא הביט הבא, וקוראים <b>מלמעלה למטה</b></td><td>10, 12, 16</td></tr>
 <tr><td>בינארי ↔ הקסה</td><td class="l">כל ספרת הקסה = 4 ביטים (משקלות 8,4,2,1). <span class="m">A=10, B=11, C=12, D=13, E=14, F=15</span>. מקבצים מהנקודה החוצה</td><td>12, 16</td></tr>
 <tr><td>שבר בינארי כשלם</td><td class="l"><span class="m">0.f<sub>1</sub>…f<sub>m</sub> = (f כשלם) / 2<sup>m</sup></span> (למשל <span class="m">0.01101<sub>2</sub> = 13/32</span>)</td><td>16 תרגיל 6</td></tr>
@@ -1295,7 +1395,8 @@ A הוא פשוט השלם 1344: הוא קטן מ-<span class="m">2<sup>23</sup>
 <tr><td>קידוד מספר</td><td class="l">בינארי → הזזת הנקודה עד <span class="m">1.xxx</span> (מספר ההזזות = e) → <span class="m">ê = e + bias</span> → fraction = מה שאחרי ה-"1.", מרופד באפסים <b>מימין</b> → הקסה</td><td>12, 16</td></tr>
 <tr><td>ערך הביט האחרון</td><td class="l">הביט הימני של ה-fraction שווה <span class="m">2<sup>e−m</sup></span> (single: <span class="m">2<sup>e−23</sup></span>; תרגיל 3: <span class="m">2<sup>17−23</sup> = 1/64</span>)</td><td>16 תרגיל 3</td></tr>
 <tr><td>ספירות single</td><td class="l">חיוביים בלי ∞: <span class="m">255·2<sup>23</sup> − 1</span>. כל הערכים בלי ±∞ ו-NaN, ±0 כאחד: <span class="m">2<sup>32</sup> − 2<sup>24</sup> − 1</span>. כללי: <span class="m">(2<sup>k</sup>−1)·2<sup>m</sup> − 1</span></td><td>16 תרגילים 1–2</td></tr>
-<tr><td>תקן FP "חדש" במבחן</td><td class="l">מציבים בדיוק בנוסחה שבהגדרה. למשל 1/6/5: <span class="m">0.f·2<sup>e−31</sup>·(−1)<sup>S</sup></span>, בלי 1 נסתר ובלי מקרים מיוחדים</td><td>16 תרגיל 6</td></tr>
+<tr><td>תקן FP "חדש" במבחן</td><td class="l">מציבים בדיוק בנוסחה שבהגדרה. למשל 1/6/5: <span class="m">0.f·2<sup>e−31</sup>·(−1)<sup>S</sup></span>, בלי 1 נסתר ובלי מקרים מיוחדים</td><td>16 תרגילים 6–7</td></tr>
+<tr><td>קידוד בתקן "חדש"</td><td class="l">S לפי הסימן → גודל לבינארי → הזזת נקודה לצורה שבתקן (כאן <span class="m">0.1xxx·2<sup>E</sup></span>; כל הזזה שמאלה = <span class="m">E+1</span>) → f מרופד <b>מימין</b> → <span class="m">e = E + 31</span> מרופד <b>משמאל</b> → S|e|f → רביעיות → הקסה</td><td>16 תרגיל 7</td></tr>
 </table>
 
 <h3>ה. פעולות ועיגול</h3>
@@ -1313,6 +1414,7 @@ A הוא פשוט השלם 1344: הוא קטן מ-<span class="m">2<sup>23</sup>
 <li>לשכוח להוסיף bias (או להוסיף אותו פעמיים כשמחברים שני ê).</li>
 <li>לרפד את ה-fraction באפסים משמאל במקום מימין.</li>
 <li>לחתוך שדות לפי ספרות ההקסה במקום לפי מספר הביטים של כל שדה.</li>
+<li>לרפד שדה אקספוננט (שלם) מימין או שדה fraction (שבר) משמאל. שלם: אפסים משמאל. שבר: אפסים מימין.</li>
 <li>לספור את 0 כחיובי.</li>
 <li>לבלבל בין ê=0 (לא מנורמל, החזקה −126 ולא −127) לבין e=0.</li>
 <li>בנקודה קבועה מסומנת: לשכוח שיש ביט סימן נוסף (<span class="m">n = p+q+1</span>).</li>
