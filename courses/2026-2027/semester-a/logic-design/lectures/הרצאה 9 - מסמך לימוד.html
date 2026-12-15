@@ -40,7 +40,7 @@
   @media print{h2{page-break-before:always} .fig,table,.box{page-break-inside:avoid}}
 </style>
 
-<style>td.m,td .m{white-space:normal} .why{color:#6b4fa3;font-size:14px}pre{direction:ltr;background:#fbfbfd;border:1px solid #d9dee7;border-radius:8px;padding:8px 14px;font-size:15px;overflow-x:auto}</style>
+<style>td.m,td .m{white-space:normal} bdo.mono{white-space:nowrap;display:inline-block} .why{color:#6b4fa3;font-size:14px}pre{direction:ltr;background:#fbfbfd;border:1px solid #d9dee7;border-radius:8px;padding:8px 14px;font-size:15px;overflow-x:auto}</style>
 </head>
 <body>
 <main>
@@ -70,7 +70,7 @@
   <li><a href="#round">שיטות עיגול וסיכום ביניים</a> <span class="slide">שקפים 37–38</span></li>
   <li><a href="#exam">שאלות מבחינות (תרגילים 1–7)</a> <span class="slide">שקפים 39–44</span></li>
   <li><a href="#end">סיכום ההרצאה</a> <span class="slide">שקפים 45–46</span></li>
-  <li><a href="#sum">דף נוסחאות מרוכז וטעויות נפוצות</a></li>
+  <li><a href="#sum">דף נוסחאות מרוכז וטעויות נפוצות</a> (כולל <a href="#howto">מדריך: ממספר לא שלם לנקודה צפה</a>)</li>
 </ol>
 </div>
 
@@ -1343,14 +1343,144 @@ A הוא פשוט השלם 1344: הוא קטן מ-<span class="m">2<sup>23</sup>
 
 <!-- ================================================================== -->
 <h2 id="sum">18. דף נוסחאות מרוכז וטעויות נפוצות</h2>
-<p>כל נוסחה שמשמשת במסמך מופיעה כאן, עם הפרק שבו היא מוסברת. אם בפתרון כלשהו מופיע חישוב, הנוסחה שלו נמצאת באחת הטבלאות.</p>
+<p>הפרק נפתח במדריך מלא להמרה ממספר לא שלם לנקודה צפה, ואחריו כל נוסחה שמשמשת במסמך, עם הפרק שבו היא מוסברת. אם בפתרון כלשהו מופיע חישוב, הנוסחה שלו נמצאת באחת הטבלאות.</p>
+
+<h3 id="howto">מדריך מלא: ממספר עשרוני לא שלם לנקודה צפה</h3>
+<p>זה המתכון שמשמש בכל שאלת קידוד: בפרק 12 (−118.625), בתרגיל 5 (456.0625) ובתרגיל 7 (−7.5). כאן הוא כתוב פעם אחת באופן כללי, לשני הפורמטים, ואחריו שלוש דוגמאות מלאות: מספר רגיל, מספר קטן מ-1, ומספר שאין לו ייצוג סופי בבינארי.</p>
+
+<table>
+<tr><th></th><th>IEEE single (32 ביט)</th><th>התקן החדש מהמבחן (12 ביט)</th></tr>
+<tr><td>שדות</td><td class="l">S (1) | ê (8) | f (23)</td><td class="l">S (1) | e (6) | f (5)</td></tr>
+<tr><td>הצורה שאליה מביאים</td><td class="l"><span class="m">1.xxx · 2<sup>E</sup></span> (ה-1 לפני הנקודה)</td><td class="l"><span class="m">0.1xxx · 2<sup>E</sup></span> (ה-1 מיד אחרי הנקודה)</td></tr>
+<tr><td>מה נשמר ב-f</td><td class="l">רק מה שאחרי הנקודה. ה-1 שלפניה <b>נסתר</b>, לא נשמר</td><td class="l">כל הספרות אחרי הנקודה, <b>כולל</b> ה-1 הראשון</td></tr>
+<tr><td>bias</td><td class="l"><span class="m">2<sup>8−1</sup> − 1 = 127</span>, כלומר <span class="m">ê = E + 127</span></td><td class="l"><span class="m">2<sup>6−1</sup> − 1 = 31</span>, כלומר <span class="m">e = E + 31</span></td></tr>
+<tr><td>טווח שדה האקספוננט</td><td class="l">1 עד 254 למנורמל (0 ו-255 שמורים)</td><td class="l">0 עד 63, אין ערכים שמורים</td></tr>
+</table>
+
+<div class="box def"><b class="t">המתכון, שלב אחר שלב</b>
+<ol>
+<li><b>סימן.</b> שלילי → <span class="m">S = 1</span>, חיובי → <span class="m">S = 0</span>. מכאן ממשיכים עם הגודל בלבד (בלי משלים ל-2).</li>
+<li><b>מפרידים</b> לחלק שלם ולחלק שבור. למשל <span class="m">5.25 = 5 + 0.25</span>.</li>
+<li><b>החלק השלם לבינארי:</b> מחלקים ב-2 שוב ושוב עד שמגיעים ל-0, ורושמים כל פעם את השארית. קוראים את השאריות <b>מלמטה למעלה</b> <span class="why">(השארית הראשונה היא ביט 0, הימני ביותר)</span>.</li>
+<li><b>החלק השבור לבינארי:</b> כופלים ב-2 שוב ושוב. בכל פעם החלק השלם של התוצאה (0 או 1) הוא הביט הבא אחרי הנקודה, וממשיכים רק עם השבר שנשאר. קוראים <b>מלמעלה למטה</b> <span class="why">(הביט הראשון שיוצא הוא <span class="m">2<sup>−1</sup></span>, הקרוב לנקודה)</span>. עוצרים כשנשאר 0, או כשיש מספיק ביטים: כל ביטי ה-f ועוד כמה לעיגול. אם השבר חוזר על עצמו, המספר אינסופי בבינארי וחייבים לעגל.</li>
+<li><b>מחברים</b> ומקבלים את המספר בבינארי, למשל <span class="m">101.01<sub>2</sub></span>. כדאי לבדוק בחזרה לעשרוני.</li>
+<li><b>מזיזים את הנקודה</b> לצורה שהפורמט דורש. כל הזזה שמאלה: <span class="m">E + 1</span>. כל הזזה ימינה: <span class="m">E − 1</span> <span class="why">(הזזה שמאלה מחלקת ב-2, ולכן כדי לשמור על הערך כופלים ב-2 בחזקה)</span>. מספר גדול מ-1 → הזזות שמאלה ו-E חיובי. מספר קטן מ-1 → הזזות ימינה ו-E שלילי.</li>
+<li><b>שדה f:</b> לוקחים את הספרות שאחרי הנקודה (ב-IEEE בלי ה-1 שלפניה). אם חסרים ביטים, מרפדים באפסים <b>מימין</b>. אם יש יותר ביטים מהשדה, <b>מעגלים</b> לפי הכלל שבקופסה למטה.</li>
+<li><b>שדה האקספוננט:</b> <span class="m">E + bias</span>, ממירים לבינארי (חילוק ב-2) ומרפדים באפסים <b>משמאל</b> לאורך השדה. בודקים שהערך בטווח המותר.</li>
+<li><b>מרכיבים</b> S | אקספוננט | f, חותכים לרביעיות מימין, וממירים כל רביעייה לספרת הקסה (משקלות 8, 4, 2, 1).</li>
+<li><b>בודקים</b> בפענוח הפוך שחוזרים למספר המקורי (או לקירוב שלו, אם עיגלנו).</li>
+</ol></div>
+
+<div class="box intu"><b class="t">כלל העיגול (ברירת המחדל: לקרוב ביותר, ובשוויון לזוגי)</b>
+מסתכלים על הביטים <b>שנזרקים</b>, אלה שאחרי הביט האחרון של f:
+<ul>
+<li>הביט הראשון שנזרק הוא <b>0</b> → השארית פחות מחצי צעד → <b>זורקים</b> (מעגלים למטה).</li>
+<li>הביט הראשון שנזרק הוא <b>1</b>, ויש אחריו עוד 1 כלשהו → השארית יותר מחצי → <b>מוסיפים 1</b> לביט האחרון של f (עם נשא, כמו חיבור רגיל).</li>
+<li>הנזרקים הם בדיוק <span class="mono">1000…</span> → בדיוק חצי, שוויון → בוחרים את האפשרות שבה הביט האחרון של f הוא <b>0</b> (זוגי).</li>
+</ul>
+<span class="why">(שיטות העיגול מוסברות בפרק 15. במבחן משתמשים בזו אלא אם כתוב אחרת.)</span></div>
+
+<div class="box def"><b class="t">דוגמה א': 5.25 (מספר רגיל, גדול מ-1)</b>
+<p><b>שלבים 1–5, משותפים לשני הפורמטים:</b></p>
+<ol>
+<li>חיובי, ולכן <span class="m">S = 0</span>.</li>
+<li><span class="m">5.25 = 5 + 0.25</span>.</li>
+<li>5 לבינארי: <span class="m">5 ÷ 2 = 2</span> שארית <b>1</b>; <span class="m">2 ÷ 2 = 1</span> שארית <b>0</b>; <span class="m">1 ÷ 2 = 0</span> שארית <b>1</b>. מלמטה למעלה: <span class="m">101<sub>2</sub></span> (בדיקה: <span class="m">4 + 1 = 5</span> ✓).</li>
+<li>0.25 לבינארי: <span class="m">0.25 × 2 = 0.5</span> → <b>0</b>, נשאר 0.5; <span class="m">0.5 × 2 = 1.0</span> → <b>1</b>, נשאר 0, עוצרים. מלמעלה למטה: <span class="m">0.01<sub>2</sub></span> (בדיקה: <span class="m">2<sup>−2</sup> = 0.25</span> ✓).</li>
+<li><span class="m">5.25 = 101.01<sub>2</sub></span> (בדיקה: <span class="m">4 + 1 + 0.25 = 5.25</span> ✓).</li>
+</ol>
+<p><b>IEEE single:</b></p>
+<ol start="6">
+<li>הזזה לצורה <span class="m">1.xxx</span>: <span class="m">101.01 = 10.101·2<sup>1</sup> = 1.0101·2<sup>2</sup></span>. שתי הזזות שמאלה, ולכן <span class="m">E = 2</span>.</li>
+<li>f = מה שאחרי הנקודה, בלי ה-1 הנסתר: <span class="mono">0101</span>, ועוד 19 אפסים מימין כדי להגיע ל-23 ביטים (<span class="m">23 − 4 = 19</span>).</li>
+<li><span class="m">ê = 2 + 127 = 129</span>. לבינארי: <span class="m">129÷2 = 64</span> ש' 1, <span class="m">64÷2 = 32</span> ש' 0, <span class="m">32÷2 = 16</span> ש' 0, <span class="m">16÷2 = 8</span> ש' 0, <span class="m">8÷2 = 4</span> ש' 0, <span class="m">4÷2 = 2</span> ש' 0, <span class="m">2÷2 = 1</span> ש' 0, <span class="m">1÷2 = 0</span> ש' 1. מלמטה למעלה: <span class="mono">10000001</span>, 8 ביטים (בדיקה: <span class="m">128 + 1 = 129</span> ✓).</li>
+<li>הביטים (S | ê | f): <bdo dir="ltr" class="mono">0 | 10000001 | 01010000000000000000000</bdo><br>ברביעיות: <bdo dir="ltr" class="mono">0100 0000 1010 1000 0000 0000 0000 0000</bdo><br>כל רביעייה: <span class="m">0100 = 4</span>, <span class="m">0000 = 0</span>, <span class="m">1010 = 8+2 = 10 = A</span>, <span class="m">1000 = 8</span>, ואז ארבע פעמים <span class="m">0</span>. <b>התוצאה: 0x40A80000</b>.</li>
+<li>בדיקה: <span class="m">+1.0101<sub>2</sub> · 2<sup>129−127</sup> = (1 + ¼ + 1/16) · 4 = 1.3125 · 4 = 5.25</span> ✓.</li>
+</ol>
+<p><b>התקן החדש (12 ביט):</b></p>
+<ol start="6">
+<li>הזזה לצורה <span class="m">0.1xxx</span>: <span class="m">101.01 = 0.10101·2<sup>3</sup></span>. שלוש הזזות שמאלה, ולכן <span class="m">E = 3</span>.</li>
+<li>f = כל הספרות אחרי הנקודה, כולל ה-1 הראשון: <span class="mono">10101</span>, בדיוק 5 ביטים, אין צורך לרפד או לעגל.</li>
+<li><span class="m">e = 3 + 31 = 34</span>. לבינארי: <span class="m">34÷2 = 17</span> ש' 0, <span class="m">17÷2 = 8</span> ש' 1, <span class="m">8÷2 = 4</span> ש' 0, <span class="m">4÷2 = 2</span> ש' 0, <span class="m">2÷2 = 1</span> ש' 0, <span class="m">1÷2 = 0</span> ש' 1. מלמטה למעלה: <span class="mono">100010</span>, 6 ביטים (בדיקה: <span class="m">32 + 2 = 34</span> ✓).</li>
+<li>הביטים (S | e | f): <bdo dir="ltr" class="mono">0 | 100010 | 10101</bdo><br>ברביעיות: <bdo dir="ltr" class="mono">0100 0101 0101</bdo><br>כל רביעייה: <span class="m">0100 = 4</span>, <span class="m">0101 = 4+1 = 5</span>, <span class="m">0101 = 5</span>. <b>התוצאה: 0x455</b>.</li>
+<li>בדיקה: <span class="m">+0.10101<sub>2</sub> · 2<sup>34−31</sup> = (21/32) · 8 = 168/32 = 5.25</span> ✓ <span class="why">(<span class="mono">10101</span> כשלם = <span class="m">16 + 4 + 1 = 21</span>, ו-5 ביטים → חלוקה ב-<span class="m">2<sup>5</sup> = 32</span>)</span>.</li>
+</ol></div>
+
+<div class="box def"><b class="t">דוגמה ב': 0.15625 (מספר קטן מ-1, החזקה יוצאת שלילית)</b>
+<p><b>שלבים 1–5:</b></p>
+<ol>
+<li>חיובי, <span class="m">S = 0</span>.</li>
+<li>חלק שלם 0, חלק שבור 0.15625.</li>
+<li>0 בבינארי הוא פשוט 0.</li>
+<li>0.15625 לבינארי, כפל חוזר ב-2:
+<span class="m">0.15625×2 = 0.3125</span> → <b>0</b>;
+<span class="m">0.3125×2 = 0.625</span> → <b>0</b>;
+<span class="m">0.625×2 = 1.25</span> → <b>1</b>, נשאר 0.25;
+<span class="m">0.25×2 = 0.5</span> → <b>0</b>;
+<span class="m">0.5×2 = 1.0</span> → <b>1</b>, נשאר 0, עוצרים.
+מלמעלה למטה: <span class="m">0.00101<sub>2</sub></span>.</li>
+<li>בדיקה: <span class="m">2<sup>−3</sup> + 2<sup>−5</sup> = 1/8 + 1/32 = 4/32 + 1/32 = 5/32 = 0.15625</span> ✓.</li>
+</ol>
+<p><b>IEEE single:</b></p>
+<ol start="6">
+<li>צריך <span class="m">1.xxx</span>, וה-1 הראשון נמצא 3 מקומות אחרי הנקודה. מזיזים את הנקודה <b>ימינה</b> 3 פעמים: <span class="m">0.00101 = 0.0101·2<sup>−1</sup> = 0.101·2<sup>−2</sup> = 1.01·2<sup>−3</sup></span>. לכן <span class="m">E = −3</span>.</li>
+<li>f = <span class="mono">01</span> ועוד 21 אפסים (<span class="m">23 − 2 = 21</span>).</li>
+<li><span class="m">ê = −3 + 127 = 124</span>. לבינארי: <span class="m">124÷2 = 62</span> ש' 0, <span class="m">62÷2 = 31</span> ש' 0, <span class="m">31÷2 = 15</span> ש' 1, <span class="m">15÷2 = 7</span> ש' 1, <span class="m">7÷2 = 3</span> ש' 1, <span class="m">3÷2 = 1</span> ש' 1, <span class="m">1÷2 = 0</span> ש' 1. מלמטה למעלה: <span class="mono">1111100</span>, רק 7 ביטים, ולכן מרפדים באפס <b>משמאל</b>: <span class="mono">01111100</span> (בדיקה: <span class="m">64+32+16+8+4 = 124</span> ✓).</li>
+<li>הביטים (S | ê | f): <bdo dir="ltr" class="mono">0 | 01111100 | 01000000000000000000000</bdo><br>ברביעיות: <bdo dir="ltr" class="mono">0011 1110 0010 0000 0000 0000 0000 0000</bdo><br>כל רביעייה: <span class="m">0011 = 2+1 = 3</span>, <span class="m">1110 = 8+4+2 = 14 = E</span>, <span class="m">0010 = 2</span>, ואז חמש פעמים <span class="m">0</span>. <b>התוצאה: 0x3E200000</b>.</li>
+<li>בדיקה: <span class="m">1.01<sub>2</sub> · 2<sup>124−127</sup> = 1.25 · 2<sup>−3</sup> = 1.25/8 = 0.15625</span> ✓.</li>
+</ol>
+<p><b>התקן החדש (12 ביט):</b></p>
+<ol start="6">
+<li>צריך <span class="m">0.1xxx</span>, כלומר ה-1 הראשון מיד אחרי הנקודה. מזיזים ימינה 2 פעמים: <span class="m">0.00101 = 0.0101·2<sup>−1</sup> = 0.101·2<sup>−2</sup></span>. לכן <span class="m">E = −2</span>.</li>
+<li>f = <span class="mono">101</span>, ועוד 2 אפסים מימין: <span class="mono">10100</span>.</li>
+<li><span class="m">e = −2 + 31 = 29</span>. לבינארי: <span class="m">29÷2 = 14</span> ש' 1, <span class="m">14÷2 = 7</span> ש' 0, <span class="m">7÷2 = 3</span> ש' 1, <span class="m">3÷2 = 1</span> ש' 1, <span class="m">1÷2 = 0</span> ש' 1. מלמטה למעלה: <span class="mono">11101</span>, 5 ביטים, ולכן מרפדים לשישה משמאל: <span class="mono">011101</span> (בדיקה: <span class="m">16+8+4+1 = 29</span> ✓).</li>
+<li>הביטים (S | e | f): <bdo dir="ltr" class="mono">0 | 011101 | 10100</bdo><br>ברביעיות: <bdo dir="ltr" class="mono">0011 1011 0100</bdo><br>כל רביעייה: <span class="m">0011 = 3</span>, <span class="m">1011 = 8+2+1 = 11 = B</span>, <span class="m">0100 = 4</span>. <b>התוצאה: 0x3B4</b>.</li>
+<li>בדיקה: <span class="m">0.10100<sub>2</sub> · 2<sup>29−31</sup> = (20/32) · 2<sup>−2</sup> = 0.625/4 = 0.15625</span> ✓.</li>
+</ol></div>
+
+<div class="box def"><b class="t">דוגמה ג': 0.1 (אין ייצוג סופי בבינארי, חייבים לעגל)</b>
+<p><b>שלבים 1–5:</b> <span class="m">S = 0</span>, חלק שלם 0. כפל חוזר ב-2 של 0.1:</p>
+<ol>
+<li><span class="m">0.1×2 = 0.2</span> → <b>0</b></li>
+<li><span class="m">0.2×2 = 0.4</span> → <b>0</b></li>
+<li><span class="m">0.4×2 = 0.8</span> → <b>0</b></li>
+<li><span class="m">0.8×2 = 1.6</span> → <b>1</b>, נשאר 0.6</li>
+<li><span class="m">0.6×2 = 1.2</span> → <b>1</b>, נשאר 0.2</li>
+<li><span class="m">0.2×2 = 0.4</span> → <b>0</b>. חזרנו ל-0.2, שכבר ראינו בשורה 2. מכאן הכול חוזר: 0, 0, 1, 1, 0, 0, 1, 1…</li>
+</ol>
+<p>כלומר <span class="m">0.1 = 0.0<u>0011</u> 0011 0011…<sub>2</sub></span>, אינסופי. אי אפשר לייצג 0.1 בדיוק, ולכן <b>מעגלים</b>.</p>
+<p><b>התקן החדש (12 ביט):</b></p>
+<ol start="6">
+<li>ה-1 הראשון נמצא 4 מקומות אחרי הנקודה. צריך שיהיה מיד אחרי הנקודה, ולכן מזיזים ימינה 3 פעמים: <span class="m">0.1100110011…·2<sup>−3</sup></span>, ו-<span class="m">E = −3</span>.</li>
+<li>f צריך 5 ביטים: <span class="mono">11001</span>, והביטים שנזרקים הם <span class="mono">10011…</span>. הביט הראשון שנזרק הוא 1, ויש אחריו עוד 1, כלומר יותר מחצי, ולכן <b>מעגלים למעלה</b>: <span class="m">11001 + 1 = 11010</span>.</li>
+<li><span class="m">e = −3 + 31 = 28</span>. לבינארי: <span class="m">28÷2 = 14</span> ש' 0, <span class="m">14÷2 = 7</span> ש' 0, <span class="m">7÷2 = 3</span> ש' 1, <span class="m">3÷2 = 1</span> ש' 1, <span class="m">1÷2 = 0</span> ש' 1. מלמטה למעלה: <span class="mono">11100</span>, ומרפדים: <span class="mono">011100</span> (בדיקה: <span class="m">16+8+4 = 28</span> ✓).</li>
+<li>הביטים (S | e | f): <bdo dir="ltr" class="mono">0 | 011100 | 11010</bdo><br>ברביעיות: <bdo dir="ltr" class="mono">0011 1001 1010</bdo><br>כל רביעייה: <span class="m">0011 = 3</span>, <span class="m">1001 = 8+1 = 9</span>, <span class="m">1010 = 8+2 = 10 = A</span>. <b>התוצאה: 0x39A</b>.</li>
+<li>בדיקה: <span class="m">(26/32) · 2<sup>−3</sup> = 26/256 = 0.1015625</span>. זה <b>קירוב</b>: השגיאה <span class="m">0.0015625</span>. בלי עיגול (קיטום, f = 11001) היה יוצא <span class="m">25/256 = 0.09765625</span>, עם שגיאה גדולה יותר, <span class="m">0.00234375</span>.</li>
+</ol>
+<p><b>IEEE single:</b></p>
+<ol start="6">
+<li>ה-1 הראשון צריך לעמוד <b>לפני</b> הנקודה, ולכן מזיזים ימינה 4 פעמים: <span class="m">1.100110011001…·2<sup>−4</sup></span>, ו-<span class="m">E = −4</span>.</li>
+<li>f = 23 הביטים שאחרי הנקודה: <bdo dir="ltr" class="mono">1001 1001 1001 1001 1001 100</bdo>, והנזרקים הם <span class="mono">11001…</span>, יותר מחצי, ולכן מעגלים למעלה. הביט האחרון 0 הופך ל-1: <bdo dir="ltr" class="mono">1001 1001 1001 1001 1001 101</bdo>.</li>
+<li><span class="m">ê = −4 + 127 = 123</span>. לבינארי: <span class="m">123÷2 = 61</span> ש' 1, <span class="m">61÷2 = 30</span> ש' 1, <span class="m">30÷2 = 15</span> ש' 0, <span class="m">15÷2 = 7</span> ש' 1, <span class="m">7÷2 = 3</span> ש' 1, <span class="m">3÷2 = 1</span> ש' 1, <span class="m">1÷2 = 0</span> ש' 1. מלמטה למעלה: <span class="mono">1111011</span>, ומרפדים: <span class="mono">01111011</span> (בדיקה: <span class="m">64+32+16+8+2+1 = 123</span> ✓).</li>
+<li>הביטים (S | ê | f): <bdo dir="ltr" class="mono">0 | 01111011 | 10011001100110011001101</bdo><br>ברביעיות: <bdo dir="ltr" class="mono">0011 1101 1100 1100 1100 1100 1100 1101</bdo><br>כל רביעייה: <span class="m">0011 = 3</span>, <span class="m">1101 = 8+4+1 = 13 = D</span>, <span class="m">1100 = 8+4 = 12 = C</span> (חמש פעמים), <span class="m">1101 = D</span>. <b>התוצאה: 0x3DCCCCCD</b>.</li>
+<li>זה בדיוק מה שמחשב שומר עבור <span class="mono">0.1f</span> (בדקתי). הקירוב מדויק מאוד, אבל עדיין לא 0.1 בדיוק. זו הסיבה ש-<span class="mono">0.1 + 0.2 ≠ 0.3</span> במחשב.</li>
+</ol></div>
+
+<div class="box warn"><b class="t">מה יכול להשתבש בדרך</b>
+<ul>
+<li>לקרוא את שאריות החילוק מלמעלה למטה (צריך מלמטה למעלה), או את ביטי הכפל מלמטה למעלה (צריך מלמעלה למטה).</li>
+<li>לשכוח שהזזה <b>ימינה</b> מקטינה את E. מספר קטן מ-1 תמיד נותן E שלילי.</li>
+<li>להשאיר את ה-1 הראשון ב-f של IEEE, או להשמיט אותו בתקן <span class="m">0.f</span>.</li>
+<li>לרפד את f משמאל או את האקספוננט מימין.</li>
+<li>ב-IEEE: אם <span class="m">E + 127</span> יוצא 0 או פחות, המספר קטן מדי למנורמל (לא מנורמל, פרק 8.3). אם הוא 255 או יותר, זו גלישה (∞).</li>
+</ul></div>
 
 <h3>א. בסיסים וספירה</h3>
 <table>
 <tr><th>נושא</th><th>נוסחה / עובדה</th><th>איפה</th></tr>
 <tr><td>ערך מספר בינארי</td><td class="l"><span class="m">(x<sub>n−1</sub>…x<sub>0</sub>.x<sub>−1</sub>…x<sub>−q</sub>)<sub>2</sub> = Σ x<sub>k</sub>·2<sup>k</sup></span>. משקלות: <span class="m">…8, 4, 2, 1 . ½, ¼, ⅛…</span></td><td>2, 5</td></tr>
-<tr><td>עשרוני → בינארי, חלק שלם</td><td class="l">מחלקים ב-2 שוב ושוב, רושמים שאריות, וקוראים אותן <b>מלמטה למעלה</b></td><td>16 תרגילים 5, 7</td></tr>
-<tr><td>עשרוני → בינארי, חלק שבור</td><td class="l">כופלים ב-2 שוב ושוב, החלק השלם (0 או 1) הוא הביט הבא, וקוראים <b>מלמעלה למטה</b></td><td>10, 12, 16</td></tr>
+<tr><td>עשרוני → בינארי, חלק שלם</td><td class="l">מחלקים ב-2 שוב ושוב, רושמים שאריות, וקוראים אותן <b>מלמטה למעלה</b></td><td>16 תרגילים 5, 7; 18 מדריך</td></tr>
+<tr><td>עשרוני → בינארי, חלק שבור</td><td class="l">כופלים ב-2 שוב ושוב, החלק השלם (0 או 1) הוא הביט הבא, וקוראים <b>מלמעלה למטה</b></td><td>10, 12, 16; 18 מדריך</td></tr>
 <tr><td>בינארי ↔ הקסה</td><td class="l">כל ספרת הקסה = 4 ביטים (משקלות 8,4,2,1). <span class="m">A=10, B=11, C=12, D=13, E=14, F=15</span>. מקבצים מהנקודה החוצה</td><td>12, 16</td></tr>
 <tr><td>שבר בינארי כשלם</td><td class="l"><span class="m">0.f<sub>1</sub>…f<sub>m</sub> = (f כשלם) / 2<sup>m</sup></span> (למשל <span class="m">0.01101<sub>2</sub> = 13/32</span>)</td><td>16 תרגיל 6</td></tr>
 <tr><td>n אחדות</td><td class="l"><span class="m">11…1<sub>2</sub> (n ביטים) = 2<sup>n</sup> − 1</span></td><td>8, 16</td></tr>
@@ -1392,7 +1522,7 @@ A הוא פשוט השלם 1344: הוא קטן מ-<span class="m">2<sup>23</sup>
 <tr><td>גבולות (m ביטי fraction)</td><td class="l">קטן מכולם: <span class="m">2<sup>1−bias−m</sup></span> · מנורמל קטן: <span class="m">2<sup>1−bias</sup></span> · גדול מכולם: <span class="m">(2 − 2<sup>−m</sup>)·2<sup>bias</sup> ≈ 2<sup>bias+1</sup></span></td><td>9.4</td></tr>
 <tr><td>single</td><td class="l">1/8/23. מנורמלים <span class="m">2<sup>−126</sup>…≈2<sup>128</sup></span> (<span class="m">1.175·10<sup>−38</sup>…3.4·10<sup>38</sup></span>), הקטן ביותר <span class="m">2<sup>−149</sup></span></td><td>9.4</td></tr>
 <tr><td>double</td><td class="l">1/11/52. מנורמלים <span class="m">2<sup>−1022</sup>…≈2<sup>1024</sup></span> (<span class="m">2.225·10<sup>−308</sup>…1.8·10<sup>308</sup></span>), הקטן ביותר <span class="m">2<sup>−1074</sup></span></td><td>11</td></tr>
-<tr><td>קידוד מספר</td><td class="l">בינארי → הזזת הנקודה עד <span class="m">1.xxx</span> (מספר ההזזות = e) → <span class="m">ê = e + bias</span> → fraction = מה שאחרי ה-"1.", מרופד באפסים <b>מימין</b> → הקסה</td><td>12, 16</td></tr>
+<tr><td>קידוד מספר</td><td class="l">בינארי → הזזת הנקודה עד <span class="m">1.xxx</span> (הזזה שמאלה: E+1, ימינה: E−1) → <span class="m">ê = e + bias</span> → fraction = מה שאחרי ה-"1.", מרופד באפסים <b>מימין</b> → הקסה</td><td>12, 16, 18 מדריך</td></tr>
 <tr><td>ערך הביט האחרון</td><td class="l">הביט הימני של ה-fraction שווה <span class="m">2<sup>e−m</sup></span> (single: <span class="m">2<sup>e−23</sup></span>; תרגיל 3: <span class="m">2<sup>17−23</sup> = 1/64</span>)</td><td>16 תרגיל 3</td></tr>
 <tr><td>ספירות single</td><td class="l">חיוביים בלי ∞: <span class="m">255·2<sup>23</sup> − 1</span>. כל הערכים בלי ±∞ ו-NaN, ±0 כאחד: <span class="m">2<sup>32</sup> − 2<sup>24</sup> − 1</span>. כללי: <span class="m">(2<sup>k</sup>−1)·2<sup>m</sup> − 1</span></td><td>16 תרגילים 1–2</td></tr>
 <tr><td>תקן FP "חדש" במבחן</td><td class="l">מציבים בדיוק בנוסחה שבהגדרה. למשל 1/6/5: <span class="m">0.f·2<sup>e−31</sup>·(−1)<sup>S</sup></span>, בלי 1 נסתר ובלי מקרים מיוחדים</td><td>16 תרגילים 6–7</td></tr>
@@ -1405,6 +1535,7 @@ A הוא פשוט השלם 1344: הוא קטן מ-<span class="m">2<sup>23</sup>
 <tr><td>חיבור FP</td><td class="l">הפרש חזקות → swap → יישור הקטן ימינה בהפרש → חיבור/חיסור → ספירת אפסים מובילים → נרמול ועיגול → <span class="m">ê = max(e) − m<sub>z</sub> + bias</span></td><td>13</td></tr>
 <tr><td>כפל FP</td><td class="l"><span class="m">S = S<sub>1</sub>⊕S<sub>2</sub></span>, <span class="m">f = f<sub>1</sub>·f<sub>2</sub></span>, <span class="m">e = e<sub>1</sub>+e<sub>2</sub></span>, כלומר <span class="m">ê = ê<sub>1</sub>+ê<sub>2</sub>−bias</span>. לכל היותר הזזה אחת לנרמול</td><td>10, 14</td></tr>
 <tr><td>חילוק FP</td><td class="l"><span class="m">S = S<sub>1</sub>⊕S<sub>2</sub></span>, <span class="m">f = f<sub>1</sub>/f<sub>2</sub></span>, <span class="m">e = e<sub>1</sub>−e<sub>2</sub></span>, כלומר <span class="m">ê = ê<sub>1</sub>−ê<sub>2</sub>+bias</span></td><td>14</td></tr>
+<tr><td>עיגול ביטים שנזרקים</td><td class="l">ראשון שנזרק 0 → למטה · ראשון 1 ואחריו עוד 1 → למעלה (+1 לביט האחרון) · בדיוק <span class="mono">1000…</span> → לזוגי</td><td>18 מדריך</td></tr>
 <tr><td>5 שיטות עיגול</td><td class="l">(1) לקרוב, שוויון → זוגי (ברירת המחדל) · (2) לקרוב, שוויון → רחוק מ-0 · (3) קיטום, לכיוון 0 · (4) ceiling, לכיוון +∞ · (5) floor, לכיוון −∞</td><td>15</td></tr>
 </table>
 
