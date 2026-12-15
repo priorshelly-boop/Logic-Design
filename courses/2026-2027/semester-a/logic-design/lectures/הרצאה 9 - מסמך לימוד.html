@@ -499,6 +499,17 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 בשקף כתוב "<span class="m">−e<sub>min</sub> ≤ e ≤ e<sub>max</sub></span>" ו-"<span class="m">ê = e<sub>min</sub> + e</span>". לפי שאר ההרצאה (שקפים 23 ו-27) הכוונה היא <span class="m">ê = e + bias</span>, כלומר מוסיפים את ה-bias כדי שהקטנה שבחזקות תהפוך למספר חיובי קטן.</div>
 
 <h3>8.2 שני אזורים: מנורמל ולא מנורמל</h3>
+<div class="box warn"><b class="t">שאלה נפוצה: אז לכל ערך חיובי יש שתי אופציות, מנורמל ולא מנורמל?</b>
+<b>לא.</b> אלה <b>לא שתי דרכים לכתוב את אותו מספר</b>. כל מספר נכתב בדרך אחת בלבד. אלה <b>שני אזורים</b> שונים על ציר המספרים:
+<ul>
+<li><b>מנורמל</b> הוא האזור ה"רגיל": כמעט כל המספרים, מ-<span class="m">2<sup>−126</sup></span> ועד בערך <span class="m">3.4·10<sup>38</sup></span> ב-single. שם המנטיסה תמיד <span class="m">1.xxx</span> ו-<span class="m">1 ≤ ê ≤ 254</span>. דוגמאות: 2, 6.5, 0.001, <span class="m">10<sup>30</sup></span>.</li>
+<li><b>לא מנורמל</b> הוא האזור של המספרים <b>הכי קטנים</b>, צמוד לאפס: מ-<span class="m">2<sup>−149</sup></span> ועד מתחת ל-<span class="m">2<sup>−126</sup></span>. שם <span class="m">ê = 0</span> והמנטיסה <span class="m">0.xxx</span>. דוגמאות: <span class="m">2<sup>−127</sup></span>, <span class="m">2<sup>−149</sup></span>.</li>
+</ul>
+<pre class="mono" dir="ltr" style="text-align:left">0  →  [ 2^-149 … 0.111…·2^-126 ]  →  [ 2^-126 … 3.4·10^38 ]
+           (לא מנורמלים)                   (מנורמלים)</pre>
+<b>למה אי אפשר לכתוב מספר קטן כמנורמל?</b> כי במנורמל החזקה לא יכולה לרדת מתחת ל-−126 (ê לא יכול להיות קטן מ-1). <b>ולמה אי אפשר לכתוב מספר גדול כלא מנורמל?</b> כי בלא מנורמל החזקה קבועה (−126) והמנטיסה קטנה מ-1, ולכן הערך תמיד קטן מ-<span class="m">2<sup>−126</sup></span>.<br>
+<b>איך יודעים באיזה אזור?</b> מסתכלים רק על ê: <span class="m">ê = 0</span> → לא מנורמל (או אפס, אם גם ה-fraction כולו אפסים); <span class="m">1 ≤ ê ≤ 254</span> → מנורמל; <span class="m">ê = 255</span> → אינסוף או NaN.<br>
+<b>אינטואיציה בעשרוני:</b> בכתיב מדעי כותבים <span class="m">3.2·10<sup>−5</sup></span>, תמיד עם ספרה אחת שאינה 0 לפני הנקודה ("מנורמל"). אבל נניח שמותר להשתמש רק בחזקות עד <span class="m">10<sup>−99</sup></span>. אז את <span class="m">0.03·10<sup>−99</sup></span> אי אפשר לכתוב כמנורמל (זה היה <span class="m">3·10<sup>−101</sup></span>, וחזקה כזאת אסורה), ולכן כותבים אותו עם 0 לפני הנקודה ("לא מנורמל").</div>
 <ul>
 <li><b>אזור מנורמל:</b> מצמידים <span class="m">1.</span> לפני ביטי המנטיסה: <span class="m">1.f₁f₂…f<sub>m</sub></span>.</li>
 <li><b>אזור לא מנורמל:</b> מצמידים <span class="m">0.</span>: <span class="m">0.f₁f₂…f<sub>m</sub></span>.</li>
@@ -811,6 +822,7 @@ k = מספר ביטי האקספוננט, m = מספר ביטי ה-fraction. ב-
 <tr><td>המנורמל הקטן ביותר</td><td class="m">2<sup>−126</sup> ≈ 1.175·10<sup>−38</sup></td><td class="m">2<sup>−1022</sup> ≈ 2.225·10<sup>−308</sup></td></tr>
 <tr><td>הגדול ביותר</td><td class="m">≈ 2<sup>128</sup> ≈ 3.4·10<sup>38</sup></td><td class="m">≈ 2<sup>1024</sup> ≈ 1.8·10<sup>308</sup></td></tr>
 </table>
+<p>מנורמל ולא מנורמל ב-double עובדים בדיוק כמו ב-single: שני אזורים נפרדים על הציר, וכל מספר שייך לאחד מהם בלבד (ההסבר המלא בחלק 8.2). ההבדל הוא רק בגבול: ב-double המנורמלים מתחילים ב-<span class="m">2<sup>−1022</sup></span>.</p>
 <p>בשקף 27 כתוב גם: "ה-bias כאן הוא 1023, שהוא למעשה 1 יותר מהערך המוחלט של האקספוננט השלילי הקטן ביותר. כלומר <span class="m">e = ê − 1023</span> <span class="why">(1023 הוא ה-bias; ב-double יש k = 11 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>11−1</sup> − 1 = 1023</span>)</span>".</p>
 <div class="box warn"><b class="t">טעויות הקלדה בשקפים 28–29 (בדקתי מול התקן)</b>
 בשקף 28 כתוב "<span class="m">2<sup>−52</sup>·2<sup>−102</sup> = 2<sup>−1074</sup></span>". צריך להיות <span class="m">2<sup>−52</sup>·2<sup>−1022</sup></span>, והתוצאה 2<sup>−1074</sup> נכונה.
@@ -962,95 +974,192 @@ k = מספר ביטי האקספוננט, m = מספר ביטי ה-fraction. ב-
 <!-- ================================================================== -->
 <h2 id="exam">16. שאלות מבחינות <span class="slide">שקפים 39–44</span></h2>
 
+<div class="box def"><b class="t">כלים שחוזרים בכל השאלות כאן (כדאי לקרוא לפני)</b>
+<ul>
+<li><b>טבלת המקרים של IEEE single</b> (k = 8 ביטי אקספוננט, m = 23 ביטי fraction, <span class="m">bias = 2<sup>k−1</sup> − 1 = 127</span>):
+<table>
+<tr><th>ê</th><th>fraction</th><th>מקרה</th><th>ערך</th></tr>
+<tr><td class="m">0</td><td class="m">= 0</td><td>אפס</td><td class="m">±0</td></tr>
+<tr><td class="m">0</td><td class="m">≠ 0</td><td>לא מנורמל</td><td class="m">(−1)<sup>s</sup>·0.f·2<sup>−126</sup></td></tr>
+<tr><td class="m">1 … 254</td><td>כלשהו</td><td>מנורמל</td><td class="m">(−1)<sup>s</sup>·1.f·2<sup>ê−127</sup></td></tr>
+<tr><td class="m">255</td><td class="m">= 0</td><td>אינסוף</td><td class="m">±∞</td></tr>
+<tr><td class="m">255</td><td class="m">≠ 0</td><td>NaN</td><td>–</td></tr>
+</table></li>
+<li><b>עיקרון הספירה:</b> בשדה של n ביטים יש <span class="m">2<sup>n</sup></span> צירופים, כי לכל ביט 2 אפשרויות (0 או 1), והאפשרויות מוכפלות: <span class="m">2·2·…·2 = 2<sup>n</sup></span>. לכן ל-fraction (23 ביט) יש <span class="m">2<sup>23</sup> = 8,388,608</span> צירופים, ולכל 32 הביטים <span class="m">2<sup>32</sup></span>.</li>
+<li><b>מנורמל ולא מנורמל אינם שתי דרכים לכתוב אותו מספר.</b> כל ערך חיובי נכתב <b>בדרך אחת בלבד</b>: מספר קטן מ-<span class="m">2<sup>−126</sup></span> נכתב רק כלא מנורמל, ומספר גדול או שווה לו נכתב רק כמנורמל. לכן כשסופרים <b>ערכים</b>, אפשר לספור <b>דפוסי ביטים</b>: כל דפוס נותן ערך אחר. (החריגים היחידים: +0 ו-−0 הם אותו ערך, ו-NaN אינו ערך בכלל.)</li>
+</ul></div>
+
+<!-- ---------------------------------------------------------------- -->
 <h3>תרגיל 1: כמה ערכים <b>חיוביים</b> שונים ב-single, לא כולל אינסוף? <span class="slide">שקף 39</span></h3>
-<div class="box def"><b class="t">פתרון</b>
-סופרים בנפרד את הלא מנורמלים ואת המנורמלים, עם <span class="m">s = 0</span>:
+<div class="box def"><b class="t">שלב 1: מה בדיוק שואלים?</b>
 <ul>
-<li><b>לא מנורמלים:</b> <span class="m">ê = 0</span>, ו-fraction של 23 ביט ≠ 0, כלומר <span class="m">2<sup>23</sup> − 1</span> אפשרויות. (fraction = 0 עם ê = 0 הוא אפס, ו<b>אפס אינו חיובי</b>.)</li>
-<li><b>מנורמלים:</b> <span class="m">ê ∈ {1,…,254}</span>, 254 ערכים, ולכל אחד <span class="m">2<sup>23</sup></span> ערכי fraction: <span class="m">254·2<sup>23</sup></span>.</li>
-<li>לא סופרים <span class="m">ê = 255</span> <span class="why">(כל 8 ביטי האקספוננט 1, ערך שמור: <span class="m">2<sup>k</sup> − 1 = 2<sup>8</sup> − 1 = 255</span>)</span> (אינסוף ו-NaN).</li>
-</ul>
-<span class="m">(2<sup>23</sup>−1) + 254·2<sup>23</sup> = (1 + 254)·2<sup>23</sup> − 1 = 255·2<sup>23</sup> − 1</span><br>
-<span class="m">2<sup>23</sup> = 8,388,608</span>, ולכן <span class="m">255 · 8,388,608 = 2,139,095,040</span>, ופחות 1: <span class="m">2,139,095,039</span>.</div>
-<div class="box intu"><b class="t">בדיקה מהירה</b>
-עם <span class="m">s=0</span> יש <span class="m">2<sup>31</sup></span> דפוסים. מורידים את כל <span class="m">2<sup>23</sup></span> הדפוסים עם <span class="m">ê=255</span>, ואת דפוס האפס: <span class="m">2<sup>31</sup> − 2<sup>23</sup> − 1 = 255·2<sup>23</sup> − 1</span> ✓. זה בדיוק תשובה ו. ברשימה של שקף 16.</div>
+<li><b>"חיוביים"</b>: גדולים מ-0 ממש. 0 עצמו <b>אינו</b> חיובי.</li>
+<li><b>"לא כולל אינסוף"</b>: <span class="m">+∞</span> לא נספר. NaN ממילא אינו ערך מספרי, ולכן לא נספר.</li>
+<li><b>"ערכים שונים"</b>: לפי עיקרון "כל ערך נכתב בדרך אחת", מספיק לספור דפוסי ביטים שנותנים ערך חיובי.</li>
+</ul></div>
+<div class="box def"><b class="t">שלב 2: ביט הסימן</b>
+לפי הנוסחה <span class="m">(−1)<sup>s</sup></span>: כש-<span class="m">s = 0</span> מתקבל <span class="m">(−1)⁰ = +1</span>, חיובי. כש-<span class="m">s = 1</span> מתקבל <span class="m">−1</span>, שלילי.
+לכן כל הערכים החיוביים הם עם <span class="m">s = 0</span>, ונשארים לנו <span class="m">8 + 23 = 31</span> ביטים חופשיים (ê ו-fraction). עכשיו עוברים על כל ערכי ê האפשריים ובודקים, לפי טבלת המקרים, אילו מהם נותנים ערך חיובי.</div>
+<div class="box def"><b class="t">שלב 3: מעבר על כל ערכי ê</b>
+<table>
+<tr><th>ê</th><th>מה אומרת טבלת המקרים</th><th>נספר?</th><th>כמה דפוסים</th></tr>
+<tr><td class="m">0</td><td class="l">fraction = 0 → אפס. fraction ≠ 0 → לא מנורמל, וערכו <span class="m">0.f·2<sup>−126</sup> &gt; 0</span></td><td>רק fraction ≠ 0</td><td class="l">ל-fraction יש <span class="m">2<sup>23</sup></span> צירופים, ומורידים את הצירוף היחיד שכולו אפסים (הוא האפס): <span class="m">2<sup>23</sup> − 1 = 8,388,608 − 1 = 8,388,607</span></td></tr>
+<tr><td class="m">1 … 254</td><td class="l">מנורמל, וערכו <span class="m">1.f·2<sup>ê−127</sup> &gt; 0</span> לכל fraction</td><td>כולם</td><td class="l">כמה ערכי ê יש בתחום? <span class="m">254 − 1 + 1 = 254</span> (בנוסחה הכללית <span class="m">2<sup>k</sup> − 2</span>: כל <span class="m">2<sup>8</sup> = 256</span> הערכים, פחות 0 ופחות 255 השמורים). לכל אחד <span class="m">2<sup>23</sup></span> ערכי fraction: <span class="m">254 · 2<sup>23</sup> = 254 · 8,388,608 = 2,130,706,432</span></td></tr>
+<tr><td class="m">255</td><td class="l">fraction = 0 → <span class="m">+∞</span>. fraction ≠ 0 → NaN</td><td>לא</td><td class="l">אינסוף לא נספר לפי השאלה, ו-NaN אינו ערך: 0</td></tr>
+</table></div>
+<div class="box def"><b class="t">שלב 4: חיבור</b>
+<div class="eq">(2<sup>23</sup> − 1) + 254·2<sup>23</sup> = (1 + 254)·2<sup>23</sup> − 1 = 255·2<sup>23</sup> − 1</div>
+במספרים: <span class="m">255 · 8,388,608 = 2,139,095,040</span>, ופחות 1: <b><span class="m">2,139,095,039</span></b>.
+(בדיקה בחיבור ישיר: <span class="m">8,388,607 + 2,130,706,432 = 2,139,095,039</span> ✓.)</div>
+<div class="box intu"><b class="t">בדיקה בדרך אחרת: לספור את מה שלא נספר</b>
+עם <span class="m">s = 0</span> יש <span class="m">2<sup>31</sup> = 2,147,483,648</span> דפוסים. מורידים:
+(א) את כל הדפוסים עם <span class="m">ê = 255</span>: <span class="m">2<sup>23</sup> = 8,388,608</span> (∞ וכל ה-NaN-ים);
+(ב) את דפוס האפס: 1.
+<span class="m">2,147,483,648 − 8,388,608 − 1 = 2,139,095,039</span> ✓.
+<b>בנוסחה כללית:</b> <span class="m">(2<sup>k</sup> − 1)·2<sup>m</sup> − 1</span>. ב-single: <span class="m">(256 − 1)·2<sup>23</sup> − 1</span>. זו בדיוק תשובה ו. ברשימה של שקף 16.</div>
 
+<!-- ---------------------------------------------------------------- -->
 <h3>תרגיל 2: כמה ערכים בסך הכול ב-single, בלי ±∞ ו-NaN, כש-0 ו-−0 נספרים כערך אחד? <span class="slide">שקף 40</span></h3>
-<div class="box def"><b class="t">פתרון</b>
+<div class="box def"><b class="t">שלב 1: מה שואלים?</b>
+את כל הערכים: חיוביים, שליליים ואפס. מוציאים <span class="m">+∞</span>, <span class="m">−∞</span> ו-NaN. ו-+0 ו-−0 הם ערך אחד, כי <span class="m">+0 = −0</span> כמספר, למרות שהביטים שונים (ביט הסימן).</div>
+<div class="box def"><b class="t">שלב 2: כמה דפוסי ביטים יש בכלל?</b>
+32 ביטים, לכל אחד 2 אפשרויות: <span class="m">2<sup>32</sup> = 4,294,967,296</span>.</div>
+<div class="box def"><b class="t">שלב 3: מורידים את הדפוסים של ∞ ו-NaN</b>
+לפי טבלת המקרים, ∞ ו-NaN הם <b>בדיוק</b> כל הדפוסים עם <span class="m">ê = 255</span>. כמה כאלה יש?
 <ul>
-<li>בסך הכול <span class="m">2<sup>32</sup></span> דפוסי ביטים.</li>
-<li>מורידים את כל הדפוסים עם <span class="m">ê = 255</span> <span class="why">(כל 8 ביטי האקספוננט 1, ערך שמור: <span class="m">2<sup>k</sup> − 1 = 2<sup>8</sup> − 1 = 255</span>)</span>: לכל סימן <span class="m">2<sup>23</sup></span> דפוסים, כלומר <span class="m">2·2<sup>23</sup></span>. (זה כולל את ∞, את −∞ ואת כל ה-NaN-ים.)</li>
-<li>מורידים 1 על −0, שהוא אותו ערך כמו +0.</li>
-<li>כל שאר הדפוסים מייצגים ערכים שונים.</li>
+<li>s: 2 אפשרויות (0 או 1).</li>
+<li>ê: אפשרות אחת בלבד (11111111).</li>
+<li>fraction: <span class="m">2<sup>23</sup></span> אפשרויות (fraction = 0 נותן ∞, וכל השאר NaN).</li>
 </ul>
-<span class="m">2<sup>32</sup> − 2·2<sup>23</sup> − 1</span>:
-<span class="m">2<sup>32</sup> = 4,294,967,296</span>, ו-<span class="m">2·2<sup>23</sup> = 2<sup>24</sup> = 16,777,216</span>.
-<span class="m">4,294,967,296 − 16,777,216 = 4,278,190,080</span>, ופחות 1: <span class="m">4,278,190,079</span>.</div>
+סך הכול <span class="m">2 · 1 · 2<sup>23</sup> = 2<sup>24</sup> = 16,777,216</span>.
+<span class="m">4,294,967,296 − 16,777,216 = 4,278,190,080</span>.</div>
+<div class="box def"><b class="t">שלב 4: מורידים את הכפילות של האפס</b>
+נשארו שני דפוסים של אפס (<span class="m">s = 0</span> ו-<span class="m">s = 1</span>, ê = 0, fraction = 0), אבל הם ערך אחד. לכן מורידים 1:
+<span class="m">4,278,190,080 − 1 = 4,278,190,079</span>.
+כל שאר הדפוסים נותנים ערכים שונים (לפי העיקרון "כל ערך נכתב בדרך אחת").</div>
+<div class="box def"><b class="t">התשובה</b>
+<div class="eq">2<sup>32</sup> − 2·2<sup>23</sup> − 1 = 4,278,190,079</div></div>
+<div class="box intu"><b class="t">בדיקה בעזרת תרגיל 1</b>
+החיוביים: 2,139,095,039 (תרגיל 1). השליליים: אותו מספר בדיוק, כי כל חיובי עם <span class="m">s = 1</span> הוא שלילי. ועוד ערך אחד לאפס:
+<span class="m">2 · 2,139,095,039 + 1 = 4,278,190,078 + 1 = 4,278,190,079</span> ✓.</div>
 
+<!-- ---------------------------------------------------------------- -->
 <h3>תרגיל 3: מסכם FA על הייצוג של X, כך ש-Y = X + 21 <span class="slide">שקפים 41–42</span></h3>
-<p><b>הנתונים:</b> X ב-IEEE single, עם <span class="m">ê = 144</span>. מחברים לייצוג <b>הבינארי</b> של X מספר A של 32 ביט, במסכם בינארי פשוט (32 יחידות FA, חיבור שלמים רגיל!). מסתבר שכשמפרשים את התוצאה Y כנקודה צפה, <span class="m">Y = X + 21</span>. מה A בהקסה?</p>
-<div class="box intu"><b class="t">הרעיון</b>
-אם A לא נוגע בשדות הסימן והאקספוננט (אפסים שם), החיבור משנה רק את ה-fraction. צריך למצוא כמה "שווה" כל ביט של ה-fraction כשהחזקה היא 17.</div>
-<div class="box def"><b class="t">פתרון שלב אחר שלב</b>
+<p><b>הנתונים:</b> X ב-IEEE single, עם <span class="m">ê = 144</span>. מחברים לייצוג <b>הבינארי</b> של X מספר A של 32 ביט, במסכם בינארי פשוט (32 יחידות FA). מסתבר שכשמפרשים את התוצאה Y כנקודה צפה, <span class="m">Y = X + 21</span>. מה A בהקסה?</p>
+<div class="box def"><b class="t">שלב 1: מה עושה מסכם FA?</b>
+32 יחידות FA הן מחבר רגיל של <b>שלמים</b>: הוא מחבר את 32 הביטים של X ואת 32 הביטים של A כשני מספרים שלמים, עם נשא מימין לשמאל. הוא <b>לא יודע</b> שהביטים של X מייצגים מספר צף. השאלה היא איזה A צריך לחבר כדי שהביטים שיוצאים, כשקוראים אותם כמספר צף, יהיו X + 21.</div>
+<div class="box def"><b class="t">שלב 2: פענוח X: איזה מקרה ואיזו נוסחה</b>
+<span class="m">ê = 144</span>, וזה בתחום <span class="m">1 … 254</span>, ולכן לפי טבלת המקרים X <b>מנורמל</b>, והנוסחה:
+<div class="eq">X = (−1)<sup>s</sup> · 1.f · 2<sup>ê − 127</sup></div>
+מציבים: <span class="m">e = ê − 127 = 144 − 127 = 17</span>. כלומר <span class="m">X = ±1.f · 2<sup>17</sup></span>.
+(בבינארי: <span class="m">144 = 128 + 16 = 10010000₂</span>. בטבלה בשקף 42 כתוב בעמודה e הערך <span class="mono">00010001</span>, שזה 17, החזקה האמיתית, ולא ê.)
+בשקף 42 <span class="m">s = 0</span>, כלומר X חיובי.</div>
+<div class="box def"><b class="t">שלב 3: הרעיון: לשנות רק את ה-fraction</b>
+נבחר את A כך ששדות הסימן והאקספוננט שלו הם אפסים. אז בחיבור, s ו-ê של X לא משתנים (בתנאי שאין נשא מה-fraction לתוך ê; זו ההנחה בשאלה), ו<b>רק ה-fraction גדל</b>.
+נסמן ב-F את ה-fraction של X כמספר שלם (23 ביט, בין 0 ל-<span class="m">2<sup>23</sup> − 1</span>). חיבור A מגדיל את F ב-A.</div>
+<div class="box def"><b class="t">שלב 4: כמה שווה הגדלה של F ב-1?</b>
 <ol>
-<li><span class="m">e = 144 − 127 = 17</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>, ולכן <span class="m">X = (−1)<sup>S</sup>·1.f₂₂…f₀·2<sup>17</sup></span> (כאן ממספרים את ביטי ה-fraction מ-<span class="m">f₂₂</span> השמאלי עד <span class="m">f₀</span> הימני).</li>
-<li><b>כמה שווה הביט הימני <span class="m">f₀</span>?</b> במנטיסה משקלו <span class="m">2<sup>−23</sup></span> <span class="why">(ב-single יש 23 ביטי fraction, והביט האחרון הוא המקום ה-23 אחרי הנקודה: <span class="m">2<sup>−m</sup>, m = 23</span>)</span>, ובערך המספר <span class="m">2<sup>−23</sup>·2<sup>17</sup> = 2<sup>−6</sup> = 1/64</span>.</li>
-<li>כדי להוסיף 21 לערך, צריך להוסיף לשלם שב-fraction <span class="m">21 / (1/64) = 21·64 = 1344</span> יחידות (<span class="m">20·64 = 1280</span>, ועוד <span class="m">1·64 = 64</span>, ביחד 1344).</li>
-<li>21 בבינארי: <span class="m">21 = 16 + 4 + 1 = 10101₂</span>. כפל ב-<span class="m">2⁶</span> הוא הזזה 6 מקומות שמאלה, ולכן <span class="m">1344 = 10101₂</span> מוזז 6 מקומות שמאלה, כלומר <span class="mono">10101 000000</span>: הביטים <span class="m">f₁₀, f₈, f₆</span> דולקים.</li>
-<li>A הוא: סימן 0, אקספוננט <span class="mono">00000000</span>, fraction <span class="mono">000000000000<b>10101</b>000000</span>.</li>
-</ol>
-<b>להקסה:</b> <span class="mono">101 0100 0000</span> (מקבצים לרביעיות מימין) = <span class="mono">5 4 0</span>. בדיקה בחלוקה: <span class="m">1344 ÷ 16 = 84</span> ש' 0, <span class="m">84 ÷ 16 = 5</span> ש' 4, <span class="m">5 ÷ 16 = 0</span> ש' 5, ומלמטה למעלה 540. ובכיוון ההפוך: <span class="m">5·256 + 4·16 + 0 = 1280 + 64 = 1344</span> ✓.<br>
-<b>תשובה:</b> <span class="m">A = 1344₁₀ = 0x540</span> (כלומר <span class="mono">0x00000540</span>).</div>
-<p>בשקף 42 הפתרון כתוב כך: <span class="m">Y = X + 21 = (−1)<sup>S</sup>·2<sup>17</sup>·[(f₂₂…f₀) + 21/2<sup>17</sup>]</span>. כלומר, לחלק בתוך הסוגריים מוסיפים <span class="m">21/2<sup>17</sup></span>. בביטים של ה-fraction זה <span class="m">21/2<sup>17</sup> · 2<sup>23</sup> = 21·2⁶</span>, אותה תוצאה.</p>
-<div class="box warn"><b class="t">הנחה סמויה</b>
-הפתרון מניח שלא נוצר נשא מה-fraction לשדה האקספוננט, כלומר שהחיבור לא גורם ל-<span class="m">1.f</span> לעבור את 2. בשאלה זה נתון ("מסתבר כי Y = X+21"). בדקתי (שלי): עבור X עם ê=144 ו-fraction כלשהו שלא גולש, הוספת <span class="mono">0x540</span> מוסיפה בדיוק 21 ✓.</div>
+<li>ה-fraction הוא הספרות אחרי הנקודה במנטיסה. הביט האחרון שלו הוא המקום ה-23 אחרי הנקודה, ולכן שווה <span class="m">2<sup>−23</sup></span>. לכן <span class="m">1.f = 1 + F · 2<sup>−23</sup></span>.</li>
+<li>מציבים בנוסחת X: <span class="m">X = (1 + F·2<sup>−23</sup>) · 2<sup>17</sup> = 2<sup>17</sup> + F · 2<sup>17−23</sup> = 2<sup>17</sup> + F · 2<sup>−6</sup></span>.</li>
+<li>כלומר כל יחידה ב-F שווה <span class="m">2<sup>−6</sup> = 1/64</span> בערך של X. (בנוסחה כללית: יחידה אחת ב-F שווה <span class="m">2<sup>e − m</sup></span>, כאן <span class="m">2<sup>17 − 23</sup></span>.)</li>
+</ol></div>
+<div class="box def"><b class="t">שלב 5: כמה יחידות צריך בשביל +21?</b>
+<span class="m">ΔF · 2<sup>−6</sup> = 21</span>, ולכן <span class="m">ΔF = 21 · 2<sup>6</sup> = 21 · 64 = 1344</span> (<span class="m">20·64 = 1280</span>, ועוד <span class="m">64</span>).
+A הוא פשוט השלם 1344: הוא קטן מ-<span class="m">2<sup>23</sup></span>, ולכן כולו בתוך שדה ה-fraction, ושדות הסימן והאקספוננט שלו אפסים, כמו שרצינו.</div>
+<div class="box def"><b class="t">שלב 6: 1344 לבינארי ולהקסה</b>
+<span class="m">21 = 16 + 4 + 1 = 10101₂</span>. כפל ב-<span class="m">2⁶</span> הוא הזזה 6 מקומות שמאלה: <span class="m">1344 = 10101000000₂</span>.
+בשדה ה-fraction (23 ביט): <span class="mono">000000000000<b>10101</b>000000</span>, כמו בשקף.
+להקסה: מקבצים לרביעיות מימין: <span class="mono">101 0100 0000</span> = <span class="mono">5 4 0</span>.
+בדיקה בחלוקה: <span class="m">1344 ÷ 16 = 84</span> ש' 0, <span class="m">84 ÷ 16 = 5</span> ש' 4, <span class="m">5 ÷ 16 = 0</span> ש' 5; מלמטה למעלה 540.
+<b>תשובה:</b> <span class="m">A = 1344₁₀ = 0x540</span> (ב-32 ביט <span class="mono">0x00000540</span>).</div>
+<div class="box mine"><b class="t">דוגמה מספרית שמראה שזה עובד</b>
+ניקח <span class="m">X = 2<sup>17</sup> = 131072</span>: <span class="m">s = 0</span>, <span class="m">ê = 144 = 10010000</span>, fraction כולו אפסים (F = 0).
+מוסיפים A = 1344 → F = 1344, s ו-ê לא השתנו.
+<span class="m">Y = 2<sup>17</sup> + 1344 · 2<sup>−6</sup> = 131072 + 1344/64 = 131072 + 21 = 131093</span> ✓.</div>
+<p>בשקף 42 הפתרון כתוב כך: <span class="m">Y = X + 21 = (−1)<sup>S</sup>·2<sup>17</sup>·[(f₂₂…f₀) + 21/2<sup>17</sup>]</span>. כלומר, לחלק שבסוגריים מוסיפים <span class="m">21/2<sup>17</sup></span>. ביחידות של הביט האחרון (<span class="m">2<sup>−23</sup></span>) זה <span class="m">21/2<sup>17</sup> ÷ 2<sup>−23</sup> = 21 · 2<sup>23−17</sup> = 21·2⁶ = 1344</span>, אותה תוצאה.</p>
+<div class="box warn"><b class="t">הנחות סמויות</b>
+(1) אין נשא מה-fraction לשדה ê, כלומר <span class="m">F + 1344 &lt; 2<sup>23</sup></span>. אחרת ê היה גדל ב-1 והערך היה משתנה אחרת. (2) <span class="m">s = 0</span>: אילו X היה שלילי, הגדלת F הייתה מגדילה את הערך המוחלט, ו-Y היה <span class="m">X − 21</span>.</div>
 
+<!-- ---------------------------------------------------------------- -->
 <h3>תרגיל 4: <span class="mono">shl r1,2</span> על מספר צף <span class="slide">שקף 43</span></h3>
-<p><b>הנתונים:</b> ב-r1 יש מספר IEEE single בטווח <span class="m">−f·2<sup>e</sup></span>, עם <span class="m">−126 ≤ e ≤ −64</span> ו-<span class="m">1 ≤ f ≤ 1.125</span>. מבצעים <span class="mono">shl r1,2</span>, כלומר הזזה <b>שלמה</b> של כל 32 הביטים 2 מקומות שמאלה. מה הטווח החדש?</p>
-<div class="box def"><b class="t">פתרון שלב אחר שלב (ההסבר המפורט שלי; הנוסחה הסופית מהשקף)</b>
+<p><b>הנתונים:</b> ב-r1 יש מספר IEEE single בטווח <span class="m">−f·2<sup>e</sup></span>, עם <span class="m">−126 ≤ e ≤ −64</span> ו-<span class="m">1 ≤ f ≤ 1.125</span>. מבצעים <span class="mono">shl r1,2</span>. מה הטווח החדש?</p>
+<div class="box def"><b class="t">שלב 1: מה עושה shl?</b>
+<span class="mono">shl r1,2</span> היא פקודת <b>שלמים</b>: היא מזיזה את כל 32 הביטים של r1 שני מקומות שמאלה. שני הביטים השמאליים (31 ו-30) נזרקים, ומימין (ביטים 1 ו-0) נכנסים אפסים. כלומר <b>ביט i החדש = ביט i−2 הישן</b>. המעבד לא יודע שיש שם מספר צף, ולכן ההזזה "חוצה" את הגבולות בין השדות.</div>
+<div class="box def"><b class="t">שלב 2: מה יש בכל שדה לפני ההזזה?</b>
+המיקומים: s בביט 31, ê בביטים 30–23, fraction בביטים 22–0.
 <ol>
-<li><b>מה יש בביטים לפני ההזזה?</b>
+<li><b>s:</b> המספר הוא <span class="m">−f·2<sup>e</sup></span>, שלילי, ולכן <span class="m">s = 1</span>.</li>
+<li><b>ê:</b> המספר מנורמל (כי <span class="m">f ≥ 1</span>, כלומר מנטיסה 1.xxx), ולכן <span class="m">ê = e + 127</span>. מציבים את קצוות הטווח: <span class="m">e = −126 → ê = −126 + 127 = 1</span>; <span class="m">e = −64 → ê = −64 + 127 = 63</span>. כלומר <span class="m">1 ≤ ê ≤ 63</span>.
+<br>למה זה חשוב: <span class="m">63 = 00111111₂</span>. כל ê עד 63 קטן מ-<span class="m">64 = 2⁶</span>, ולכן <b>שני הביטים העליונים של ê (ביטים 30 ו-29) הם 0</b>.</li>
+<li><b>fraction:</b> המנטיסה היא <span class="m">f = 1.fraction</span>, ולכן ערך ה-fraction הוא <span class="m">f − 1</span>, בין <span class="m">0</span> ל-<span class="m">0.125</span>. שני הביטים הראשונים של ה-fraction שווים <span class="m">2<sup>−1</sup> = 0.5</span> ו-<span class="m">2<sup>−2</sup> = 0.25</span>. אילו אחד מהם היה 1, ה-fraction היה לפחות 0.25 &gt; 0.125. לכן <b>שני הביטים הראשונים של ה-fraction (ביטים 22 ו-21) הם 0</b>.</li>
+</ol>
+<pre class="mono" dir="ltr" style="text-align:left">ביט:     31 | 30 29 28 … 23   | 22 21 20 … 0
+לפני:     1 |  0  0 a5 … a0   |  0  0 f20 … f0      (a5…a0 = 6 הביטים התחתונים של ê)</pre></div>
+<div class="box def"><b class="t">שלב 3: ההזזה, שדה אחר שדה</b>
+<pre class="mono" dir="ltr" style="text-align:left">אחרי:     0 | a5 … a0  0  0   | f20 … f0  0  0</pre>
+<ol>
+<li><b>s חדש</b> (ביט 31) = ביט 29 הישן = 0. לכן <b>המספר הפך לחיובי</b>. (ה-1 של הסימן הישן נזרק.)</li>
+<li><b>ê חדש</b> (ביטים 30–23) = ביטים 28–21 הישנים = <span class="mono">a5…a0</span> ואחריהם ביטים 22 ו-21 הישנים, שהם 00. שישה ביטים ואחריהם שני אפסים פירושו הכפלה ב-<span class="m">2² = 4</span>: <span class="m">ê' = 4ê</span>.</li>
+<li><b>fraction חדש</b> (ביטים 22–0) = ביטים 20–0 הישנים ואחריהם 00. כלומר ה-fraction כשלם הוכפל ב-4: <span class="m">F' = 4F</span> (שני הביטים שנזרקו היו 0, ולכן לא איבדנו כלום).</li>
+</ol></div>
+<div class="box def"><b class="t">שלב 4: הערך החדש: איזו נוסחה ולמה</b>
+<span class="m">ê' = 4ê</span> נע בין <span class="m">4·1 = 4</span> ל-<span class="m">4·63 = 252</span>, וזה בתחום <span class="m">1 … 254</span>, ולכן המספר החדש <b>מנורמל</b>, והנוסחה <span class="m">(−1)<sup>s'</sup> · 1.f' · 2<sup>ê' − 127</sup></span>.
+<ol>
+<li><b>סימן:</b> <span class="m">s' = 0</span>, ולכן <span class="m">(−1)⁰ = +1</span>.</li>
+<li><b>חזקה:</b> <span class="m">e' = ê' − 127 = 4ê − 127 = 4(e + 127) − 127 = 4e + 4·127 − 127 = 4e + 3·127 = 4e + 381</span>.</li>
+<li><b>מנטיסה:</b> ערך ה-fraction החדש הוא פי 4 מהישן: <span class="m">f' − 1 = 4(f − 1)</span>, ולכן <span class="m">f' = 4f − 4 + 1 = 4f − 3</span>.</li>
+</ol>
+<b>מהשקף:</b> <span class="m">Num = {4(f−1)+1}·2<sup>4(e+127)−127</sup> = (4f−3)·2<sup>4e+381</sup></span>.</div>
+<div class="box def"><b class="t">שלב 5: הטווח החדש, כל קצה בנפרד</b>
 <ul>
-<li>s = 1 (המספר שלילי).</li>
-<li><span class="m">ê = e + 127 ∈ [1, 63]</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>. מספר עד 63 נכנס ב-6 ביטים, ולכן <b>שני הביטים העליונים של ê הם 00</b>: <span class="mono">00xxxxxx</span>.</li>
-<li><span class="m">f ≤ 1.125 = 1.001₂</span>, ולכן ה-fraction קטן מ-<span class="m">0.125</span>, ו<b>שני הביטים העליונים של ה-fraction הם 00</b>.</li>
-</ul></li>
-<li><b>ההזזה:</b> כל ביט זז 2 מקומות שמאלה. שני הביטים העליונים נזרקים (ה-1 של הסימן וה-0 הראשון של ê), ומימין נכנסים 00.
-<pre class="mono" style="text-align:left">לפני:  1 | 00 a5a4a3a2a1a0 | 00 f20 … f0
-אחרי:  0 | a5a4a3a2a1a0 00 | f20 … f0 00</pre></li>
-<li><b>סימן חדש:</b> הביט שהגיע למקום הסימן הוא הביט השני של ê הישן, 0. כלומר <b>המספר הפך לחיובי</b>.</li>
-<li><b>ê חדש:</b> <span class="mono">a5…a0 00</span>, כלומר <span class="m">ê' = 4ê</span> (שני ה-0 שנכנסו מה-fraction כי הם היו 00). לכן <span class="m">e' = 4(e+127) − 127 = 4e + 381</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>.</li>
-<li><b>fraction חדש:</b> ה-fraction הוזז 2 שמאלה, כלומר הוכפל ב-4: <span class="m">f' − 1 = 4(f − 1)</span>, ולכן <span class="m">f' = 4f − 3</span>.</li>
-<li><b>טווחים, כל קצה בנפרד:</b>
-<ul>
-<li><span class="m">e = −126</span>: <span class="m">ê = −126 + 127 = 1</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>, <span class="m">ê' = 4·1 = 4</span>, <span class="m">e' = 4 − 127 = −123</span>. (ובנוסחה: <span class="m">4·(−126) + 381 = −504 + 381 = −123</span> ✓.)</li>
-<li><span class="m">e = −64</span>: <span class="m">ê = −64 + 127 = 63</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>, <span class="m">ê' = 4·63 = 252</span>, <span class="m">e' = 252 − 127 = 125</span>. (ובנוסחה: <span class="m">4·(−64) + 381 = −256 + 381 = 125</span> ✓.)</li>
+<li><span class="m">e = −126</span>: <span class="m">e' = 4·(−126) + 381 = −504 + 381 = −123</span>.</li>
+<li><span class="m">e = −64</span>: <span class="m">e' = 4·(−64) + 381 = −256 + 381 = 125</span>.</li>
 <li><span class="m">f = 1</span>: <span class="m">f' = 4·1 − 3 = 1</span>.</li>
 <li><span class="m">f = 1.125</span>: <span class="m">f' = 4·1.125 − 3 = 4.5 − 3 = 1.5</span>.</li>
-</ul></li>
-</ol>
-<b>מהשקף:</b> <span class="m">Num = {4(f−1)+1}·2<sup>4(e+127)−127</sup> = (4f−3)·2<sup>4e+381</sup></span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>. כלומר הטווח החדש הוא <span class="m">f'·2<sup>e'</sup></span> עם <span class="m">−123 ≤ e' ≤ 125</span> ו-<span class="m">1 ≤ f' ≤ 1.5</span>.</div>
+</ul>
+<b>התשובה:</b> <span class="m">f'·2<sup>e'</sup></span> עם <span class="m">−123 ≤ e' ≤ 125</span> ו-<span class="m">1 ≤ f' ≤ 1.5</span>.</div>
+<div class="box mine"><b class="t">דוגמה מספרית מלאה</b>
+ניקח את הקצה <span class="m">e = −64</span>, <span class="m">f = 1.125</span>, כלומר המספר <span class="m">−1.125·2<sup>−64</sup></span>:
+<ul>
+<li>s = 1; <span class="m">ê = 63 = 00111111</span>; ה-fraction הוא <span class="m">0.125 = 0.001₂</span>, ולכן <span class="mono">00100000000000000000000</span>.</li>
+<li>לפני: <span class="mono">1 00111111 00100000000000000000000</span></li>
+<li>אחרי shl 2: <span class="mono">0 11111100 10000000000000000000000</span></li>
+<li>פענוח: s = 0; <span class="m">ê' = 11111100₂ = 128+64+32+16+8+4 = 252</span>, <span class="m">e' = 252 − 127 = 125</span>; fraction <span class="mono">1000…</span> = 0.5, ולכן <span class="m">f' = 1.5</span>.</li>
+<li>הערך: <span class="m">+1.5 · 2<sup>125</sup> ≈ 6.38·10<sup>37</sup></span>. ואכן לפי הנוסחה: <span class="m">4·1.125 − 3 = 1.5</span>, <span class="m">4·(−64) + 381 = 125</span> ✓.</li>
+</ul></div>
 <div class="box warn"><b class="t">על הסימן בשורה האחרונה של השקף</b>
-בשורה האחרונה כתוב "<span class="m">−f·2<sup>e</sup></span>, כאשר <span class="m">−123 ≤ e ≤ 125</span>…". הנוסחה <span class="m">Num = (4f−3)·2<sup>4e+381</sup></span> שמעליה <b>בלי מינוס</b>, ולפי הניתוח בשלב 3 ביט הסימן החדש הוא 0. בדקתי גם במחשב (שלי): למשל עבור <span class="m">e = −64, f = 1.125</span> התוצאה אחרי ההזזה היא <span class="m">+6.38·10<sup>37</sup></span>, חיובית. לכן לפי הבדיקה שלי <b>הטווח החדש חיובי</b>, והמינוס בשורה האחרונה כנראה הועתק מניסוח השאלה. כדאי לוודא עם המתרגל.</div>
+בשורה האחרונה בשקף כתוב "<span class="m">−f·2<sup>e</sup></span>, כאשר <span class="m">−123 ≤ e ≤ 125</span>…". אבל הנוסחה <span class="m">Num = (4f−3)·2<sup>4e+381</sup></span> שמעליה <b>בלי מינוס</b>, ולפי שלב 3 ביט הסימן החדש הוא 0 (זה גם מה שיצא בדוגמה המספרית, שבדקתי במחשב). לכן לפי החישוב שלי <b>הטווח החדש חיובי</b>, והמינוס כנראה הועתק מניסוח השאלה. כדאי לוודא עם המתרגל.</div>
 
+<!-- ---------------------------------------------------------------- -->
 <h3>תרגיל 5: 456.0625 בנקודה קבועה ובנקודה צפה <span class="slide">שקף 44</span></h3>
-<div class="box def"><b class="t">שלב 0: לבינארי</b>
-456 בחלוקה חוזרת ב-2: <span class="m">456÷2 = 228</span> ש' 0, <span class="m">228÷2 = 114</span> ש' 0, <span class="m">114÷2 = 57</span> ש' 0, <span class="m">57÷2 = 28</span> ש' 1, <span class="m">28÷2 = 14</span> ש' 0, <span class="m">14÷2 = 7</span> ש' 0, <span class="m">7÷2 = 3</span> ש' 1, <span class="m">3÷2 = 1</span> ש' 1, <span class="m">1÷2 = 0</span> ש' 1. מלמטה למעלה: <span class="mono">111001000</span>. בדיקה: <span class="m">256+128+64+8 = 456</span> ✓. בהקסה: <span class="mono">1 1100 1000</span> = <span class="mono">0x1C8</span>.<br> השבר בכפל חוזר ב-2: <span class="m">0.0625×2 = 0.125</span> → 0, <span class="m">0.125×2 = 0.25</span> → 0, <span class="m">0.25×2 = 0.5</span> → 0, <span class="m">0.5×2 = 1.0</span> → 1 (נשאר 0, סיימנו). לכן <span class="m">0.0625 = 0.0001₂ = 2<sup>−4</sup></span>.
-ולכן <span class="m">456.0625 = 111001000.0001₂</span>.</div>
-<div class="box def"><b class="t">1. נקודה קבועה, 32 ביט, הנקודה באמצע (16 ביט שלם, 16 ביט שבר)</b>
-חלק שלם, 16 ביט: את <span class="mono">111001000</span> (9 ביטים) מרפדים ב-7 אפסים משמאל: <span class="mono">0000 0001 1100 1000</span> = <span class="mono">0 1 C 8</span> = <span class="mono">0x01C8</span>.<br>
-חלק שבר, 16 ביט: את <span class="mono">0001</span> מרפדים באפסים <b>מימין</b> (כי אלה ספרות אחרי הנקודה): <span class="mono">0001 0000 0000 0000</span> = <span class="mono">1 0 0 0</span> = <span class="mono">0x1000</span> (בדיקה: <span class="m">0.0625·2<sup>16</sup> = 4096 = 0x1000</span>).<br>
-<b>תשובה:</b> <span class="mono">0x01C8.1000</span>, כלומר האוגר מכיל <span class="mono">0x01C81000</span>.</div>
-<div class="box def"><b class="t">2. IEEE single</b>
+<div class="box def"><b class="t">שלב 0: 456.0625 לבינארי</b>
+<b>החלק השלם, 456,</b> בחלוקה חוזרת ב-2 (קוראים את השאריות מלמטה למעלה):
+<span class="m">456÷2 = 228</span> ש' 0, <span class="m">228÷2 = 114</span> ש' 0, <span class="m">114÷2 = 57</span> ש' 0, <span class="m">57÷2 = 28</span> ש' 1, <span class="m">28÷2 = 14</span> ש' 0, <span class="m">14÷2 = 7</span> ש' 0, <span class="m">7÷2 = 3</span> ש' 1, <span class="m">3÷2 = 1</span> ש' 1, <span class="m">1÷2 = 0</span> ש' 1.
+מלמטה למעלה: <span class="mono">111001000</span>. בדיקה: <span class="m">256+128+64+8 = 456</span> ✓. בהקסה: <span class="mono">1 1100 1000</span> = <span class="mono">0x1C8</span>.<br>
+<b>החלק השברי, 0.0625,</b> בכפל חוזר ב-2: <span class="m">0.0625×2 = 0.125</span> → 0, <span class="m">0.125×2 = 0.25</span> → 0, <span class="m">0.25×2 = 0.5</span> → 0, <span class="m">0.5×2 = 1.0</span> → 1 (נשאר 0, סיימנו). לכן <span class="m">0.0625 = 0.0001₂ = 2<sup>−4</sup></span>.<br>
+<b>ביחד:</b> <span class="m">456.0625 = 111001000.0001₂</span>.</div>
+<div class="box def"><b class="t">סעיף 1: נקודה קבועה, 32 ביט, הנקודה באמצע האוגר</b>
+<b>איזה פורמט?</b> "הנקודה ממוקמת במרכז הרגיסטר בביט 15": ביטים 31–16 הם החלק השלם (16 ביט), וביטים 15–0 הם השבר (16 ביט). כלומר q = 16.<br>
+<b>הנוסחה</b> (מחלק 6.1): תוכן האוגר = <span class="m">round(x · 2<sup>q</sup>)</span>.
+<ul>
+<li>הצבה: <span class="m">456.0625 · 2<sup>16</sup> = 456 · 65536 + 0.0625 · 65536 = 29,884,416 + 4096 = 29,888,512</span>. יצא שלם, ולכן אין עיגול.</li>
+<li>או, בדרך הקצרה, שדה אחר שדה:
+<br>חלק שלם, 16 ביט: את <span class="mono">111001000</span> (9 ביטים) מרפדים ב-7 אפסים משמאל: <span class="mono">0000 0001 1100 1000</span> = <span class="mono">0x01C8</span>.
+<br>חלק שבר, 16 ביט: את <span class="mono">0001</span> מרפדים באפסים <b>מימין</b> (כי אלה ספרות אחרי הנקודה): <span class="mono">0001 0000 0000 0000</span> = <span class="mono">0x1000</span> (בדיקה: <span class="m">0.0625·2<sup>16</sup> = 4096 = 0x1000</span>).</li>
+</ul>
+<b>תשובה:</b> <span class="mono">0x01C8.1000</span>, כלומר האוגר מכיל <span class="mono">0x01C81000</span> (= 29,888,512 ✓).</div>
+<div class="box def"><b class="t">סעיף 2: IEEE single</b>
+<b>איזה מקרה?</b> המספר חיובי, לא 0 ולא אינסוף, והוא גדול מ-<span class="m">2<sup>−126</sup></span>, ולכן הוא <b>מנורמל</b>. הנוסחה: <span class="m">value = (−1)<sup>s</sup> · 1.f · 2<sup>ê − 127</sup></span>. צריך למצוא s, e (ואז <span class="m">ê = e + 127</span>) ו-f.
 <ol>
-<li>נרמול: <span class="m">111001000.0001 = 1.110010000001 × 2⁸</span> (הנקודה זזה 8 מקומות שמאלה, ולכן החזקה היא 8). בעשרוני: <span class="m">456.0625 / 2⁸ = 456.0625 / 256 = 1.7814941406…</span>, כלומר <span class="m">1.7814941406 · 2⁸</span>.</li>
-<li><span class="m">ê = 8 + 127 = 135</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>, ו-<span class="m">135 = 128 + 4 + 2 + 1 = 10000111₂</span>.</li>
-<li>fraction: <span class="mono">110010000001</span> ואחריו אפסים עד 23 ביט: <span class="mono">11001000000100000000000</span>.</li>
-<li>מרכיבים: <span class="mono">0 | 10000111 | 11001000000100000000000</span>, ומקבצים את 32 הביטים לרביעיות משמאל: <span class="mono">0100 0011 1110 0100 0000 1000 0000 0000</span> = <span class="mono">4 3 E 4 0 8 0 0</span> = <span class="mono">0x43E40800</span>.</li>
+<li><b>סימן:</b> חיובי, ולכן <span class="m">s = 0</span>.</li>
+<li><b>מציאת e (נרמול):</b> מזיזים את הנקודה עד שנשאר בדיוק "1." אחד משמאלה: <span class="m">111001000.0001 = 1.110010000001 × 2⁸</span>. הנקודה זזה 8 מקומות שמאלה, ולכן <span class="m">e = 8</span>. (דרך נוספת: החזקה הגדולה ביותר של 2 שקטנה או שווה ל-456 היא <span class="m">256 = 2⁸</span>.) בעשרוני: <span class="m">456.0625 / 2⁸ = 456.0625 / 256 = 1.7814941406…</span>, כלומר <span class="m">1.7814941406 · 2⁸</span>.</li>
+<li><b>ê:</b> <span class="m">ê = e + bias = 8 + 127 = 135</span>, ו-<span class="m">135 = 128 + 4 + 2 + 1 = 10000111₂</span>.</li>
+<li><b>fraction:</b> מה שאחרי ה-"1." (ה-1 עצמו נסתר ולא נכתב): <span class="mono">110010000001</span> (12 ביטים), ומרפדים באפסים מימין עד 23 ביט: <span class="mono">11001000000100000000000</span>.</li>
+<li><b>הרכבה:</b> <span class="mono">0 | 10000111 | 11001000000100000000000</span>.</li>
+<li><b>הקסה:</b> מקבצים את 32 הביטים לרביעיות משמאל: <span class="mono">0100 0011 1110 0100 0000 1000 0000 0000</span> = <span class="mono">4 3 E 4 0 8 0 0</span> = <span class="mono">0x43E40800</span>.</li>
 </ol></div>
 <div class="fig"><svg viewBox="0 0 860 150" width="860" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="14"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#33415c"/></marker><marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker></defs><rect x="20" y="50" width="25" height="30" fill="#cfe8ff" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="32.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><text x="32.5" y="40" font-size="12" fill="#5b6475" text-anchor="middle" font-weight="normal">s</text><rect x="45" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="57.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><rect x="70" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="82.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="95" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="107.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="120" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="132.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="145" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="157.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="170" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="182.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><rect x="195" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="207.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><rect x="220" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="232.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><text x="145.0" y="40" font-size="12" fill="#5b6475" text-anchor="middle" font-weight="normal">ê (exponent)</text><rect x="245" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="257.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><rect x="270" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="282.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><rect x="295" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="307.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="320" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="332.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="345" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="357.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><rect x="370" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="382.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="395" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="407.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="420" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="432.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="445" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="457.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="470" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="482.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="495" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="507.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="520" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="532.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><rect x="545" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="557.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="570" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="582.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="595" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="607.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="620" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="632.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="645" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="657.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="670" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="682.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="695" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="707.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="720" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="732.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="745" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="757.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="770" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="782.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="795" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="807.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><text x="532.5" y="40" font-size="12" fill="#5b6475" text-anchor="middle" font-weight="normal">fraction f₁…f₂₃</text><text x="430" y="135" font-size="14" fill="#0b63b6" text-anchor="middle" font-weight="700">456.0625 = 0x43E40800</text></svg></div>
 
-<!-- ================================================================== -->
 <h2 id="end">17. סיכום ההרצאה <span class="slide">שקפים 45–46</span></h2>
 <ul>
 <li>מימוש shifter: עם MUX מורכב (8→1), ועם MUX פשוט (2→1) ברמות.</li>
