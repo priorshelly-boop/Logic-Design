@@ -40,7 +40,7 @@
   @media print{h2{page-break-before:always} .fig,table,.box{page-break-inside:avoid}}
 </style>
 
-<style>td.m,td .m{white-space:normal}pre{direction:ltr;background:#fbfbfd;border:1px solid #d9dee7;border-radius:8px;padding:8px 14px;font-size:15px;overflow-x:auto}</style>
+<style>td.m,td .m{white-space:normal} .why{color:#6b4fa3;font-size:14px}pre{direction:ltr;background:#fbfbfd;border:1px solid #d9dee7;border-radius:8px;padding:8px 14px;font-size:15px;overflow-x:auto}</style>
 </head>
 <body>
 <main>
@@ -283,7 +283,7 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <p><b>דוגמה מהשקף:</b> 30.425 בפורמט Q8.7, n=16:</p>
 <table>
 <tr><th>צעד</th><th>חישוב</th><th>הסבר</th></tr>
-<tr><td>1</td><td class="m">30.425 · 2⁷ = 30.425 · 128<br>= 30·128 + 0.425·128<br>= 3840 + 54.4 = 3894.4</td><td class="l">q=7, ולכן כופלים ב-<span class="m">2⁷ = 128</span>. מפרקים את 30.425 לשלם ולשבר כדי שיהיה קל לכפול</td></tr>
+<tr><td>1</td><td class="m">30.425 · 2⁷ = 30.425 · 128<br>= 30·128 + 0.425·128<br>= 3840 + 54.4 = 3894.4</td><td class="l">q=7, ולכן כופלים ב-<span class="m">2⁷ = 128</span> <span class="why">(ב-Q8.7 יש q = 7 ביטי שבר, ומחלקים/כופלים ב-2<sup>q</sup>: <span class="m">2<sup>q</sup> = 2<sup>7</sup> = 128</span>)</span>. מפרקים את 30.425 לשלם ולשבר כדי שיהיה קל לכפול</td></tr>
 <tr><td>2</td><td class="m">⌊3894.4 + 0.5⌋ = ⌊3894.9⌋ = 3894</td><td class="l">עיגול לקרוב: 0.4 קטן מחצי, ולכן מעגלים למטה</td></tr>
 <tr><td>3</td><td class="m">3894 = 0x0F36</td><td class="l">חלוקה חוזרת ב-16, ושומרים את השאריות:<br><span class="m">3894 ÷ 16 = 243</span> שארית <b>6</b> (<span class="m">243·16 = 3888</span>)<br><span class="m">243 ÷ 16 = 15</span> שארית <b>3</b> (<span class="m">15·16 = 240</span>)<br><span class="m">15 ÷ 16 = 0</span> שארית <b>15 = F</b><br>קוראים את השאריות מלמטה למעלה: <span class="mono">F36</span>, וב-16 ביט (4 ספרות הקסה) <span class="mono">0x0F36</span></td></tr>
 </table>
@@ -297,7 +297,7 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 </table>
 כלומר <span class="mono">0000 1111 0011 0110</span>, ובקבוצות של 4: <span class="mono">0 F 3 6</span> = <span class="mono">0x0F36</span>.<br><br>
 <b>שלב ב: חלוקה לשדות של Q8.7.</b> משמאל לימין: ביט 1 לסימן (<span class="mono">0</span>), 8 ביטים לשלם (<span class="mono">00011110</span>), ו-7 הביטים האחרונים לשבר (<span class="mono">0110110</span>).<br>
-דרך קצרה לראות את זה: חלוקה של 3894 ב-<span class="m">2⁷ = 128</span> עם שארית, <span class="m">3894 = 30·128 + 54</span>. המנה 30 היא החלק השלם, והשארית 54 היא השבר (<span class="m">54/128</span>).<br><br>
+דרך קצרה לראות את זה: חלוקה של 3894 ב-<span class="m">2⁷ = 128</span> <span class="why">(ב-Q8.7 יש q = 7 ביטי שבר, ומחלקים/כופלים ב-2<sup>q</sup>: <span class="m">2<sup>q</sup> = 2<sup>7</sup> = 128</span>)</span> עם שארית, <span class="m">3894 = 30·128 + 54</span>. המנה 30 היא החלק השלם, והשארית 54 היא השבר (<span class="m">54/128</span>).<br><br>
 <b>שלב ג: ערך השבר.</b> כל אחד מ-7 ביטי השבר שווה חזקה שלילית של 2:
 <table dir="ltr">
 <tr><th>ביט שבר</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
@@ -305,7 +305,7 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <tr><th>הביט</th><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
 <tr><th>תרומה</th><td>0</td><td>0.25</td><td>0.125</td><td>0</td><td>0.03125</td><td>0.015625</td><td>0</td></tr>
 </table>
-<span class="m">0.25 + 0.125 + 0.03125 + 0.015625 = 0.421875</span>, וזה בדיוק <span class="m">54/128</span>: <span class="m">0110110₂ = 32+16+4+2 = 54</span>.<br><br>
+<span class="m">0.25 + 0.125 + 0.03125 + 0.015625 = 0.421875</span>, וזה בדיוק <span class="m">54/128</span> <span class="why">(ב-Q8.7 יש q = 7 ביטי שבר, ומחלקים/כופלים ב-2<sup>q</sup>: <span class="m">2<sup>q</sup> = 2<sup>7</sup> = 128</span>)</span>: <span class="m">0110110₂ = 32+16+4+2 = 54</span>.<br><br>
 <b>שלב ד: בדיקה מהכיוון השני, השבר 0.425 ישירות לבינארי.</b> כופלים שוב ושוב ב-2 ולוקחים את החלק השלם:
 <table>
 <tr><th>#</th><th>חישוב</th><th>ביט</th></tr>
@@ -325,7 +325,7 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <table>
 <tr><th>צעד</th><th>חישוב</th><th>הסבר</th></tr>
 <tr><td>1</td><td class="m">0x0F36 = 0·4096 + 15·256 + 3·16 + 6<br>= 0 + 3840 + 48 + 6 = 3894</td><td class="l">כל ספרת הקסה כפול החזקה של 16 שלה: <span class="m">16³ = 4096, 16² = 256, 16¹ = 16, 16⁰ = 1</span></td></tr>
-<tr><td>2</td><td class="m">3894 / 128 = 30 + 54/128<br>54/128 = 0.421875<br>⇒ 30.421875</td><td class="l"><span class="m">30·128 = 3840</span>, והשארית <span class="m">3894 − 3840 = 54</span>. <span class="m">54/128 = 27/64 = 0.421875</span></td></tr>
+<tr><td>2</td><td class="m">3894 / 128 = 30 + 54/128<br>54/128 = 0.421875<br>⇒ 30.421875</td><td class="l"><span class="m">30·128 = 3840</span> <span class="why">(ב-Q8.7 יש q = 7 ביטי שבר, ומחלקים/כופלים ב-2<sup>q</sup>: <span class="m">2<sup>q</sup> = 2<sup>7</sup> = 128</span>)</span>, והשארית <span class="m">3894 − 3840 = 54</span>. <span class="m">54/128 = 27/64 = 0.421875</span></td></tr>
 </table>
 <div class="box intu"><b class="t">למה לא קיבלנו חזרה 30.425?</b>
 הדיוק של Q8.7 הוא <span class="m">2<sup>−7</sup> = 0.0078125</span>. אפשר לייצג רק כפולות של המספר הזה, ו-30.425 אינו כפולה שלו. הכפולה הקרובה ביותר היא 30.421875.
@@ -335,7 +335,7 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <p><b>התרגיל:</b> <span class="m">num1 = 30.425</span>, <span class="m">num2 = 45.315</span>, חשבי את <span class="m">res = Qnum1 + Qnum2</span> ב-Q8.7.</p>
 <h4>שלב 1: המרה של num1 = 30.425 לשלם</h4>
 <ol>
-<li>כפל ב-<span class="m">2⁷ = 128</span>: <span class="m">30·128 = 3840</span>, <span class="m">0.425·128 = 54.4</span>, ביחד <span class="m">3840 + 54.4 = 3894.4</span>.</li>
+<li>כפל ב-<span class="m">2⁷ = 128</span> <span class="why">(ב-Q8.7 יש q = 7 ביטי שבר, ומחלקים/כופלים ב-2<sup>q</sup>: <span class="m">2<sup>q</sup> = 2<sup>7</sup> = 128</span>)</span>: <span class="m">30·128 = 3840</span>, <span class="m">0.425·128 = 54.4</span>, ביחד <span class="m">3840 + 54.4 = 3894.4</span>.</li>
 <li>עיגול לקרוב: <span class="m">⌊3894.4 + 0.5⌋ = ⌊3894.9⌋ = 3894</span>.</li>
 <li>להקסה, בחלוקה חוזרת ב-16:
 <span class="m">3894 ÷ 16 = 243</span> שארית 6 (<span class="m">243·16 = 3888</span>),
@@ -345,7 +345,7 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 </ol>
 <h4>שלב 2: המרה של num2 = 45.315 לשלם</h4>
 <ol>
-<li>כפל ב-128: <span class="m">45·128 = 5760</span>, <span class="m">0.315·128 = 40.32</span>, ביחד <span class="m">5760 + 40.32 = 5800.32</span>.</li>
+<li>כפל ב-128: <span class="m">45·128 = 5760</span> <span class="why">(ב-Q8.7 יש q = 7 ביטי שבר, ומחלקים/כופלים ב-2<sup>q</sup>: <span class="m">2<sup>q</sup> = 2<sup>7</sup> = 128</span>)</span>, <span class="m">0.315·128 = 40.32</span>, ביחד <span class="m">5760 + 40.32 = 5800.32</span>.</li>
 <li>עיגול לקרוב: <span class="m">⌊5800.32 + 0.5⌋ = ⌊5800.82⌋ = 5800</span>.</li>
 <li>להקסה, בחלוקה חוזרת ב-16:
 <span class="m">5800 ÷ 16 = 362</span> שארית 8 (<span class="m">362·16 = 5792</span>),
@@ -369,25 +369,25 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <h4>שלב 4: קריאת התוצאה</h4>
 <ol>
 <li>מהקסה לעשרוני: <span class="m">0x25DE = 2·4096 + 5·256 + 13·16 + 14 = 8192 + 1280 + 208 + 14 = 9694</span> ✓.</li>
-<li>חלוקה ב-<span class="m">2⁷ = 128</span>: <span class="m">75·128 = 9600</span>, והשארית <span class="m">9694 − 9600 = 94</span>. לכן <span class="m">9694/128 = 75 + 94/128</span>.</li>
-<li><span class="m">94/128 = 47/64 = 0.734375</span>. התוצאה: <span class="m">75.734375</span>.</li>
+<li>חלוקה ב-<span class="m">2⁷ = 128</span> <span class="why">(ב-Q8.7 יש q = 7 ביטי שבר, ומחלקים/כופלים ב-2<sup>q</sup>: <span class="m">2<sup>q</sup> = 2<sup>7</sup> = 128</span>)</span>: <span class="m">75·128 = 9600</span>, והשארית <span class="m">9694 − 9600 = 94</span>. לכן <span class="m">9694/128 = 75 + 94/128</span>.</li>
+<li><span class="m">94/128 = 47/64 = 0.734375</span> <span class="why">(ב-Q8.7 יש q = 7 ביטי שבר, ומחלקים/כופלים ב-2<sup>q</sup>: <span class="m">2<sup>q</sup> = 2<sup>7</sup> = 128</span>)</span>. התוצאה: <span class="m">75.734375</span>.</li>
 <li>בביטים של Q8.7: <span class="mono">0x25DE = 0010 0101 1101 1110</span> → סימן <span class="mono">0</span>, שלם <span class="mono">01001011</span> (<span class="m">64+8+2+1 = 75</span>), שבר <span class="mono">1011110</span> (<span class="m">0.5+0.125+0.0625+0.03125+0.015625 = 0.734375</span>).</li>
 </ol>
 <div class="box intu"><b class="t">למה זה עובד?</b>
 <span class="m">a/2<sup>q</sup> + b/2<sup>q</sup> = (a+b)/2<sup>q</sup></span>. כששני המספרים באותו פורמט, הנקודה שלהם באותו מקום, ולכן מחברים את השלמים כרגיל והנקודה נשארת במקומה.
-התשובה המדויקת היא <span class="m">30.425 + 45.315 = 75.74</span>. קיבלנו 75.734375, וההפרש <span class="m">75.74 − 75.734375 = 0.005625</span> נובע מהעיגול בשתי ההמרות: num1 איבד <span class="m">0.4/128 = 0.003125</span>, ו-num2 איבד <span class="m">0.32/128 = 0.0025</span>, וביחד <span class="m">0.003125 + 0.0025 = 0.005625</span> ✓.</div>
+התשובה המדויקת היא <span class="m">30.425 + 45.315 = 75.74</span>. קיבלנו 75.734375, וההפרש <span class="m">75.74 − 75.734375 = 0.005625</span> נובע מהעיגול בשתי ההמרות: num1 איבד <span class="m">0.4/128 = 0.003125</span> <span class="why">(ב-Q8.7 יש q = 7 ביטי שבר, ומחלקים/כופלים ב-2<sup>q</sup>: <span class="m">2<sup>q</sup> = 2<sup>7</sup> = 128</span>)</span>, ו-num2 איבד <span class="m">0.32/128 = 0.0025</span>, וביחד <span class="m">0.003125 + 0.0025 = 0.005625</span> ✓.</div>
 <div class="box mine"><b class="t">ומה עם כפל? (לא בשקפים, אבל זה ההמשך הטבעי)</b>
 <span class="m">(a/2<sup>q</sup>)·(b/2<sup>q</sup>) = (a·b)/2<sup>2q</sup></span>. במכפלה של שני שלמים יש <b>2q</b> ביטי שבר, ולכן אחרי פקודת <span class="mono">mul</span> צריך להזיז ימינה (הזזה אריתמטית) ב-q.
 <br><b>דוגמה ב-Q8.7: <span class="m">1.5 × 2.25</span></b>
 <ol>
-<li>המרה: <span class="m">1.5·128 = 192</span>, ו-<span class="m">2.25·128 = 288</span> (<span class="m">2·128 = 256</span>, <span class="m">0.25·128 = 32</span>, ביחד 288).</li>
+<li>המרה: <span class="m">1.5·128 = 192</span> <span class="why">(ב-Q8.7 יש q = 7 ביטי שבר, ומחלקים/כופלים ב-2<sup>q</sup>: <span class="m">2<sup>q</sup> = 2<sup>7</sup> = 128</span>)</span>, ו-<span class="m">2.25·128 = 288</span> (<span class="m">2·128 = 256</span>, <span class="m">0.25·128 = 32</span>, ביחד 288).</li>
 <li>כפל שלמים: <span class="m">192 × 288 = 192 × 300 − 192 × 12 = 57600 − 2304 = 55296</span>.</li>
-<li>הזזה ימינה ב-7 (חלוקה ב-128): <span class="m">55296 / 128 = 432</span> (בדיקה: <span class="m">432·128 = 55296</span>).</li>
-<li>קריאה: <span class="m">432 / 128 = 3 + 48/128</span> (<span class="m">3·128 = 384</span>, <span class="m">432 − 384 = 48</span>), ו-<span class="m">48/128 = 0.375</span>. כלומר 3.375, ואכן <span class="m">1.5 × 2.25 = 3.375</span> ✓.</li>
+<li>הזזה ימינה ב-7 (חלוקה ב-128): <span class="m">55296 / 128 = 432</span> <span class="why">(ב-Q8.7 יש q = 7 ביטי שבר, ומחלקים/כופלים ב-2<sup>q</sup>: <span class="m">2<sup>q</sup> = 2<sup>7</sup> = 128</span>)</span> (בדיקה: <span class="m">432·128 = 55296</span>).</li>
+<li>קריאה: <span class="m">432 / 128 = 3 + 48/128</span> <span class="why">(ב-Q8.7 יש q = 7 ביטי שבר, ומחלקים/כופלים ב-2<sup>q</sup>: <span class="m">2<sup>q</sup> = 2<sup>7</sup> = 128</span>)</span> (<span class="m">3·128 = 384</span>, <span class="m">432 − 384 = 48</span>), ו-<span class="m">48/128 = 0.375</span>. כלומר 3.375, ואכן <span class="m">1.5 × 2.25 = 3.375</span> ✓.</li>
 </ol>
 <b>מספר שלילי: <span class="m">−1.5</span> ב-Q8.7</b>
 <ol>
-<li><span class="m">−1.5·128 = −192</span>.</li>
+<li><span class="m">−1.5·128 = −192</span> <span class="why">(ב-Q8.7 יש q = 7 ביטי שבר, ומחלקים/כופלים ב-2<sup>q</sup>: <span class="m">2<sup>q</sup> = 2<sup>7</sup> = 128</span>)</span>.</li>
 <li>192 בבינארי ב-16 ביט: <span class="m">192 = 128 + 64</span>, כלומר <span class="mono">0000 0000 1100 0000</span> = <span class="mono">0x00C0</span>.</li>
 <li>משלים ל-2: הופכים כל ביט: <span class="mono">1111 1111 0011 1111</span> (<span class="mono">0xFF3F</span>), ומוסיפים 1: <span class="mono">1111 1111 0100 0000</span> = <span class="mono">0xFF40</span>.</li>
 </ol></div>
@@ -397,9 +397,9 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <div class="box def"><b class="t">פתרון שלב אחר שלב</b>
 <ol>
 <li>הערך הוא <span class="m">Register/2<sup>15</sup></span>, וחלוקה במספר חיובי לא משנה סימן. לכן הערך חיובי בדיוק כשהשלם באוגר חיובי.</li>
-<li>שלם של 32 ביט במשלים ל-2 נע בין <span class="m">−2<sup>31</sup></span> ל-<span class="m">2<sup>31</sup>−1</span>. החיוביים הם <span class="m">1, 2, …, 2<sup>31</sup>−1</span>.</li>
-<li><b>0 אינו חיובי</b>, ולכן לא סופרים אותו. <span class="m">2<sup>31</sup> = 2,147,483,648</span>, ומכאן <span class="m">2<sup>31</sup> − 1 = 2,147,483,647</span>.</li>
-<li>עכשיו משווים <b>ספרה-ספרה</b> לתשובות: א. היא <span class="mono">21474<b>82</b>647</span> ולא <span class="mono">21474<b>83</b>647</span>, וב. היא <span class="m">2<sup>31</sup></span> (כוללת את 0). אף אחת מהן לא שווה בדיוק.</li>
+<li>שלם של 32 ביט במשלים ל-2 נע בין <span class="m">−2<sup>31</sup></span> <span class="why">(מתוך 32 הביטים ביט אחד הוא ביט הסימן: <span class="m">31 = 32 − 1</span>)</span> ל-<span class="m">2<sup>31</sup>−1</span>. החיוביים הם <span class="m">1, 2, …, 2<sup>31</sup>−1</span>.</li>
+<li><b>0 אינו חיובי</b>, ולכן לא סופרים אותו. <span class="m">2<sup>31</sup> = 2,147,483,648</span> <span class="why">(מתוך 32 הביטים ביט אחד הוא ביט הסימן: <span class="m">31 = 32 − 1</span>)</span>, ומכאן <span class="m">2<sup>31</sup> − 1 = 2,147,483,647</span>.</li>
+<li>עכשיו משווים <b>ספרה-ספרה</b> לתשובות: א. היא <span class="mono">21474<b>82</b>647</span> ולא <span class="mono">21474<b>83</b>647</span>, וב. היא <span class="m">2<sup>31</sup></span> <span class="why">(מתוך 32 הביטים ביט אחד הוא ביט הסימן: <span class="m">31 = 32 − 1</span>)</span> (כוללת את 0). אף אחת מהן לא שווה בדיוק.</li>
 </ol>
 <b>התשובה: ז. כל התשובות אינן נכונות.</b></div>
 <div class="box warn"><b class="t">שתי מלכודות בשאלה</b>
@@ -411,7 +411,7 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <h3>7.1 למה בכלל? <span class="slide">שקף 17</span></h3>
 <p>השקף שואל: כמה מספרים אפשר לייצג ב-32 ביט בנקודה קבועה, ומה התחום בשלמים?</p>
 <div class="box mine"><b class="t">תשובה</b>
-<span class="m">2<sup>32</sup></span> ערכים, <b>במרווחים שווים</b>. בשלמים התחום הוא <span class="m">−2<sup>31</sup> … 2<sup>31</sup>−1 ≈ ±2.1·10⁹</span>.
+<span class="m">2<sup>32</sup></span> ערכים, <b>במרווחים שווים</b>. בשלמים התחום הוא <span class="m">−2<sup>31</sup> … 2<sup>31</sup>−1 ≈ ±2.1·10⁹</span> <span class="why">(מתוך 32 הביטים ביט אחד הוא ביט הסימן: <span class="m">31 = 32 − 1</span>)</span>.
 הבעיה היא שבנקודה קבועה צריך לבחור: או תחום גדול (q קטן, ואז דיוק גרוע), או דיוק טוב (q גדול, ואז תחום קטן). אי אפשר לייצג גם את <span class="m">10<sup>−20</sup></span> וגם את <span class="m">10<sup>20</sup></span>.
 <b>נקודה צפה</b> נותנת לנקודה "לצוף" למקום המתאים לכל מספר, בעזרת חזקה.</div>
 <p><b>המבנה:</b> מילת מחשב באורך קבוע מחולקת לשלושה מקטעים: <b>סימן</b>, <b>אקספוננט</b> (חזקה) ו<b>מנטיסה</b> (הספרות). ההחלטה הראשונה בתכנון היא כמה ביטים לתת לכל מקטע.</p>
@@ -448,7 +448,35 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <p>אפשר היה לשמור את האקספוננט במשלים ל-2, אבל "מסיבות שונות זה מקשה על החישובים". לכן נהוג לשמור <b>אקספוננט מוזז</b>:
 מוסיפים לחזקה האמיתית קבוע (ה-bias), כך שהשדה השמור תמיד אי-שלילי.</p>
 <div class="eq">bias = 2<sup>|exp|−1</sup> − 1   ,   ê = e + bias   ⇔   e = ê − bias</div>
-<p>כש-exp ברוחב 8 ביט, <span class="m">bias = 2⁷ − 1 = 127</span>.</p>
+<div class="box def"><b class="t">למה e = ê − 127? מאיפה ה-127?</b>
+<b>הבעיה:</b> החזקה צריכה להיות גם חיובית (למספרים גדולים, כמו <span class="m">2<sup>100</sup></span>) וגם שלילית (למספרים קטנים, כמו <span class="m">2<sup>−100</sup></span>). אבל שדה האקספוננט הוא k ביטים <b>בלי סימן</b>, ובו אפשר לכתוב רק <span class="m">0 … 2<sup>k</sup> − 1</span>. ב-single, <span class="m">k = 8</span>, ולכן רק <span class="m">0 … 255</span>.<br>
+<b>הפתרון:</b> "מזיזים" את כל החזקות למעלה בקבוע (ה-bias), כדי שכולן ייכנסו לתחום החיובי:
+<ul>
+<li><b>כותבים לביטים:</b> <span class="m">ê = e + bias</span></li>
+<li><b>קוראים מהביטים:</b> <span class="m">e = ê − bias</span></li>
+</ul>
+<b>הנוסחה ל-bias, שלב אחר שלב</b> (k = מספר ביטי האקספוננט):
+<ol>
+<li>כמות הערכים ש-k ביטים יכולים להחזיק: <span class="m">2<sup>k</sup></span>. (לא מספר הביטים! למשל 8 ביטים מחזיקים 256 ערכים.)</li>
+<li>רוצים לחלק את הערכים בערך חצי לחזקות שליליות וחצי לחיוביות, ולכן לוקחים חצי מהכמות: <span class="m">2<sup>k</sup> / 2 = 2<sup>k−1</sup></span>.</li>
+<li>מורידים 1: <span class="m">bias = 2<sup>k−1</sup> − 1</span>. (בזכות ה-1 הזה <span class="m">ê = bias</span> נותן בדיוק <span class="m">e = 0</span>, והמספר <span class="m">1.0 = 2⁰</span> יושב באמצע.)</li>
+</ol>
+<table>
+<tr><th>פורמט</th><th>k</th><th class="m">2<sup>k</sup></th><th class="m">2<sup>k−1</sup></th><th class="m">bias = 2<sup>k−1</sup> − 1</th></tr>
+<tr><td>single</td><td>8</td><td>256</td><td>128</td><td><b>127</b></td></tr>
+<tr><td>double</td><td>11</td><td>2048</td><td>1024</td><td><b>1023</b></td></tr>
+</table>
+<b>מה יוצא ב-single, לפי</b> <span class="m">e = ê − 127</span>:
+<table>
+<tr><th>ê (בביטים)</th><th>e = ê − 127</th><th>הערה</th></tr>
+<tr><td>0</td><td>–</td><td class="l">שמור: אפס ולא מנורמלים</td></tr>
+<tr><td>1</td><td class="m">1 − 127 = −126</td><td class="l">החזקה הקטנה ביותר של מנורמל</td></tr>
+<tr><td>127</td><td class="m">127 − 127 = 0</td><td class="l">האמצע: <span class="m">2⁰ = 1</span></td></tr>
+<tr><td>128</td><td class="m">128 − 127 = 1</td><td class="l"></td></tr>
+<tr><td>254</td><td class="m">254 − 127 = 127</td><td class="l">החזקה הגדולה ביותר</td></tr>
+<tr><td>255</td><td>–</td><td class="l">שמור: אינסוף ו-NaN</td></tr>
+</table>
+<b>אינטואיציה:</b> מעלית שבה הקומות <span class="m">−126</span> עד <span class="m">127</span> מסומנות על הכפתורים כ-1 עד 254. כדי לדעת באיזו קומה את באמת, מורידים 127 ממה שכתוב על הכפתור.</div>
 <div class="box intu"><b class="t">למה זה נוח</b>
 עם bias, השדה <span class="m">ê</span> הוא מספר לא מסומן, וחזקה גדולה יותר נותנת <span class="m">ê</span> גדול יותר. בזכות זה אפשר <b>להשוות שני מספרים צפים חיוביים כאילו הם שלמים רגילים</b>: קודם משווים לפי האקספוננט, ואחר כך לפי המנטיסה, בדיוק לפי סדר הביטים. גם החיסור <span class="m">e₁−e₂</span> בחומרה פשוט יותר.</div>
 <div class="box warn"><b class="t">הסימון בשקף 20</b>
@@ -465,7 +493,7 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 
 <h3>8.3 מספרים קטנים: לא מנורמלים <span class="slide">שקף 21</span></h3>
 <div class="eq">e<sub>denormal</sub> = 1 − (2<sup>|exp|−1</sup> − 1) = 1 − bias</div>
-<p>עבור <span class="m">|exp| = 8</span>: <span class="m">1 − 127 = −126</span>. כלומר <b>כל המספרים הלא מנורמלים מוכפלים ב-<span class="m">2<sup>−126</sup></span></b>.</p>
+<p>עבור <span class="m">|exp| = 8</span>: <span class="m">1 − 127 = −126</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>. כלומר <b>כל המספרים הלא מנורמלים מוכפלים ב-<span class="m">2<sup>−126</sup></span> <span class="why">(החזקה הקטנה ביותר של מנורמל, וגם החזקה הקבועה של לא מנורמלים: <span class="m">1 − bias = 1 − 127 = −126</span>)</span></b>.</p>
 <p><b>מדוע דווקא 1−bias ולא 0−bias = −127?</b> התשובה בשקף: <b>כדי ליצור רציפות עם המספרים המנורמלים</b>.</p>
 <div class="box mine"><b class="t">הסבר הרציפות</b>
 המנורמל הקטן ביותר הוא <span class="m">1.000…0 × 2<sup>−126</sup></span> (כש-ê=1). הלא מנורמל הגדול ביותר הוא <span class="m">0.111…1 × 2<sup>−126</sup></span>, שנמצא <b>צעד אחד מתחתיו</b>.
@@ -486,9 +514,24 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <ul>
 <li>ביט אחד לסימן, 23 ביטים לשבר (fraction) של המנטיסה, 8 ביטים לאקספוננט.</li>
 <li>שדה האקספוננט מקבל ערכים בתחום [0–255], אבל למספרים מנורמלים רק <span class="m">1 ≤ ê ≤ 254</span>:
-<ul><li><span class="m">ê = 255</span>: אינסוף (או NaN).</li><li><span class="m">ê = 0</span>: מספר לא מנורמל, או אפס.</li></ul></li>
+<ul><li><span class="m">ê = 255</span> <span class="why">(כל 8 ביטי האקספוננט 1, ערך שמור: <span class="m">2<sup>k</sup> − 1 = 2<sup>8</sup> − 1 = 255</span>)</span>: אינסוף (או NaN).</li><li><span class="m">ê = 0</span>: מספר לא מנורמל, או אפס.</li></ul></li>
 <li><span class="m">bias = 127</span>, שהוא "1 יותר מהערך המוחלט של האקספוננט השלילי הקטן ביותר". לכן <span class="m">e = ê − 127</span> ו-<span class="m">−126 ≤ e ≤ 127</span>.</li>
 </ul>
+<div class="box def"><b class="t">מאיפה מגיע כל קבוע: הנוסחה הכללית וההצבה</b>
+k = מספר ביטי האקספוננט, m = מספר ביטי ה-fraction. ב-single <span class="m">k = 8, m = 23</span>; ב-double <span class="m">k = 11, m = 52</span>.
+<table>
+<tr><th>קבוע</th><th>נוסחה כללית</th><th>למה</th><th>single</th><th>double</th></tr>
+<tr><td>bias</td><td class="m">2<sup>k−1</sup> − 1</td><td class="l">חצי מכמות הערכים <span class="m">2<sup>k</sup></span>, פחות 1 (ההסבר המלא בחלק 8.1)</td><td class="m">2⁷ − 1 = 127</td><td class="m">2<sup>10</sup> − 1 = 1023</td></tr>
+<tr><td>ê מקסימלי (שמור ל-∞/NaN)</td><td class="m">2<sup>k</sup> − 1</td><td class="l">כל k הביטים 1</td><td class="m">2⁸ − 1 = 255</td><td class="m">2<sup>11</sup> − 1 = 2047</td></tr>
+<tr><td>ê הגדול ביותר של מנורמל</td><td class="m">2<sup>k</sup> − 2</td><td class="l">אחד פחות מהערך השמור</td><td class="m">254</td><td class="m">2046</td></tr>
+<tr><td>e הקטן ביותר של מנורמל</td><td class="m">1 − bias</td><td class="l">ê הקטן ביותר של מנורמל הוא 1 (כי 0 שמור), ו-<span class="m">e = ê − bias</span></td><td class="m">1 − 127 = −126</td><td class="m">1 − 1023 = −1022</td></tr>
+<tr><td>e הגדול ביותר</td><td class="m">(2<sup>k</sup> − 2) − bias = bias</td><td class="l">ê הגדול ביותר פחות bias</td><td class="m">254 − 127 = 127</td><td class="m">2046 − 1023 = 1023</td></tr>
+<tr><td>חזקת הלא מנורמלים</td><td class="m">1 − bias</td><td class="l">אותה חזקה כמו ב-ê = 1, בשביל רציפות (חלק 8.3)</td><td class="m">−126</td><td class="m">−1022</td></tr>
+<tr><td>ערך הביט האחרון ב-fraction</td><td class="m">2<sup>−m</sup></td><td class="l">הביט ה-m אחרי הנקודה</td><td class="m">2<sup>−23</sup></td><td class="m">2<sup>−52</sup></td></tr>
+<tr><td>מנורמל קטן ביותר</td><td class="m">1.0 · 2<sup>1−bias</sup></td><td class="l">מנטיסה קטנה ביותר (1.0) עם החזקה הקטנה ביותר</td><td class="m">2<sup>−126</sup></td><td class="m">2<sup>−1022</sup></td></tr>
+<tr><td>לא מנורמל קטן ביותר</td><td class="m">2<sup>−m</sup> · 2<sup>1−bias</sup> = 2<sup>1−bias−m</sup></td><td class="l">רק הביט האחרון דולק, כפול החזקה הקבועה</td><td class="m">2<sup>−126−23</sup> = 2<sup>−149</sup></td><td class="m">2<sup>−1022−52</sup> = 2<sup>−1074</sup></td></tr>
+<tr><td>הגדול ביותר</td><td class="m">(2 − 2<sup>−m</sup>) · 2<sup>bias</sup></td><td class="l">כל ביטי ה-fraction 1: <span class="m">1.11…1 = 2 − 2<sup>−m</sup></span>, עם החזקה הגדולה ביותר</td><td class="m">≈ 2 · 2<sup>127</sup> = 2<sup>128</sup></td><td class="m">≈ 2<sup>1024</sup></td></tr>
+</table></div>
 
 <h3>9.3 מקרים מיוחדים ודוגמאות <span class="slide">שקף 24</span></h3>
 <table>
@@ -505,25 +548,25 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 בכתיב מדעי עשרוני כותבים כל מספר כך שלפני הנקודה יש <b>ספרה אחת שאינה 0</b>: <span class="m">3.2·10⁵</span> ולא <span class="m">32·10⁴</span> ולא <span class="m">0.32·10⁶</span>. זה נקרא <b>מספר מנורמל</b>.<br>
 בבינארי הספרה היחידה שאינה 0 היא 1, ולכן כל מספר מנורמל נראה כך: <span class="m">1.xxxx × 2<sup>e</sup></span>. ה-1 הזה תמיד שם, ולכן לא שומרים אותו בביטים (זה "ה-1 הנסתר"). בביטים שומרים רק את ה-xxxx, וזה ה-fraction.</div>
 <div class="box intu"><b class="t">הבעיה: החזקה "נגמרת" למטה</b>
-ב-single החזקה הקטנה ביותר שמותרת למספר מנורמל היא <span class="m">e = −126</span> (כש-<span class="m">ê = 1</span>). לכן המספר המנורמל הקטן ביותר הוא <span class="m">1.000…0 × 2<sup>−126</sup></span>.<br>
+ב-single החזקה הקטנה ביותר שמותרת למספר מנורמל היא <span class="m">e = −126</span> (כש-<span class="m">ê = 1</span>). לכן המספר המנורמל הקטן ביותר הוא <span class="m">1.000…0 × 2<sup>−126</sup></span> <span class="why">(החזקה הקטנה ביותר של מנורמל, וגם החזקה הקבועה של לא מנורמלים: <span class="m">1 − bias = 1 − 127 = −126</span>)</span>.<br>
 מה עושים עם מספר קטן יותר, למשל <span class="m">2<sup>−127</sup></span>? אי אפשר להקטין עוד את החזקה. הפתרון: <b>משאירים את החזקה תקועה על −126</b>, ומתחילים לכתוב <b>0 לפני הנקודה</b> ואפסים אחרי הנקודה:
-<span class="m">2<sup>−127</sup> = 0.1₂ × 2<sup>−126</sup></span>, <span class="m">2<sup>−128</sup> = 0.01₂ × 2<sup>−126</sup></span>, וכן הלאה.
+<span class="m">2<sup>−127</sup> = 0.1₂ × 2<sup>−126</sup></span> <span class="why">(החזקה הקטנה ביותר של מנורמל, וגם החזקה הקבועה של לא מנורמלים: <span class="m">1 − bias = 1 − 127 = −126</span>)</span>, <span class="m">2<sup>−128</sup> = 0.01₂ × 2<sup>−126</sup></span>, וכן הלאה.
 מספר שכתוב כך, עם <span class="m">0.</span> לפני הנקודה, הוא <b>לא מנורמל</b> (denormalized), כי הוא לא בצורה הרגילה <span class="m">1.xxx</span>.<br>
 <b>איך החומרה יודעת שאין 1 נסתר?</b> לפי השדה <span class="m">ê</span>: כשהוא כולו אפסים (<span class="m">ê = 0</span>), זה סימן מוסכם שאומר "כאן לפני הנקודה יש 0, לא 1".</div>
 <div class="box mine"><b class="t">"סולם" המספרים הכי קטנים, מלמעלה למטה</b>
 <table>
 <tr><th>ביטים (s ê fraction)</th><th>סוג</th><th>חישוב</th><th>ערך</th></tr>
-<tr><td class="mono">0 00000010 000…0</td><td>מנורמל</td><td class="l"><span class="m">ê = 2</span>, <span class="m">e = 2 − 127 = −125</span>, מנטיסה <span class="m">1.0</span></td><td class="m">2<sup>−125</sup></td></tr>
-<tr><td class="mono">0 00000001 111…1</td><td>מנורמל</td><td class="l"><span class="m">ê = 1</span>, <span class="m">e = 1 − 127 = −126</span>, מנטיסה <span class="m">1.111…1 = 2 − 2<sup>−23</sup></span></td><td class="m">(2 − 2<sup>−23</sup>)·2<sup>−126</sup> ≈ 2<sup>−125</sup></td></tr>
+<tr><td class="mono">0 00000010 000…0</td><td>מנורמל</td><td class="l"><span class="m">ê = 2</span>, <span class="m">e = 2 − 127 = −125</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>, מנטיסה <span class="m">1.0</span></td><td class="m">2<sup>−125</sup></td></tr>
+<tr><td class="mono">0 00000001 111…1</td><td>מנורמל</td><td class="l"><span class="m">ê = 1</span>, <span class="m">e = 1 − 127 = −126</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>, מנטיסה <span class="m">1.111…1 = 2 − 2<sup>−23</sup></span> <span class="why">(ב-single יש 23 ביטי fraction, והביט האחרון הוא המקום ה-23 אחרי הנקודה: <span class="m">2<sup>−m</sup>, m = 23</span>)</span></td><td class="m">(2 − 2<sup>−23</sup>)·2<sup>−126</sup> ≈ 2<sup>−125</sup></td></tr>
 <tr><td class="mono">0 00000001 000…0</td><td>מנורמל (הקטן ביותר)</td><td class="l"><span class="m">ê = 1</span>, <span class="m">e = −126</span>, מנטיסה <span class="m">1.0</span></td><td class="m">2<sup>−126</sup></td></tr>
-<tr><td class="mono">0 00000000 111…1</td><td><b>לא מנורמל</b> (הגדול ביותר)</td><td class="l"><span class="m">ê = 0</span>, החזקה <span class="m">−126</span>, מנטיסה <span class="m">0.111…1 = 1 − 2<sup>−23</sup></span></td><td class="m">(1 − 2<sup>−23</sup>)·2<sup>−126</sup>, צעד אחד מתחת ל-2<sup>−126</sup></td></tr>
+<tr><td class="mono">0 00000000 111…1</td><td><b>לא מנורמל</b> (הגדול ביותר)</td><td class="l"><span class="m">ê = 0</span>, החזקה <span class="m">−126</span>, מנטיסה <span class="m">0.111…1 = 1 − 2<sup>−23</sup></span> <span class="why">(ב-single יש 23 ביטי fraction, והביט האחרון הוא המקום ה-23 אחרי הנקודה: <span class="m">2<sup>−m</sup>, m = 23</span>)</span></td><td class="m">(1 − 2<sup>−23</sup>)·2<sup>−126</sup>, צעד אחד מתחת ל-2<sup>−126</sup></td></tr>
 <tr><td class="mono">0 00000000 100…0</td><td>לא מנורמל</td><td class="l">מנטיסה <span class="m">0.1₂ = 0.5</span></td><td class="m">0.5·2<sup>−126</sup> = 2<sup>−127</sup></td></tr>
 <tr><td class="mono">0 00000000 010…0</td><td>לא מנורמל</td><td class="l">מנטיסה <span class="m">0.01₂ = 0.25</span></td><td class="m">0.25·2<sup>−126</sup> = 2<sup>−128</sup></td></tr>
 <tr><td>…</td><td>…</td><td>…</td><td>…</td></tr>
-<tr><td class="mono">0 00000000 000…01</td><td>לא מנורמל (הקטן ביותר)</td><td class="l">מנטיסה <span class="m">0.000…01 = 2<sup>−23</sup></span></td><td class="m">2<sup>−23</sup>·2<sup>−126</sup> = 2<sup>−149</sup></td></tr>
+<tr><td class="mono">0 00000000 000…01</td><td>לא מנורמל (הקטן ביותר)</td><td class="l">מנטיסה <span class="m">0.000…01 = 2<sup>−23</sup></span> <span class="why">(ב-single יש 23 ביטי fraction, והביט האחרון הוא המקום ה-23 אחרי הנקודה: <span class="m">2<sup>−m</sup>, m = 23</span>)</span></td><td class="m">2<sup>−23</sup>·2<sup>−126</sup> = 2<sup>−149</sup></td></tr>
 <tr><td class="mono">0 00000000 000…00</td><td>אפס</td><td class="l">מנטיסה <span class="m">0.0</span></td><td class="m">0</td></tr>
 </table>
-רואים שהמספרים יורדים ברצף, בלי קפיצות, מ-<span class="m">2<sup>−125</sup></span> דרך <span class="m">2<sup>−126</sup></span> ועד 0. בלי האזור הלא מנורמל, המספר הבא אחרי <span class="m">2<sup>−126</sup></span> כלפי מטה היה ישר 0.</div>
+רואים שהמספרים יורדים ברצף, בלי קפיצות, מ-<span class="m">2<sup>−125</sup></span> דרך <span class="m">2<sup>−126</sup></span> <span class="why">(החזקה הקטנה ביותר של מנורמל, וגם החזקה הקבועה של לא מנורמלים: <span class="m">1 − bias = 1 − 127 = −126</span>)</span> ועד 0. בלי האזור הלא מנורמל, המספר הבא אחרי <span class="m">2<sup>−126</sup></span> כלפי מטה היה ישר 0.</div>
 
 <h4>הטבלה משקף 24, עמודה אחר עמודה</h4>
 <table>
@@ -538,23 +581,23 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <div class="box def"><b class="t">מה כל עמודה אומרת</b>
 <ul>
 <li><b>ê</b>: מה ש<b>כתוב בפועל</b> ב-8 ביטי האקספוננט, כמספר לא מסומן. 8 ביטים נותנים <span class="m">2⁸ = 256</span> ערכים, מ-0 עד 255.</li>
-<li><b>e</b>: <b>החזקה האמיתית</b> של 2 שבה כופלים. בשורות הרגילות <span class="m">e = ê − 127</span>.</li>
+<li><b>e</b>: <b>החזקה האמיתית</b> של 2 שבה כופלים. בשורות הרגילות <span class="m">e = ê − 127</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>.</li>
 <li><b>Value</b>: הנוסחה שנותנת את הערך: סימן, כפול מנטיסה, כפול <span class="m">2<sup>e</sup></span>.</li>
 <li><b>Type</b>: איזה סוג מספר זה.</li>
 </ul></div>
 <div class="box def"><b class="t">שורה אחר שורה, עם החישוב</b>
 <ol>
 <li><b>ê = 255</b> (בביטים <span class="mono">11111111</span>): ערך שמור. אם ה-fraction כולו 0 זה ±∞ (לפי s), ואחרת זה NaN. אין כאן חזקה אמיתית, ולכן בטבלה כתוב none.</li>
-<li><b>ê = 254</b> (<span class="mono">11111110</span>): <span class="m">e = 254 − 127 = 127</span>. זו החזקה הגדולה ביותר. מנטיסה <span class="m">1.f</span>, מנורמל.</li>
-<li><b>…</b>: כל השורות באמצע, מ-<span class="m">ê = 253</span> עד <span class="m">ê = 3</span>, עובדות באותה צורה: <span class="m">e = ê − 127</span>, מנטיסה <span class="m">1.f</span>.</li>
-<li><b>ê = 2</b> (<span class="mono">00000010</span>): <span class="m">e = 2 − 127 = −125</span>. מנורמל.</li>
-<li><b>ê = 1</b> (<span class="mono">00000001</span>): <span class="m">e = 1 − 127 = −126</span>. מנורמל, והחזקה הקטנה ביותר של מספר מנורמל.</li>
-<li><b>ê = 0</b> (<span class="mono">00000000</span>): <b>לא מנורמל</b>. כאן שני דברים משתנים: (א) לפני הנקודה <b>0</b> ולא 1; (ב) החזקה היא <span class="m">−126</span>, ו<b>לא</b> <span class="m">0 − 127 = −127</span> כפי שהיינו מצפים מהנוסחה.</li>
+<li><b>ê = 254</b> (<span class="mono">11111110</span>): <span class="m">e = 254 − 127 = 127</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>. זו החזקה הגדולה ביותר. מנטיסה <span class="m">1.f</span>, מנורמל.</li>
+<li><b>…</b>: כל השורות באמצע, מ-<span class="m">ê = 253</span> עד <span class="m">ê = 3</span>, עובדות באותה צורה: <span class="m">e = ê − 127</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>, מנטיסה <span class="m">1.f</span>.</li>
+<li><b>ê = 2</b> (<span class="mono">00000010</span>): <span class="m">e = 2 − 127 = −125</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>. מנורמל.</li>
+<li><b>ê = 1</b> (<span class="mono">00000001</span>): <span class="m">e = 1 − 127 = −126</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>. מנורמל, והחזקה הקטנה ביותר של מספר מנורמל.</li>
+<li><b>ê = 0</b> (<span class="mono">00000000</span>): <b>לא מנורמל</b>. כאן שני דברים משתנים: (א) לפני הנקודה <b>0</b> ולא 1; (ב) החזקה היא <span class="m">−126</span>, ו<b>לא</b> <span class="m">0 − 127 = −127</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span> כפי שהיינו מצפים מהנוסחה.</li>
 </ol></div>
 <div class="box warn"><b class="t">למה ב-ê = 0 החזקה היא −126 ולא −127?</b>
-הכלל בשקף 21: החזקה של לא מנורמל היא <span class="m">1 − bias = 1 − 127 = −126</span>, כלומר <b>אותה חזקה כמו ב-ê = 1</b>. הסיבה: רציפות, שלא יישאר חור בין המספרים.<br>
-<b>מה קורה עם −126 (כמו בתקן):</b> הלא מנורמלים הם <span class="m">0.f × 2<sup>−126</sup></span>, מ-0 עד <span class="m">0.111…1 × 2<sup>−126</sup></span>, שזה צעד אחד בדיוק מתחת למנורמל הקטן ביותר <span class="m">1.000…0 × 2<sup>−126</sup></span>. הכול רציף.<br>
-<b>מה היה קורה עם −127:</b> הלא מנורמלים היו <span class="m">0.f × 2<sup>−127</sup></span>, והגדול שבהם <span class="m">0.111…1 × 2<sup>−127</sup> ≈ 2<sup>−127</sup></span>, כלומר חצי מ-<span class="m">2<sup>−126</sup></span>. בין <span class="m">2<sup>−127</sup></span> ל-<span class="m">2<sup>−126</sup></span> לא היה אף מספר: חור.</div>
+הכלל בשקף 21: החזקה של לא מנורמל היא <span class="m">1 − bias = 1 − 127 = −126</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>, כלומר <b>אותה חזקה כמו ב-ê = 1</b>. הסיבה: רציפות, שלא יישאר חור בין המספרים.<br>
+<b>מה קורה עם −126 (כמו בתקן):</b> הלא מנורמלים הם <span class="m">0.f × 2<sup>−126</sup></span> <span class="why">(החזקה הקטנה ביותר של מנורמל, וגם החזקה הקבועה של לא מנורמלים: <span class="m">1 − bias = 1 − 127 = −126</span>)</span>, מ-0 עד <span class="m">0.111…1 × 2<sup>−126</sup></span>, שזה צעד אחד בדיוק מתחת למנורמל הקטן ביותר <span class="m">1.000…0 × 2<sup>−126</sup></span>. הכול רציף.<br>
+<b>מה היה קורה עם −127:</b> הלא מנורמלים היו <span class="m">0.f × 2<sup>−127</sup></span>, והגדול שבהם <span class="m">0.111…1 × 2<sup>−127</sup> ≈ 2<sup>−127</sup></span>, כלומר חצי מ-<span class="m">2<sup>−126</sup></span> <span class="why">(החזקה הקטנה ביותר של מנורמל, וגם החזקה הקבועה של לא מנורמלים: <span class="m">1 − bias = 1 − 127 = −126</span>)</span>. בין <span class="m">2<sup>−127</sup></span> ל-<span class="m">2<sup>−126</sup></span> לא היה אף מספר: חור.</div>
 <div class="box mine"><b class="t">דוגמה מוקטנת שרואים בה הכול: פורמט "צעצוע" של 6 ביטים</b>
 נניח פורמט עם ביט סימן, <b>3 ביטי אקספוננט</b> ו-<b>2 ביטי fraction</b>. אז <span class="m">bias = 2<sup>3−1</sup> − 1 = 3</span>, מנורמלים ב-<span class="m">ê = 1…6</span>, וחזקת הלא מנורמלים <span class="m">1 − 3 = −2</span>. נרשום את כל המספרים החיוביים הקטנים (ביחידות של <span class="m">1/16</span>):
 <table>
@@ -578,8 +621,8 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <tr><td>אפס</td><td class="l"><span class="m">ê = 0</span> (כל 8 הביטים 0) <b>וגם</b> <span class="m">fraction = 0</span> (כל 23 הביטים 0)</td><td class="m">(−1)<sup>s</sup> · 0 = ±0</td></tr>
 <tr><td>לא מנורמל</td><td class="l"><span class="m">ê = 0</span> <b>ו</b>-<span class="m">fraction ≠ 0</span> (יש בו לפחות ביט 1 אחד)</td><td class="m">(−1)<sup>s</sup> · 0.fraction · 2<sup>−126</sup></td></tr>
 <tr><td>מנורמל</td><td class="l"><span class="m">1 ≤ ê ≤ 254</span> (לא כולו אפסים ולא כולו אחדות). ה-fraction יכול להיות כל דבר</td><td class="m">(−1)<sup>s</sup> · 1.fraction · 2<sup>ê − 127</sup></td></tr>
-<tr><td>אינסוף</td><td class="l"><span class="m">ê = 255</span> (כל 8 הביטים 1) <b>וגם</b> <span class="m">fraction = 0</span></td><td class="m">(−1)<sup>s</sup> · ∞ = ±∞</td></tr>
-<tr><td>NaN</td><td class="l"><span class="m">ê = 255</span> <b>ו</b>-<span class="m">fraction ≠ 0</span></td><td>NaN (אין ערך מספרי)</td></tr>
+<tr><td>אינסוף</td><td class="l"><span class="m">ê = 255</span> <span class="why">(כל 8 ביטי האקספוננט 1, ערך שמור: <span class="m">2<sup>k</sup> − 1 = 2<sup>8</sup> − 1 = 255</span>)</span> (כל 8 הביטים 1) <b>וגם</b> <span class="m">fraction = 0</span></td><td class="m">(−1)<sup>s</sup> · ∞ = ±∞</td></tr>
+<tr><td>NaN</td><td class="l"><span class="m">ê = 255</span> <span class="why">(כל 8 ביטי האקספוננט 1, ערך שמור: <span class="m">2<sup>k</sup> − 1 = 2<sup>8</sup> − 1 = 255</span>)</span> <b>ו</b>-<span class="m">fraction ≠ 0</span></td><td>NaN (אין ערך מספרי)</td></tr>
 </table>
 <b>סדר העבודה בכל דוגמה:</b>
 <ol>
@@ -605,61 +648,61 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <div class="box mine"><b class="t">דוגמה 3: <bdo dir="ltr" class="mono">0 11111111 00000000000000000000000</bdo></b>
 <ol>
 <li><b>פירוק:</b> <bdo dir="ltr" class="mono">s = 0 | ê = 11111111 | fraction = 00000000000000000000000</bdo></li>
-<li><b>סימן:</b> <span class="m">s = 0</span>, ולכן הסימן <span class="m">(−1)⁰ = +1</span>, חיובי.</li><li><b>ê בעשרוני:</b> כל 8 הביטים 1, ולכן <span class="m">ê = 128+64+32+16+8+4+2+1 = 255</span>.</li><li><b>fraction:</b> כל 23 הביטים 0, כלומר <span class="m">fraction = 0</span>.</li><li><b>איזה מקרה?</b> <span class="m">ê = 255</span> וגם <span class="m">fraction = 0</span>, ולכן לפי הטבלה זה <b>אינסוף</b>.</li><li><b>נוסחה:</b> <span class="m">(−1)<sup>s</sup> · ∞</span>. <b>הצבה:</b> <span class="m">+1 · ∞</span>.</li>
+<li><b>סימן:</b> <span class="m">s = 0</span>, ולכן הסימן <span class="m">(−1)⁰ = +1</span>, חיובי.</li><li><b>ê בעשרוני:</b> כל 8 הביטים 1, ולכן <span class="m">ê = 128+64+32+16+8+4+2+1 = 255</span>.</li><li><b>fraction:</b> כל 23 הביטים 0, כלומר <span class="m">fraction = 0</span>.</li><li><b>איזה מקרה?</b> <span class="m">ê = 255</span> <span class="why">(כל 8 ביטי האקספוננט 1, ערך שמור: <span class="m">2<sup>k</sup> − 1 = 2<sup>8</sup> − 1 = 255</span>)</span> וגם <span class="m">fraction = 0</span>, ולכן לפי הטבלה זה <b>אינסוף</b>.</li><li><b>נוסחה:</b> <span class="m">(−1)<sup>s</sup> · ∞</span>. <b>הצבה:</b> <span class="m">+1 · ∞</span>.</li>
 </ol>
 <b>התוצאה:</b> <span class="m">+∞</span></div>
 <div class="box mine"><b class="t">דוגמה 4: <bdo dir="ltr" class="mono">1 11111111 00000000000000000000000</bdo></b>
 <ol>
 <li><b>פירוק:</b> <bdo dir="ltr" class="mono">s = 1 | ê = 11111111 | fraction = 00000000000000000000000</bdo></li>
-<li><b>סימן:</b> <span class="m">s = 1</span>, ולכן הסימן <span class="m">(−1)¹ = −1</span>, שלילי.</li><li><b>ê בעשרוני:</b> כל 8 הביטים 1, ולכן <span class="m">ê = 128+64+32+16+8+4+2+1 = 255</span>.</li><li><b>fraction:</b> כל 23 הביטים 0, כלומר <span class="m">fraction = 0</span>.</li><li><b>איזה מקרה?</b> <span class="m">ê = 255</span> וגם <span class="m">fraction = 0</span>, ולכן לפי הטבלה זה <b>אינסוף</b>.</li><li><b>נוסחה:</b> <span class="m">(−1)<sup>s</sup> · ∞</span>. <b>הצבה:</b> <span class="m">−1 · ∞</span>.</li>
+<li><b>סימן:</b> <span class="m">s = 1</span>, ולכן הסימן <span class="m">(−1)¹ = −1</span>, שלילי.</li><li><b>ê בעשרוני:</b> כל 8 הביטים 1, ולכן <span class="m">ê = 128+64+32+16+8+4+2+1 = 255</span>.</li><li><b>fraction:</b> כל 23 הביטים 0, כלומר <span class="m">fraction = 0</span>.</li><li><b>איזה מקרה?</b> <span class="m">ê = 255</span> <span class="why">(כל 8 ביטי האקספוננט 1, ערך שמור: <span class="m">2<sup>k</sup> − 1 = 2<sup>8</sup> − 1 = 255</span>)</span> וגם <span class="m">fraction = 0</span>, ולכן לפי הטבלה זה <b>אינסוף</b>.</li><li><b>נוסחה:</b> <span class="m">(−1)<sup>s</sup> · ∞</span>. <b>הצבה:</b> <span class="m">−1 · ∞</span>.</li>
 </ol>
 <b>התוצאה:</b> <span class="m">−∞</span></div>
 <div class="box mine"><b class="t">דוגמה 5: <bdo dir="ltr" class="mono">0 11111111 00000100000000000000000</bdo></b>
 <ol>
 <li><b>פירוק:</b> <bdo dir="ltr" class="mono">s = 0 | ê = 11111111 | fraction = 00000100000000000000000</bdo></li>
-<li><b>סימן:</b> <span class="m">s = 0</span> (אבל ב-NaN הסימן לא משנה כלום).</li><li><b>ê בעשרוני:</b> כל 8 הביטים 1, ולכן <span class="m">ê = 128+64+32+16+8+4+2+1 = 255</span>.</li><li><b>fraction:</b> יש בו ביט 1 (הביט השישי), כלומר <span class="m">fraction ≠ 0</span>.</li><li><b>איזה מקרה?</b> <span class="m">ê = 255</span> ו-<span class="m">fraction ≠ 0</span>, ולכן לפי הטבלה זה <b>NaN</b>. (למה לא אינסוף? כי אינסוף דורש fraction = 0.)</li><li><b>נוסחה:</b> אין. NaN הוא "לא מספר": התוצאה של חישוב לא מוגדר, כמו <span class="m">0/0</span> או <span class="m">∞ − ∞</span>.</li>
+<li><b>סימן:</b> <span class="m">s = 0</span> (אבל ב-NaN הסימן לא משנה כלום).</li><li><b>ê בעשרוני:</b> כל 8 הביטים 1, ולכן <span class="m">ê = 128+64+32+16+8+4+2+1 = 255</span>.</li><li><b>fraction:</b> יש בו ביט 1 (הביט השישי), כלומר <span class="m">fraction ≠ 0</span>.</li><li><b>איזה מקרה?</b> <span class="m">ê = 255</span> <span class="why">(כל 8 ביטי האקספוננט 1, ערך שמור: <span class="m">2<sup>k</sup> − 1 = 2<sup>8</sup> − 1 = 255</span>)</span> ו-<span class="m">fraction ≠ 0</span>, ולכן לפי הטבלה זה <b>NaN</b>. (למה לא אינסוף? כי אינסוף דורש fraction = 0.)</li><li><b>נוסחה:</b> אין. NaN הוא "לא מספר": התוצאה של חישוב לא מוגדר, כמו <span class="m">0/0</span> או <span class="m">∞ − ∞</span>.</li>
 </ol>
 <b>התוצאה:</b> NaN</div>
 <div class="box mine"><b class="t">דוגמה 6: <bdo dir="ltr" class="mono">1 11111111 00100010001001010101010</bdo></b>
 <ol>
 <li><b>פירוק:</b> <bdo dir="ltr" class="mono">s = 1 | ê = 11111111 | fraction = 00100010001001010101010</bdo></li>
-<li><b>סימן:</b> <span class="m">s = 1</span> (גם כאן הסימן לא משנה).</li><li><b>ê בעשרוני:</b> כל 8 הביטים 1, ולכן <span class="m">ê = 128+64+32+16+8+4+2+1 = 255</span>.</li><li><b>fraction:</b> יש בו כמה ביטים 1, כלומר <span class="m">fraction ≠ 0</span>.</li><li><b>איזה מקרה?</b> <span class="m">ê = 255</span> ו-<span class="m">fraction ≠ 0</span>, ולכן <b>NaN</b>. הדוגמה מראה שכל fraction שאינו 0, עם ê = 255, הוא NaN. לא משנה אילו ביטים בדיוק דולקים.</li>
+<li><b>סימן:</b> <span class="m">s = 1</span> (גם כאן הסימן לא משנה).</li><li><b>ê בעשרוני:</b> כל 8 הביטים 1, ולכן <span class="m">ê = 128+64+32+16+8+4+2+1 = 255</span>.</li><li><b>fraction:</b> יש בו כמה ביטים 1, כלומר <span class="m">fraction ≠ 0</span>.</li><li><b>איזה מקרה?</b> <span class="m">ê = 255</span> <span class="why">(כל 8 ביטי האקספוננט 1, ערך שמור: <span class="m">2<sup>k</sup> − 1 = 2<sup>8</sup> − 1 = 255</span>)</span> ו-<span class="m">fraction ≠ 0</span>, ולכן <b>NaN</b>. הדוגמה מראה שכל fraction שאינו 0, עם ê = 255, הוא NaN. לא משנה אילו ביטים בדיוק דולקים.</li>
 </ol>
 <b>התוצאה:</b> NaN</div>
 <div class="box mine"><b class="t">דוגמה 7: <bdo dir="ltr" class="mono">0 10000000 00000000000000000000000</bdo></b>
 <ol>
 <li><b>פירוק:</b> <bdo dir="ltr" class="mono">s = 0 | ê = 10000000 | fraction = 00000000000000000000000</bdo></li>
-<li><b>סימן:</b> <span class="m">s = 0</span>, ולכן הסימן <span class="m">(−1)⁰ = +1</span>, חיובי.</li><li><b>ê בעשרוני:</b> <bdo dir="ltr" class="mono">10000000</bdo>, הביטים הדולקים שווים <span class="m">128 = 128</span>.</li><li><b>fraction:</b> כל 23 הביטים 0.</li><li><b>איזה מקרה?</b> ê = 128, וזה בין 1 ל-254 (לא כולו אפסים ולא כולו אחדות), ולכן <b>מנורמל</b>. ה-fraction לא משנה את ההחלטה.</li><li><b>נוסחה:</b> <span class="m">(−1)<sup>s</sup> · 1.fraction · 2<sup>ê − 127</sup></span>. ה-"1." נכתב כי במנורמל יש 1 נסתר, וה-127 הוא ה-bias.</li><li><b>החזקה:</b> <span class="m">e = ê − 127 = 128 − 127 = 1</span>.</li><li><b>המנטיסה:</b> <span class="m">1.000…0₂ = 1.0</span>.</li><li><b>הצבה:</b> <span class="m">+1 · 1.0 · 2<sup>1</sup> = 2</span>.</li>
+<li><b>סימן:</b> <span class="m">s = 0</span>, ולכן הסימן <span class="m">(−1)⁰ = +1</span>, חיובי.</li><li><b>ê בעשרוני:</b> <bdo dir="ltr" class="mono">10000000</bdo>, הביטים הדולקים שווים <span class="m">128 = 128</span>.</li><li><b>fraction:</b> כל 23 הביטים 0.</li><li><b>איזה מקרה?</b> ê = 128, וזה בין 1 ל-254 (לא כולו אפסים ולא כולו אחדות), ולכן <b>מנורמל</b>. ה-fraction לא משנה את ההחלטה.</li><li><b>נוסחה:</b> <span class="m">(−1)<sup>s</sup> · 1.fraction · 2<sup>ê − 127</sup></span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>. ה-"1." נכתב כי במנורמל יש 1 נסתר, וה-127 הוא ה-bias.</li><li><b>החזקה:</b> <span class="m">e = ê − 127 = 128 − 127 = 1</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>.</li><li><b>המנטיסה:</b> <span class="m">1.000…0₂ = 1.0</span>.</li><li><b>הצבה:</b> <span class="m">+1 · 1.0 · 2<sup>1</sup> = 2</span>.</li>
 </ol>
 <b>התוצאה:</b> <span class="m">2</span></div>
 <div class="box mine"><b class="t">דוגמה 8: <bdo dir="ltr" class="mono">0 10000001 10100000000000000000000</bdo></b>
 <ol>
 <li><b>פירוק:</b> <bdo dir="ltr" class="mono">s = 0 | ê = 10000001 | fraction = 10100000000000000000000</bdo></li>
-<li><b>סימן:</b> <span class="m">s = 0</span>, ולכן הסימן <span class="m">(−1)⁰ = +1</span>, חיובי.</li><li><b>ê בעשרוני:</b> <bdo dir="ltr" class="mono">10000001</bdo>, הביטים הדולקים שווים <span class="m">128 + 1 = 129</span>.</li><li><b>fraction:</b> מתחיל ב-<bdo dir="ltr" class="mono">101</bdo> ואחריו אפסים.</li><li><b>איזה מקרה?</b> ê = 129, וזה בין 1 ל-254 (לא כולו אפסים ולא כולו אחדות), ולכן <b>מנורמל</b>. ה-fraction לא משנה את ההחלטה.</li><li><b>נוסחה:</b> <span class="m">(−1)<sup>s</sup> · 1.fraction · 2<sup>ê − 127</sup></span>. ה-"1." נכתב כי במנורמל יש 1 נסתר, וה-127 הוא ה-bias.</li><li><b>החזקה:</b> <span class="m">e = ê − 127 = 129 − 127 = 2</span>.</li><li><b>המנטיסה:</b> <span class="m">1.101₂</span>, ובעשרוני <span class="m">1 + 1·2<sup>−1</sup> + 0·2<sup>−2</sup> + 1·2<sup>−3</sup> = 1 + 0.5 + 0 + 0.125 = 1.625</span>.</li><li><b>הצבה:</b> <span class="m">+1 · 1.625 · 2<sup>2</sup> = 1.625 · 4 = 6.5</span>.</li>
+<li><b>סימן:</b> <span class="m">s = 0</span>, ולכן הסימן <span class="m">(−1)⁰ = +1</span>, חיובי.</li><li><b>ê בעשרוני:</b> <bdo dir="ltr" class="mono">10000001</bdo>, הביטים הדולקים שווים <span class="m">128 + 1 = 129</span>.</li><li><b>fraction:</b> מתחיל ב-<bdo dir="ltr" class="mono">101</bdo> ואחריו אפסים.</li><li><b>איזה מקרה?</b> ê = 129, וזה בין 1 ל-254 (לא כולו אפסים ולא כולו אחדות), ולכן <b>מנורמל</b>. ה-fraction לא משנה את ההחלטה.</li><li><b>נוסחה:</b> <span class="m">(−1)<sup>s</sup> · 1.fraction · 2<sup>ê − 127</sup></span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>. ה-"1." נכתב כי במנורמל יש 1 נסתר, וה-127 הוא ה-bias.</li><li><b>החזקה:</b> <span class="m">e = ê − 127 = 129 − 127 = 2</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>.</li><li><b>המנטיסה:</b> <span class="m">1.101₂</span>, ובעשרוני <span class="m">1 + 1·2<sup>−1</sup> + 0·2<sup>−2</sup> + 1·2<sup>−3</sup> = 1 + 0.5 + 0 + 0.125 = 1.625</span>.</li><li><b>הצבה:</b> <span class="m">+1 · 1.625 · 2<sup>2</sup> = 1.625 · 4 = 6.5</span>.</li>
 </ol>
 <b>התוצאה:</b> <span class="m">6.5</span></div>
 <div class="box mine"><b class="t">דוגמה 9: <bdo dir="ltr" class="mono">1 10000001 10100000000000000000000</bdo></b>
 <ol>
 <li><b>פירוק:</b> <bdo dir="ltr" class="mono">s = 1 | ê = 10000001 | fraction = 10100000000000000000000</bdo></li>
-<li><b>סימן:</b> <span class="m">s = 1</span>, ולכן הסימן <span class="m">(−1)¹ = −1</span>, שלילי.</li><li><b>ê בעשרוני:</b> <bdo dir="ltr" class="mono">10000001</bdo>, הביטים הדולקים שווים <span class="m">128 + 1 = 129</span>.</li><li><b>fraction:</b> מתחיל ב-<bdo dir="ltr" class="mono">101</bdo> ואחריו אפסים (בדיוק כמו בדוגמה 8; רק הסימן שונה).</li><li><b>איזה מקרה?</b> ê = 129, וזה בין 1 ל-254 (לא כולו אפסים ולא כולו אחדות), ולכן <b>מנורמל</b>. ה-fraction לא משנה את ההחלטה.</li><li><b>נוסחה:</b> <span class="m">(−1)<sup>s</sup> · 1.fraction · 2<sup>ê − 127</sup></span>. ה-"1." נכתב כי במנורמל יש 1 נסתר, וה-127 הוא ה-bias.</li><li><b>החזקה:</b> <span class="m">e = ê − 127 = 129 − 127 = 2</span>.</li><li><b>המנטיסה:</b> <span class="m">1.101₂</span>, ובעשרוני <span class="m">1 + 0.5 + 0 + 0.125 = 1.625</span>.</li><li><b>הצבה:</b> <span class="m">−1 · 1.625 · 2<sup>2</sup> = −1.625 · 4 = −6.5</span>.</li>
+<li><b>סימן:</b> <span class="m">s = 1</span>, ולכן הסימן <span class="m">(−1)¹ = −1</span>, שלילי.</li><li><b>ê בעשרוני:</b> <bdo dir="ltr" class="mono">10000001</bdo>, הביטים הדולקים שווים <span class="m">128 + 1 = 129</span>.</li><li><b>fraction:</b> מתחיל ב-<bdo dir="ltr" class="mono">101</bdo> ואחריו אפסים (בדיוק כמו בדוגמה 8; רק הסימן שונה).</li><li><b>איזה מקרה?</b> ê = 129, וזה בין 1 ל-254 (לא כולו אפסים ולא כולו אחדות), ולכן <b>מנורמל</b>. ה-fraction לא משנה את ההחלטה.</li><li><b>נוסחה:</b> <span class="m">(−1)<sup>s</sup> · 1.fraction · 2<sup>ê − 127</sup></span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>. ה-"1." נכתב כי במנורמל יש 1 נסתר, וה-127 הוא ה-bias.</li><li><b>החזקה:</b> <span class="m">e = ê − 127 = 129 − 127 = 2</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>.</li><li><b>המנטיסה:</b> <span class="m">1.101₂</span>, ובעשרוני <span class="m">1 + 0.5 + 0 + 0.125 = 1.625</span>.</li><li><b>הצבה:</b> <span class="m">−1 · 1.625 · 2<sup>2</sup> = −1.625 · 4 = −6.5</span>.</li>
 </ol>
 <b>התוצאה:</b> <span class="m">−6.5</span></div>
 <div class="box mine"><b class="t">דוגמה 10: <bdo dir="ltr" class="mono">0 00000001 00000000000000000000000</bdo></b>
 <ol>
 <li><b>פירוק:</b> <bdo dir="ltr" class="mono">s = 0 | ê = 00000001 | fraction = 00000000000000000000000</bdo></li>
-<li><b>סימן:</b> <span class="m">s = 0</span>, ולכן הסימן <span class="m">(−1)⁰ = +1</span>, חיובי.</li><li><b>ê בעשרוני:</b> <bdo dir="ltr" class="mono">00000001</bdo>, הביטים הדולקים שווים <span class="m">1 = 1</span>.</li><li><b>fraction:</b> כל 23 הביטים 0.</li><li><b>איזה מקרה?</b> ê = 1, וזה בין 1 ל-254 (לא כולו אפסים ולא כולו אחדות), ולכן <b>מנורמל</b>. ה-fraction לא משנה את ההחלטה.</li><li><b>נוסחה:</b> <span class="m">(−1)<sup>s</sup> · 1.fraction · 2<sup>ê − 127</sup></span>. ה-"1." נכתב כי במנורמל יש 1 נסתר, וה-127 הוא ה-bias.</li><li><b>החזקה:</b> <span class="m">e = ê − 127 = 1 − 127 = −126</span>.</li><li><b>המנטיסה:</b> <span class="m">1.000…0₂ = 1.0</span>.</li><li><b>הצבה:</b> <span class="m">+1 · 1.0 · 2<sup>−126</sup> = 2<sup>−126</sup></span>.</li>
+<li><b>סימן:</b> <span class="m">s = 0</span>, ולכן הסימן <span class="m">(−1)⁰ = +1</span>, חיובי.</li><li><b>ê בעשרוני:</b> <bdo dir="ltr" class="mono">00000001</bdo>, הביטים הדולקים שווים <span class="m">1 = 1</span>.</li><li><b>fraction:</b> כל 23 הביטים 0.</li><li><b>איזה מקרה?</b> ê = 1, וזה בין 1 ל-254 (לא כולו אפסים ולא כולו אחדות), ולכן <b>מנורמל</b>. ה-fraction לא משנה את ההחלטה.</li><li><b>נוסחה:</b> <span class="m">(−1)<sup>s</sup> · 1.fraction · 2<sup>ê − 127</sup></span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>. ה-"1." נכתב כי במנורמל יש 1 נסתר, וה-127 הוא ה-bias.</li><li><b>החזקה:</b> <span class="m">e = ê − 127 = 1 − 127 = −126</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>.</li><li><b>המנטיסה:</b> <span class="m">1.000…0₂ = 1.0</span>.</li><li><b>הצבה:</b> <span class="m">+1 · 1.0 · 2<sup>−126</sup> = 2<sup>−126</sup></span> <span class="why">(החזקה הקטנה ביותר של מנורמל, וגם החזקה הקבועה של לא מנורמלים: <span class="m">1 − bias = 1 − 127 = −126</span>)</span>.</li>
 </ol>
 <b>התוצאה:</b> <span class="m">2<sup>−126</sup></span>, המספר המנורמל הקטן ביותר (כי זה ה-ê הקטן ביותר של מנורמל, וה-fraction הקטן ביותר)</div>
 <div class="box mine"><b class="t">דוגמה 11: <bdo dir="ltr" class="mono">0 00000000 10000000000000000000000</bdo></b>
 <ol>
 <li><b>פירוק:</b> <bdo dir="ltr" class="mono">s = 0 | ê = 00000000 | fraction = 10000000000000000000000</bdo></li>
-<li><b>סימן:</b> <span class="m">s = 0</span>, ולכן הסימן <span class="m">(−1)⁰ = +1</span>, חיובי.</li><li><b>ê בעשרוני:</b> כל 8 הביטים 0, ולכן <span class="m">ê = 0</span>.</li><li><b>fraction:</b> רק הביט הראשון 1, וכל השאר 0.</li><li><b>איזה מקרה?</b> <span class="m">ê = 0</span> ו-<span class="m">fraction ≠ 0</span>, ולכן <b>לא מנורמל</b>. (למה לא אפס? כי יש ב-fraction ביט 1.)</li><li><b>נוסחה:</b> <span class="m">(−1)<sup>s</sup> · 0.fraction · 2<sup>−126</sup></span>. כאן אין 1 נסתר, ולכן כותבים "0." לפני ה-fraction. החזקה קבועה: <span class="m">1 − 127 = −126</span> (ולא <span class="m">0 − 127</span>; ההסבר למעלה).</li><li><b>המנטיסה:</b> <span class="m">0.1000…0₂ = 1·2<sup>−1</sup> = 0.5</span>.</li><li><b>הצבה:</b> <span class="m">+1 · 0.5 · 2<sup>−126</sup> = 2<sup>−1</sup> · 2<sup>−126</sup> = 2<sup>−1−126</sup> = 2<sup>−127</sup></span>.</li>
+<li><b>סימן:</b> <span class="m">s = 0</span>, ולכן הסימן <span class="m">(−1)⁰ = +1</span>, חיובי.</li><li><b>ê בעשרוני:</b> כל 8 הביטים 0, ולכן <span class="m">ê = 0</span>.</li><li><b>fraction:</b> רק הביט הראשון 1, וכל השאר 0.</li><li><b>איזה מקרה?</b> <span class="m">ê = 0</span> ו-<span class="m">fraction ≠ 0</span>, ולכן <b>לא מנורמל</b>. (למה לא אפס? כי יש ב-fraction ביט 1.)</li><li><b>נוסחה:</b> <span class="m">(−1)<sup>s</sup> · 0.fraction · 2<sup>−126</sup></span> <span class="why">(החזקה הקטנה ביותר של מנורמל, וגם החזקה הקבועה של לא מנורמלים: <span class="m">1 − bias = 1 − 127 = −126</span>)</span>. כאן אין 1 נסתר, ולכן כותבים "0." לפני ה-fraction. החזקה קבועה: <span class="m">1 − 127 = −126</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span> (ולא <span class="m">0 − 127</span>; ההסבר למעלה).</li><li><b>המנטיסה:</b> <span class="m">0.1000…0₂ = 1·2<sup>−1</sup> = 0.5</span>.</li><li><b>הצבה:</b> <span class="m">+1 · 0.5 · 2<sup>−126</sup> = 2<sup>−1</sup> · 2<sup>−126</sup> = 2<sup>−1−126</sup> = 2<sup>−127</sup></span>.</li>
 </ol>
 <b>התוצאה:</b> <span class="m">2<sup>−127</sup></span>, חצי מהמנורמל הקטן ביותר שבדוגמה 10</div>
 <div class="box mine"><b class="t">דוגמה 12: <bdo dir="ltr" class="mono">0 00000000 00000000000000000000001</bdo></b>
 <ol>
 <li><b>פירוק:</b> <bdo dir="ltr" class="mono">s = 0 | ê = 00000000 | fraction = 00000000000000000000001</bdo></li>
-<li><b>סימן:</b> <span class="m">s = 0</span>, ולכן הסימן <span class="m">(−1)⁰ = +1</span>, חיובי.</li><li><b>ê בעשרוני:</b> כל 8 הביטים 0, ולכן <span class="m">ê = 0</span>.</li><li><b>fraction:</b> רק הביט האחרון (ה-23) הוא 1.</li><li><b>איזה מקרה?</b> <span class="m">ê = 0</span> ו-<span class="m">fraction ≠ 0</span>, ולכן <b>לא מנורמל</b>. (למה לא אפס? כי יש ב-fraction ביט 1.)</li><li><b>נוסחה:</b> <span class="m">(−1)<sup>s</sup> · 0.fraction · 2<sup>−126</sup></span>. כאן אין 1 נסתר, ולכן כותבים "0." לפני ה-fraction. החזקה קבועה: <span class="m">1 − 127 = −126</span> (ולא <span class="m">0 − 127</span>; ההסבר למעלה).</li><li><b>המנטיסה:</b> <span class="m">0.000…01₂</span> (22 אפסים ואז 1, במקום ה-23 אחרי הנקודה) <span class="m">= 1·2<sup>−23</sup></span>.</li><li><b>הצבה:</b> <span class="m">+1 · 2<sup>−23</sup> · 2<sup>−126</sup> = 2<sup>−23−126</sup> = 2<sup>−149</sup></span>.</li>
+<li><b>סימן:</b> <span class="m">s = 0</span>, ולכן הסימן <span class="m">(−1)⁰ = +1</span>, חיובי.</li><li><b>ê בעשרוני:</b> כל 8 הביטים 0, ולכן <span class="m">ê = 0</span>.</li><li><b>fraction:</b> רק הביט האחרון (ה-23) הוא 1.</li><li><b>איזה מקרה?</b> <span class="m">ê = 0</span> ו-<span class="m">fraction ≠ 0</span>, ולכן <b>לא מנורמל</b>. (למה לא אפס? כי יש ב-fraction ביט 1.)</li><li><b>נוסחה:</b> <span class="m">(−1)<sup>s</sup> · 0.fraction · 2<sup>−126</sup></span> <span class="why">(החזקה הקטנה ביותר של מנורמל, וגם החזקה הקבועה של לא מנורמלים: <span class="m">1 − bias = 1 − 127 = −126</span>)</span>. כאן אין 1 נסתר, ולכן כותבים "0." לפני ה-fraction. החזקה קבועה: <span class="m">1 − 127 = −126</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span> (ולא <span class="m">0 − 127</span>; ההסבר למעלה).</li><li><b>המנטיסה:</b> <span class="m">0.000…01₂</span> (22 אפסים ואז 1, במקום ה-23 אחרי הנקודה) <span class="m">= 1·2<sup>−23</sup></span> <span class="why">(ב-single יש 23 ביטי fraction, והביט האחרון הוא המקום ה-23 אחרי הנקודה: <span class="m">2<sup>−m</sup>, m = 23</span>)</span>.</li><li><b>הצבה:</b> <span class="m">+1 · 2<sup>−23</sup> · 2<sup>−126</sup> = 2<sup>−23−126</sup> = 2<sup>−149</sup></span>.</li>
 </ol>
 <b>התוצאה:</b> <span class="m">2<sup>−149</sup></span>, המספר החיובי הקטן ביותר שאפשר לייצג (ה-fraction הקטן ביותר שאינו 0, עם החזקה הקטנה ביותר)</div>
 <div class="fig"><svg viewBox="0 0 860 150" width="860" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="14"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#33415c"/></marker><marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker></defs><rect x="20" y="50" width="25" height="30" fill="#cfe8ff" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="32.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><text x="32.5" y="40" font-size="12" fill="#5b6475" text-anchor="middle" font-weight="normal">s</text><rect x="45" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="57.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><rect x="70" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="82.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="95" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="107.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="120" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="132.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="145" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="157.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="170" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="182.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="195" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="207.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="220" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="232.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><text x="145.0" y="40" font-size="12" fill="#5b6475" text-anchor="middle" font-weight="normal">ê (exponent)</text><rect x="245" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="257.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><rect x="270" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="282.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="295" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="307.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><rect x="320" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="332.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="345" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="357.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="370" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="382.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="395" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="407.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="420" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="432.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="445" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="457.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="470" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="482.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="495" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="507.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="520" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="532.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="545" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="557.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="570" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="582.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="595" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="607.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="620" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="632.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="645" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="657.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="670" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="682.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="695" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="707.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="720" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="732.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="745" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="757.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="770" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="782.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="795" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="807.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><text x="532.5" y="40" font-size="12" fill="#5b6475" text-anchor="middle" font-weight="normal">fraction f₁…f₂₃</text><text x="430" y="135" font-size="14" fill="#0b63b6" text-anchor="middle" font-weight="700">6.5 = 0x40D00000</text></svg></div>
@@ -667,7 +710,7 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <ol>
 <li>מפרידים: ביט 1 לסימן, 8 ביטים ל-ê, 23 ביטים ל-fraction.</li>
 <li>בודקים אם ê הוא 0 או 255, כלומר מקרה מיוחד.</li>
-<li>אחרת: <span class="m">e = ê − 127</span>, ומנטיסה <span class="m">1.fraction</span>.</li>
+<li>אחרת: <span class="m">e = ê − 127</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>, ומנטיסה <span class="m">1.fraction</span>.</li>
 <li>מזיזים את הנקודה e מקומות (ימינה אם e חיובי) וממירים לעשרוני. מוסיפים את הסימן.</li>
 </ol></div>
 
@@ -678,7 +721,7 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <tr><td>לא מנורמלים חיוביים</td><td class="m">2<sup>−149</sup> = 0.00…01·2<sup>−126</sup> ≤ num ≤ 0.11…1·2<sup>−126</sup> ≅ 2<sup>−126</sup></td><td class="m">1.4·10<sup>−45</sup> … 1.175·10<sup>−38</sup></td></tr>
 </table>
 <div class="box warn"><b class="t">טעות הקלדה בשקף 25</b>
-בשקף כתוב "<span class="m">0.00⋯01·2<sup>−12</sup></span>". צריך להיות <span class="m">2<sup>−126</sup></span>: <span class="m">2<sup>−23</sup>·2<sup>−126</sup> = 2<sup>−149</sup></span>.</div>
+בשקף כתוב "<span class="m">0.00⋯01·2<sup>−12</sup></span>". צריך להיות <span class="m">2<sup>−126</sup></span> <span class="why">(החזקה הקטנה ביותר של מנורמל, וגם החזקה הקבועה של לא מנורמלים: <span class="m">1 − bias = 1 − 127 = −126</span>)</span>: <span class="m">2<sup>−23</sup>·2<sup>−126</sup> = 2<sup>−149</sup></span> <span class="why">(החזקה הקבועה של לא מנורמלים, ועוד 23 מקומות של הביט האחרון: <span class="m">−149 = (1 − bias) − m = −126 − 23</span>)</span>.</div>
 <p><b>למה טובה החלוקה למנורמל ולא מנורמל?</b> "הגברנו את הרזולוציה סביב ה-0" (ראי את האיור בחלק 8.3).</p>
 <div class="box mine"><b class="t">מאיפה המספרים</b>
 <span class="m">1.11…1₂ (23 אחדות) = 2 − 2<sup>−23</sup></span>, ולכן המקסימום הוא <span class="m">(2−2<sup>−23</sup>)·2<sup>127</sup> ≈ 2<sup>128</sup> ≈ 3.4·10<sup>38</sup></span>.
@@ -695,8 +738,8 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 </table>
 <div class="box def"><b class="t">פתרון שלב אחר שלב</b>
 <ol>
-<li><b>פענוח x:</b> <span class="m">ê = 10000010₂ = 128 + 2 = 130</span>, ולכן <span class="m">e = 130 − 127 = 3</span>. ה-fraction הוא <span class="mono">11001000…</span>, ומוסיפים לפניו את ה-1 המוסתר: <span class="m">x = 1.11001₂·2³</span>. בעשרוני: <span class="m">1.11001₂ = 1 + 0.5 + 0.25 + 0 + 0 + 0.03125 = 1.78125</span>, ו-<span class="m">1.78125·8 = 14.25</span>.</li>
-<li><b>פענוח y:</b> <span class="m">ê = 10001001₂ = 128 + 8 + 1 = 137</span>, ולכן <span class="m">e = 137 − 127 = 10</span>. ה-fraction הוא <span class="mono">1011000…</span>, ולכן <span class="m">y = 1.1011₂·2<sup>10</sup></span>. בעשרוני: <span class="m">1.1011₂ = 1 + 0.5 + 0 + 0.125 + 0.0625 = 1.6875</span>, ו-<span class="m">1.6875·1024 = 1728</span>.</li>
+<li><b>פענוח x:</b> <span class="m">ê = 10000010₂ = 128 + 2 = 130</span>, ולכן <span class="m">e = 130 − 127 = 3</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>. ה-fraction הוא <span class="mono">11001000…</span>, ומוסיפים לפניו את ה-1 המוסתר: <span class="m">x = 1.11001₂·2³</span>. בעשרוני: <span class="m">1.11001₂ = 1 + 0.5 + 0.25 + 0 + 0 + 0.03125 = 1.78125</span>, ו-<span class="m">1.78125·8 = 14.25</span>.</li>
+<li><b>פענוח y:</b> <span class="m">ê = 10001001₂ = 128 + 8 + 1 = 137</span>, ולכן <span class="m">e = 137 − 127 = 10</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>. ה-fraction הוא <span class="mono">1011000…</span>, ולכן <span class="m">y = 1.1011₂·2<sup>10</sup></span>. בעשרוני: <span class="m">1.1011₂ = 1 + 0.5 + 0 + 0.125 + 0.0625 = 1.6875</span>, ו-<span class="m">1.6875·1024 = 1728</span>.</li>
 <li><b>סימן:</b> <span class="m">0 ⊕ 0 = 0</span>, כלומר חיובי.</li>
 <li><b>חזקות:</b> <span class="m">3 + 10 = 13</span>.</li>
 <li><b>כפל מנטיסות</b>, כפל ארוך בבינארי (בדיוק כמו בשקף). מתעלמים מהנקודה, כופלים <span class="mono">111001 × 11011</span>, ומחזירים את הנקודה בסוף: 5+4 = 9 ספרות אחרי הנקודה.
@@ -729,7 +772,7 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <span class="m">⅓ × 2 = ⅔</span> → ביט 0;
 <span class="m">⅔ × 2 = 1⅓</span> → ביט 1; וכך הלאה, לנצח. לכן <span class="m">1/3 = 0.010101…₂</span>.</li>
 <li><b>נרמול:</b> <span class="m">0.0101… = 1.0101… × 2<sup>−2</sup></span>.</li>
-<li><b>אקספוננט:</b> <span class="m">ê = −2 + 127 = 125</span>, ו-<span class="m">125 = 64 + 32 + 16 + 8 + 4 + 1 = 01111101₂</span>.</li>
+<li><b>אקספוננט:</b> <span class="m">ê = −2 + 127 = 125</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>, ו-<span class="m">125 = 64 + 32 + 16 + 8 + 4 + 1 = 01111101₂</span>.</li>
 <li><b>fraction:</b> אחרי ה-"1." באים <span class="mono">0101 0101 0101 0101 0101 010</span> (23 ביט), והביט הבא, ה-24, הוא <b>1</b>, ואחריו עוד ביטים. לכן מעגלים <b>למעלה</b>: <span class="mono">…01010</span> הופך ל-<span class="mono">…01011</span>.</li>
 </ol>
 <b>תשובה (מהשקף):</b> <span class="mono">0 01111101 01010101010101010101011</span></div>
@@ -752,7 +795,7 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <tr><td>המנורמל הקטן ביותר</td><td class="m">2<sup>−126</sup> ≈ 1.175·10<sup>−38</sup></td><td class="m">2<sup>−1022</sup> ≈ 2.225·10<sup>−308</sup></td></tr>
 <tr><td>הגדול ביותר</td><td class="m">≈ 2<sup>128</sup> ≈ 3.4·10<sup>38</sup></td><td class="m">≈ 2<sup>1024</sup> ≈ 1.8·10<sup>308</sup></td></tr>
 </table>
-<p>בשקף 27 כתוב גם: "ה-bias כאן הוא 1023, שהוא למעשה 1 יותר מהערך המוחלט של האקספוננט השלילי הקטן ביותר. כלומר <span class="m">e = ê − 1023</span>".</p>
+<p>בשקף 27 כתוב גם: "ה-bias כאן הוא 1023, שהוא למעשה 1 יותר מהערך המוחלט של האקספוננט השלילי הקטן ביותר. כלומר <span class="m">e = ê − 1023</span> <span class="why">(1023 הוא ה-bias; ב-double יש k = 11 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>11−1</sup> − 1 = 1023</span>)</span>".</p>
 <div class="box warn"><b class="t">טעויות הקלדה בשקפים 28–29 (בדקתי מול התקן)</b>
 בשקף 28 כתוב "<span class="m">2<sup>−52</sup>·2<sup>−102</sup> = 2<sup>−1074</sup></span>". צריך להיות <span class="m">2<sup>−52</sup>·2<sup>−1022</sup></span>, והתוצאה 2<sup>−1074</sup> נכונה.
 בשקף 29, בשורת הלא מנורמלים, כתוב "<span class="m">2<sup>−107</sup> = 0.00⋯01·2<sup>−10</sup> ≤ num ≤ 0.11⋯11·2<sup>−102</sup> ≅ 2<sup>−102</sup></span>". צריך להיות <span class="m">2<sup>−1074</sup> = 0.00⋯01·2<sup>−1022</sup> ≤ num ≤ 0.11⋯11·2<sup>−1022</sup> ≅ 2<sup>−1022</sup></span>, כפי שכתבתי בטבלה.
@@ -770,13 +813,13 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <li><b>מחברים:</b> <span class="m">118.625 = 1110110.101₂</span>.</li>
 <li><b>נרמול:</b> מזיזים את הנקודה עד שנשאר "1." אחד משמאלה. זזנו 6 מקומות שמאלה, ולכן <span class="m">1.110110101 × 2⁶</span>.</li>
 <li><b>fraction:</b> מה שאחרי ה-"1.": <span class="mono">110110101</span>, ומשלימים באפסים <b>מימין</b> עד 23 ביט.</li>
-<li><b>אקספוננט:</b> "לכאורה" <span class="m">exp = 6 = 110₂</span>, אבל מוסיפים bias: <span class="m">6 + 127 = 133</span>, ו-<span class="m">133 = 128 + 4 + 1 = 10000101₂</span>.</li>
+<li><b>אקספוננט:</b> "לכאורה" <span class="m">exp = 6 = 110₂</span>, אבל מוסיפים bias: <span class="m">6 + 127 = 133</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>, ו-<span class="m">133 = 128 + 4 + 1 = 10000101₂</span>.</li>
 <li><b>הרכבה והמרה להקסה (שלי):</b> <span class="mono">1 | 10000101 | 11011010100000000000000</span>. מקבצים את 32 הביטים לרביעיות משמאל:
 <span class="mono">1100 0010 1110 1101 0100 0000 0000 0000</span>, כלומר <span class="mono">C 2 E D 4 0 0 0</span> = <span class="mono">0xC2ED4000</span>.</li>
 </ol></div>
 <div class="fig"><svg viewBox="0 0 860 150" width="860" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="14"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#33415c"/></marker><marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker></defs><rect x="20" y="50" width="25" height="30" fill="#cfe8ff" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="32.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><text x="32.5" y="40" font-size="12" fill="#5b6475" text-anchor="middle" font-weight="normal">s</text><rect x="45" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="57.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><rect x="70" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="82.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="95" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="107.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="120" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="132.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="145" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="157.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="170" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="182.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><rect x="195" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="207.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="220" y="50" width="25" height="30" fill="#d8f3d8" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="232.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><text x="145.0" y="40" font-size="12" fill="#5b6475" text-anchor="middle" font-weight="normal">ê (exponent)</text><rect x="245" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="257.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><rect x="270" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="282.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><rect x="295" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="307.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="320" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="332.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><rect x="345" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="357.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><rect x="370" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="382.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="395" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="407.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><rect x="420" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="432.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="445" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="457.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">1</text><rect x="470" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="482.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="495" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="507.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="520" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="532.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="545" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="557.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="570" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="582.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="595" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="607.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="620" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="632.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="645" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="657.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="670" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="682.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="695" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="707.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="720" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="732.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="745" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="757.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="770" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="782.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><rect x="795" y="50" width="25" height="30" fill="#ffd9d9" stroke="#33415c" stroke-width="1.2" rx="0" /><text x="807.5" y="69.55" font-size="13" fill="#33415c" text-anchor="middle" font-weight="600">0</text><text x="532.5" y="40" font-size="12" fill="#5b6475" text-anchor="middle" font-weight="normal">fraction f₁…f₂₃</text><text x="430" y="135" font-size="14" fill="#0b63b6" text-anchor="middle" font-weight="700">−118.625 = 0xC2ED4000</text></svg><div class="cap">כחול: סימן. ירוק: ê. אדום: fraction. ההמרה להקסה (<span class="mono">0xC2ED4000</span>) היא שלי.</div></div>
 <div class="box def"><b class="t">מתכון: ממספר עשרוני ל-IEEE single</b>
-סימן ← בינארי (שלם ושבר) ← נרמול ל-<span class="m">1.xxx·2<sup>e</sup></span> ← <span class="m">ê = e+127</span> בשמונה ביטים ← ה-fraction הוא ה-xxx, מרופד באפסים מימין (ומעוגל אם ארוך מ-23 ביט).</div>
+סימן ← בינארי (שלם ושבר) ← נרמול ל-<span class="m">1.xxx·2<sup>e</sup></span> ← <span class="m">ê = e+127</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span> בשמונה ביטים ← ה-fraction הוא ה-xxx, מרופד באפסים מימין (ומעוגל אם ארוך מ-23 ביט).</div>
 <div class="box warn"><b class="t">שתי טעויות קלאסיות</b>
 (1) לכתוב את ה-1 שלפני הנקודה בתוך ה-fraction. לא כותבים אותו, הוא מוסתר. (2) לרפד באפסים משמאל ל-fraction. מרפדים מימין, כי אלה ספרות אחרי הנקודה.</div>
 
@@ -816,7 +859,7 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <tr><td>6</td><td>Select</td><td class="m">e₁, e₂, sign</td><td class="l">בוחר את <span class="m">max(e₁, e₂)</span> (בשקף נכתב בטעות max(e₁,e₁))</td><td class="m">m<sub>e</sub></td></tr>
 <tr><td>7</td><td>Lead zeros Counter</td><td class="l">הגודל</td><td class="l">סופר כמה הזזות נדרשות לנרמול: <span class="m">m<sub>z</sub></span></td><td class="m">m<sub>z</sub></td></tr>
 <tr><td>8</td><td>Normalize and Round</td><td class="l">גודל, <span class="m">m<sub>z</sub></span></td><td class="l">מזיז לפי <span class="m">m<sub>z</sub></span> ומעגל בעזרת ה-rounding bits</td><td class="m">f<sub>r</sub></td></tr>
-<tr><td>9</td><td>Subtract and bias</td><td class="m">m<sub>e</sub>, m<sub>z</sub></td><td class="l">"לוקח את החזקה הגבוהה ביותר ומזיז אותה לפי תוצאת הנרמול, ואז מעביר לייצוג bias": <span class="m">ê<sub>r</sub> = e<sub>r</sub> + 127</span></td><td class="m">ê<sub>r</sub></td></tr>
+<tr><td>9</td><td>Subtract and bias</td><td class="m">m<sub>e</sub>, m<sub>z</sub></td><td class="l">"לוקח את החזקה הגבוהה ביותר ומזיז אותה לפי תוצאת הנרמול, ואז מעביר לייצוג bias": <span class="m">ê<sub>r</sub> = e<sub>r</sub> + 127</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span></td><td class="m">ê<sub>r</sub></td></tr>
 </table>
 <h4>שלוש האפשרויות של <span class="m">m<sub>z</sub></span> (ההערה הירוקה בשקף 33)</h4>
 <table>
@@ -909,7 +952,7 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <ul>
 <li><b>לא מנורמלים:</b> <span class="m">ê = 0</span>, ו-fraction של 23 ביט ≠ 0, כלומר <span class="m">2<sup>23</sup> − 1</span> אפשרויות. (fraction = 0 עם ê = 0 הוא אפס, ו<b>אפס אינו חיובי</b>.)</li>
 <li><b>מנורמלים:</b> <span class="m">ê ∈ {1,…,254}</span>, 254 ערכים, ולכל אחד <span class="m">2<sup>23</sup></span> ערכי fraction: <span class="m">254·2<sup>23</sup></span>.</li>
-<li>לא סופרים <span class="m">ê = 255</span> (אינסוף ו-NaN).</li>
+<li>לא סופרים <span class="m">ê = 255</span> <span class="why">(כל 8 ביטי האקספוננט 1, ערך שמור: <span class="m">2<sup>k</sup> − 1 = 2<sup>8</sup> − 1 = 255</span>)</span> (אינסוף ו-NaN).</li>
 </ul>
 <span class="m">(2<sup>23</sup>−1) + 254·2<sup>23</sup> = (1 + 254)·2<sup>23</sup> − 1 = 255·2<sup>23</sup> − 1</span><br>
 <span class="m">2<sup>23</sup> = 8,388,608</span>, ולכן <span class="m">255 · 8,388,608 = 2,139,095,040</span>, ופחות 1: <span class="m">2,139,095,039</span>.</div>
@@ -920,7 +963,7 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <div class="box def"><b class="t">פתרון</b>
 <ul>
 <li>בסך הכול <span class="m">2<sup>32</sup></span> דפוסי ביטים.</li>
-<li>מורידים את כל הדפוסים עם <span class="m">ê = 255</span>: לכל סימן <span class="m">2<sup>23</sup></span> דפוסים, כלומר <span class="m">2·2<sup>23</sup></span>. (זה כולל את ∞, את −∞ ואת כל ה-NaN-ים.)</li>
+<li>מורידים את כל הדפוסים עם <span class="m">ê = 255</span> <span class="why">(כל 8 ביטי האקספוננט 1, ערך שמור: <span class="m">2<sup>k</sup> − 1 = 2<sup>8</sup> − 1 = 255</span>)</span>: לכל סימן <span class="m">2<sup>23</sup></span> דפוסים, כלומר <span class="m">2·2<sup>23</sup></span>. (זה כולל את ∞, את −∞ ואת כל ה-NaN-ים.)</li>
 <li>מורידים 1 על −0, שהוא אותו ערך כמו +0.</li>
 <li>כל שאר הדפוסים מייצגים ערכים שונים.</li>
 </ul>
@@ -934,8 +977,8 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 אם A לא נוגע בשדות הסימן והאקספוננט (אפסים שם), החיבור משנה רק את ה-fraction. צריך למצוא כמה "שווה" כל ביט של ה-fraction כשהחזקה היא 17.</div>
 <div class="box def"><b class="t">פתרון שלב אחר שלב</b>
 <ol>
-<li><span class="m">e = 144 − 127 = 17</span>, ולכן <span class="m">X = (−1)<sup>S</sup>·1.f₂₂…f₀·2<sup>17</sup></span> (כאן ממספרים את ביטי ה-fraction מ-<span class="m">f₂₂</span> השמאלי עד <span class="m">f₀</span> הימני).</li>
-<li><b>כמה שווה הביט הימני <span class="m">f₀</span>?</b> במנטיסה משקלו <span class="m">2<sup>−23</sup></span>, ובערך המספר <span class="m">2<sup>−23</sup>·2<sup>17</sup> = 2<sup>−6</sup> = 1/64</span>.</li>
+<li><span class="m">e = 144 − 127 = 17</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>, ולכן <span class="m">X = (−1)<sup>S</sup>·1.f₂₂…f₀·2<sup>17</sup></span> (כאן ממספרים את ביטי ה-fraction מ-<span class="m">f₂₂</span> השמאלי עד <span class="m">f₀</span> הימני).</li>
+<li><b>כמה שווה הביט הימני <span class="m">f₀</span>?</b> במנטיסה משקלו <span class="m">2<sup>−23</sup></span> <span class="why">(ב-single יש 23 ביטי fraction, והביט האחרון הוא המקום ה-23 אחרי הנקודה: <span class="m">2<sup>−m</sup>, m = 23</span>)</span>, ובערך המספר <span class="m">2<sup>−23</sup>·2<sup>17</sup> = 2<sup>−6</sup> = 1/64</span>.</li>
 <li>כדי להוסיף 21 לערך, צריך להוסיף לשלם שב-fraction <span class="m">21 / (1/64) = 21·64 = 1344</span> יחידות (<span class="m">20·64 = 1280</span>, ועוד <span class="m">1·64 = 64</span>, ביחד 1344).</li>
 <li>21 בבינארי: <span class="m">21 = 16 + 4 + 1 = 10101₂</span>. כפל ב-<span class="m">2⁶</span> הוא הזזה 6 מקומות שמאלה, ולכן <span class="m">1344 = 10101₂</span> מוזז 6 מקומות שמאלה, כלומר <span class="mono">10101 000000</span>: הביטים <span class="m">f₁₀, f₈, f₆</span> דולקים.</li>
 <li>A הוא: סימן 0, אקספוננט <span class="mono">00000000</span>, fraction <span class="mono">000000000000<b>10101</b>000000</span>.</li>
@@ -953,24 +996,24 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <li><b>מה יש בביטים לפני ההזזה?</b>
 <ul>
 <li>s = 1 (המספר שלילי).</li>
-<li><span class="m">ê = e + 127 ∈ [1, 63]</span>. מספר עד 63 נכנס ב-6 ביטים, ולכן <b>שני הביטים העליונים של ê הם 00</b>: <span class="mono">00xxxxxx</span>.</li>
+<li><span class="m">ê = e + 127 ∈ [1, 63]</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>. מספר עד 63 נכנס ב-6 ביטים, ולכן <b>שני הביטים העליונים של ê הם 00</b>: <span class="mono">00xxxxxx</span>.</li>
 <li><span class="m">f ≤ 1.125 = 1.001₂</span>, ולכן ה-fraction קטן מ-<span class="m">0.125</span>, ו<b>שני הביטים העליונים של ה-fraction הם 00</b>.</li>
 </ul></li>
 <li><b>ההזזה:</b> כל ביט זז 2 מקומות שמאלה. שני הביטים העליונים נזרקים (ה-1 של הסימן וה-0 הראשון של ê), ומימין נכנסים 00.
 <pre class="mono" style="text-align:left">לפני:  1 | 00 a5a4a3a2a1a0 | 00 f20 … f0
 אחרי:  0 | a5a4a3a2a1a0 00 | f20 … f0 00</pre></li>
 <li><b>סימן חדש:</b> הביט שהגיע למקום הסימן הוא הביט השני של ê הישן, 0. כלומר <b>המספר הפך לחיובי</b>.</li>
-<li><b>ê חדש:</b> <span class="mono">a5…a0 00</span>, כלומר <span class="m">ê' = 4ê</span> (שני ה-0 שנכנסו מה-fraction כי הם היו 00). לכן <span class="m">e' = 4(e+127) − 127 = 4e + 381</span>.</li>
+<li><b>ê חדש:</b> <span class="mono">a5…a0 00</span>, כלומר <span class="m">ê' = 4ê</span> (שני ה-0 שנכנסו מה-fraction כי הם היו 00). לכן <span class="m">e' = 4(e+127) − 127 = 4e + 381</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>.</li>
 <li><b>fraction חדש:</b> ה-fraction הוזז 2 שמאלה, כלומר הוכפל ב-4: <span class="m">f' − 1 = 4(f − 1)</span>, ולכן <span class="m">f' = 4f − 3</span>.</li>
 <li><b>טווחים, כל קצה בנפרד:</b>
 <ul>
-<li><span class="m">e = −126</span>: <span class="m">ê = −126 + 127 = 1</span>, <span class="m">ê' = 4·1 = 4</span>, <span class="m">e' = 4 − 127 = −123</span>. (ובנוסחה: <span class="m">4·(−126) + 381 = −504 + 381 = −123</span> ✓.)</li>
-<li><span class="m">e = −64</span>: <span class="m">ê = −64 + 127 = 63</span>, <span class="m">ê' = 4·63 = 252</span>, <span class="m">e' = 252 − 127 = 125</span>. (ובנוסחה: <span class="m">4·(−64) + 381 = −256 + 381 = 125</span> ✓.)</li>
+<li><span class="m">e = −126</span>: <span class="m">ê = −126 + 127 = 1</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>, <span class="m">ê' = 4·1 = 4</span>, <span class="m">e' = 4 − 127 = −123</span>. (ובנוסחה: <span class="m">4·(−126) + 381 = −504 + 381 = −123</span> ✓.)</li>
+<li><span class="m">e = −64</span>: <span class="m">ê = −64 + 127 = 63</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>, <span class="m">ê' = 4·63 = 252</span>, <span class="m">e' = 252 − 127 = 125</span>. (ובנוסחה: <span class="m">4·(−64) + 381 = −256 + 381 = 125</span> ✓.)</li>
 <li><span class="m">f = 1</span>: <span class="m">f' = 4·1 − 3 = 1</span>.</li>
 <li><span class="m">f = 1.125</span>: <span class="m">f' = 4·1.125 − 3 = 4.5 − 3 = 1.5</span>.</li>
 </ul></li>
 </ol>
-<b>מהשקף:</b> <span class="m">Num = {4(f−1)+1}·2<sup>4(e+127)−127</sup> = (4f−3)·2<sup>4e+381</sup></span>. כלומר הטווח החדש הוא <span class="m">f'·2<sup>e'</sup></span> עם <span class="m">−123 ≤ e' ≤ 125</span> ו-<span class="m">1 ≤ f' ≤ 1.5</span>.</div>
+<b>מהשקף:</b> <span class="m">Num = {4(f−1)+1}·2<sup>4(e+127)−127</sup> = (4f−3)·2<sup>4e+381</sup></span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>. כלומר הטווח החדש הוא <span class="m">f'·2<sup>e'</sup></span> עם <span class="m">−123 ≤ e' ≤ 125</span> ו-<span class="m">1 ≤ f' ≤ 1.5</span>.</div>
 <div class="box warn"><b class="t">על הסימן בשורה האחרונה של השקף</b>
 בשורה האחרונה כתוב "<span class="m">−f·2<sup>e</sup></span>, כאשר <span class="m">−123 ≤ e ≤ 125</span>…". הנוסחה <span class="m">Num = (4f−3)·2<sup>4e+381</sup></span> שמעליה <b>בלי מינוס</b>, ולפי הניתוח בשלב 3 ביט הסימן החדש הוא 0. בדקתי גם במחשב (שלי): למשל עבור <span class="m">e = −64, f = 1.125</span> התוצאה אחרי ההזזה היא <span class="m">+6.38·10<sup>37</sup></span>, חיובית. לכן לפי הבדיקה שלי <b>הטווח החדש חיובי</b>, והמינוס בשורה האחרונה כנראה הועתק מניסוח השאלה. כדאי לוודא עם המתרגל.</div>
 
@@ -985,7 +1028,7 @@ MUX של <span class="m">2<sup>k</sup>→1</span> מקבל <span class="m">2<sup
 <div class="box def"><b class="t">2. IEEE single</b>
 <ol>
 <li>נרמול: <span class="m">111001000.0001 = 1.110010000001 × 2⁸</span> (הנקודה זזה 8 מקומות שמאלה, ולכן החזקה היא 8). בעשרוני: <span class="m">456.0625 / 2⁸ = 456.0625 / 256 = 1.7814941406…</span>, כלומר <span class="m">1.7814941406 · 2⁸</span>.</li>
-<li><span class="m">ê = 8 + 127 = 135</span>, ו-<span class="m">135 = 128 + 4 + 2 + 1 = 10000111₂</span>.</li>
+<li><span class="m">ê = 8 + 127 = 135</span> <span class="why">(127 הוא ה-bias; ב-single יש k = 8 ביטי אקספוננט: <span class="m">bias = 2<sup>k−1</sup> − 1 = 2<sup>8−1</sup> − 1 = 127</span>)</span>, ו-<span class="m">135 = 128 + 4 + 2 + 1 = 10000111₂</span>.</li>
 <li>fraction: <span class="mono">110010000001</span> ואחריו אפסים עד 23 ביט: <span class="mono">11001000000100000000000</span>.</li>
 <li>מרכיבים: <span class="mono">0 | 10000111 | 11001000000100000000000</span>, ומקבצים את 32 הביטים לרביעיות משמאל: <span class="mono">0100 0011 1110 0100 0000 1000 0000 0000</span> = <span class="mono">4 3 E 4 0 8 0 0</span> = <span class="mono">0x43E40800</span>.</li>
 </ol></div>
