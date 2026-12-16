@@ -89,6 +89,7 @@ table.ft td{text-align:right}
 
 <div class="toc"><b>תוכן עניינים</b>
 <ol>
+<li><a href="#prio">סדר עדיפויות לפי מבחני עבר</a></li>
 <li><a href="#base">בסיס משותף לכל המטלה: SRC, RTN קונקרטי, Speedup</a></li>
 <li><a href="#q1">שאלה 1 – הפקודה ldx (מיעון אינדקס) ב-1-Bus</a></li>
 <li><a href="#q2">שאלה 2 – שלושה שיפורי חומרה ל-1-Bus</a></li>
@@ -96,6 +97,17 @@ table.ft td{text-align:right}
 <li><a href="#q4">שאלה 4 – מעבד תקול: INC4 מוסיף 8</a></li>
 <li><a href="#sum">סיכום תשובות</a></li>
 </ol></div>
+
+<h2 id="prio">סדר עדיפויות לפי מבחני עבר</h2>
+<p>הדירוג מבוסס על 25 מבחני עבר שיש להם שכבת טקסט (הנדסה ומדמ"ח, 2022–2025, מתוך <b>raw/exams-clean</b>) ועל שני הריכוזים של רון (<b>raw/exercise-collections</b>). הספירה נעשתה לפי מילות מפתח והקשר, ולא בקריאה מלאה של כל מבחן. 6 מבחנים סרוקים בלי טקסט לא נבדקו: 2021 א–ג ו-2025 סמסטר ב א–ג.</p>
+<table>
+<tr><th>עדיפות</th><th>שאלה במטלה</th><th>כמה זה מופיע</th><th>איפה לתרגל</th></tr>
+<tr><td><b>1</b></td><td class="l"><a href="#q3">שאלה 3</a>: פקודה חדשה בכמה ארכיטקטורות + Speedup</td><td class="l">כמעט בכל מבחן מ-2023 עד 2025, כבלוק של 25–35 נק'. השאלות הקבועות: מחזורים ב-1-Bus, ב-3-Bus (או ב-2-Bus), ו-Speedup עם τ<sub>3</sub>=1.5τ<sub>1</sub>.</td><td class="l">conj/addc (2023 חורף ג) · even (2024 אביב ב, 2025 א) · gray (מדמ"ח 2021 ב, 2025 א) · <b>call/ret (2024 חורף ג, מדמ"ח 2025 ג)</b>, כמעט תאומה של addm: גם היא קוראת וכותבת לזיכרון</td></tr>
+<tr><td><b>2</b></td><td class="l"><a href="#q2">שאלה 2</a>: שינוי חומרה במעבד</td><td class="l">5–6 מבחנים, בעיקר 2022–2023, כבלוק גדול. הניסוח כמעט זהה למטלה: "מצב קווי הבקרה ב-T<sub>0</sub>", "מחזורי Fetch", "Speedup כש-τ גדול פי X".</td><td class="l">אוגר B נוסף (2022 חורף א, 2022 חורף ב, 2023 חורף ב) · אוגר A בוטל (2023 חורף א, מדמ"ח 2023 א) · IR<sub>inc</sub> (ריכוז RTN של מדמ"ח)</td></tr>
+<tr><td><b>3</b></td><td class="l"><a href="#q4">שאלה 4</a>: מעבד תקול</td><td class="l">הכי שכיח בספירה (~8 מבחנים), אבל בדרך כלל שאלה בודדת של 5–7 נק': מריצים תוכנית קצרה על מעבד תקול. תקלה ב-INC4 עצמה לא נמצאה, אבל שיטת העבודה זהה.</td><td class="l">Gra תקוע על 1 (2024 חורף א) · Grc תקוע (2024 אביב א) · ADD התקלקל (2022 חורף ג) · c1out/c2out הוחלפו (מדמ"ח 2022 א) · ריכוז 1-Bus של רון</td></tr>
+<tr><td><b>4</b></td><td class="l"><a href="#q1">שאלה 1</a>: פקודה חדשה ב-1-Bus</td><td class="l">החלקים הספציפיים (ביטוי לוגי של קו בקרה, השוואה לרצף פקודות) מופיעים רק ב-3–4 מבחנים. אבל כתיבת RTN ל-1-Bus היא הבסיס של שאלה 3.</td><td class="l">ביטוי לוגי (2022 חורף א, ג; 2024 אביב א) · brpos מול שתי פקודות (ריכוז RTN של מדמ"ח) · iss (2024 אביב א)</td></tr>
+</table>
+<div class="box intu"><b class="t">איך להשתמש בזה</b>אם הזמן קצר: לפתור את 1ב כחימום (RTN בסיסי), ואז ישר לשאלה 3, לשאלה 2 ולשאלה 4. אחרי המטלה, הפקודה call/ret מ-2024 חורף ג היא התרגול הכי קרוב לשאלה 3.</div>
 
 <!-- ============================================================ -->
 <h2 id="base">0. בסיס משותף לכל המטלה</h2>
@@ -154,7 +166,7 @@ table.ft td{text-align:right}
 ל-opcode יש 5 סיביות, כלומר 32 קודים. הקודים הפנויים: <span class="fsy">📄 עמ' 9: "7,10,11,16,17,18,19,25,30,31"</span>, ובעמ' 16: "Free OP Codes: 7,18,19,25". בתרגולים רון בוחר 7 = 00111 <span class="slide">ת5 עמ' 5</span>.</p>
 
 <!-- ============================================================ -->
-<div class="part" id="q1">שאלה 1 – הפקודה ldx r<sub>a</sub>, r<sub>b</sub>, r<sub>c</sub> (מיעון אינדקס)</div>
+<div class="part" id="q1"><span style="float:left;background:#fff;color:#0b63b6;border-radius:999px;padding:0 12px;font-size:16px">📌 עדיפות 4 לפי מבחני עבר</span>שאלה 1 – הפקודה ldx r<sub>a</sub>, r<sub>b</sub>, r<sub>c</sub> (מיעון אינדקס)</div>
 <div class="q"><span class="qh">השאלה <span class="slide">ש' 1</span></span>
 רוצים להוסיף למעבד SRC בעל באס יחיד פקודה חדשה <span class="m">ldx r<sub>a</sub>, r<sub>b</sub>, r<sub>c</sub></span> שמבצעת <span class="m">R[r<sub>a</sub>] ← M[R[r<sub>b</sub>] + R[r<sub>c</sub>]]</span>.<br>
 א. הציעו קידוד. ב. RTN קונקרטי וקווי בקרה במספר מינימלי של מחזורים; כמה מחזורים כולל Fetch?<br>
@@ -252,7 +264,7 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <div class="ans"><b class="t">תשובה 1ד</b>שתי הפקודות יחד: 14 מחזורים. ldx: 8 מחזורים. Speedup = <b>75%</b>.</div>
 
 <!-- ============================================================ -->
-<div class="part" id="q2">שאלה 2 – שלושה שיפורי חומרה ל-1-Bus</div>
+<div class="part" id="q2"><span style="float:left;background:#fff;color:#0b63b6;border-radius:999px;padding:0 12px;font-size:16px">📌 עדיפות 2 לפי מבחני עבר</span>שאלה 2 – שלושה שיפורי חומרה ל-1-Bus</div>
 <div class="q"><span class="qh">השאלה <span class="slide">ש' 1</span></span>
 במעבד SRC בעל באס יחיד בוצעו שלושה שינויים:
 1. PC הוחלף במונה Master-Slave עם קו בקרה PC<sub>inc</sub>: כשהוא פעיל, בסוף המחזור PC ← PC + 4. PC<sub>out</sub>, PC<sub>in</sub> נשארו.
@@ -402,7 +414,7 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <div class="ans"><b class="t">תשובה 2ה</b>Speedup של התוכנית ≈ <b>15%</b> (14.97%).</div>
 
 <!-- ============================================================ -->
-<div class="part" id="q3">שאלה 3 – addm r<sub>a</sub>, c<sub>2</sub>(r<sub>b</sub>) בשלוש ארכיטקטורות</div>
+<div class="part" id="q3"><span style="float:left;background:#fff;color:#0b63b6;border-radius:999px;padding:0 12px;font-size:16px">📌 עדיפות 1 לפי מבחני עבר</span>שאלה 3 – addm r<sub>a</sub>, c<sub>2</sub>(r<sub>b</sub>) בשלוש ארכיטקטורות</div>
 <div class="q"><span class="qh">השאלה <span class="slide">ש' 2</span></span>
 פקודה חדשה <span class="m">M[disp] ← M[disp] + R[r<sub>a</sub>]</span>, כאשר <span class="m">disp := (r<sub>b</sub>=0) → c<sub>2</sub> : R[r<sub>b</sub>] + c<sub>2</sub></span>.<br>
 <b>1-Bus:</b> כמו בת5, Fetch = 3. <b>2-Bus:</b> אוגרים יוצאים ל-B-Bus ונכתבים מה-A-Bus; כניסה A של ה-ALU מאוגר A (נטען מה-A-Bus), כניסה B מה-B-Bus, התוצאה ל-A-Bus; C=B מעביר B ל-A; MA ו-MD נטענים מה-A-Bus, MD מוציא ל-B-Bus; Fetch = 3. <b>3-Bus:</b> בכל מחזור אוגר אחד (או BA<sub>out</sub>) ל-A-Bus, ואוגר אחד (או C2<sub>out</sub> או MD<sub>out</sub>) ל-B-Bus; תוצאת ה-ALU ל-C-Bus, ובאותו מחזור אפשר לכתוב אותה לאוגר, ל-MA או ל-MD; Fetch = 2.<br>
@@ -533,7 +545,7 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <div class="ans"><b class="t">תשובה 3ד</b>שלוש הפקודות: <b>22 מחזורים</b>. addm: 10. Speedup = <b>120%</b>.</div>
 
 <!-- ============================================================ -->
-<div class="part" id="q4">שאלה 4 – מעבד תקול: INC4 מוסיף 8</div>
+<div class="part" id="q4"><span style="float:left;background:#fff;color:#0b63b6;border-radius:999px;padding:0 12px;font-size:16px">📌 עדיפות 3 לפי מבחני עבר</span>שאלה 4 – מעבד תקול: INC4 מוסיף 8</div>
 <div class="q"><span class="qh">השאלה <span class="slide">ש' 2</span></span>
 במעבד SRC בעל באס יחיד, כל פעם שקו הבקרה INC4 מופעל, ה-ALU מוסיף 8 במקום 4 (מחשב B + 8). שאר המעבד תקין.<br>
 א. RTN קונקרטי של ה-Fetch במעבד התקול. ב. התוכנית בטבלה, החל מכתובת 0: אילו פקודות מתבצעות בפועל במעבד התקול? מה ערכי r1–r5 ותוכן הכתובות 100 ו-104 בסיום, במעבד תקין ובמעבד תקול? (בהתחלה הכול אפס.) ג. הסבירו את הערך של r3 במעבד התקול. ד. מתכנת רוצה להריץ תוכניות על המעבד התקול בלי לתקן את החומרה. מה עליו לשנות?</div>
