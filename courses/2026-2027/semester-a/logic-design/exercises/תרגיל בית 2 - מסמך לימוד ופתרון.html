@@ -439,7 +439,7 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <tr><td><span class="m">disp</span></td><td class="l">שם לכתובת האפקטיבית שמחושבת מ-c2 ו-rb. מוגדר בנפרד:</td><td class="l"><span class="fsy">📄 עמ' 10–11, "Effective Address Calculations"</span></td></tr>
 <tr><td><span class="m">:=</span></td><td class="l">"מוגדר להיות". זו <b>הגדרה</b> של שם, לא פעולה שקורית בחומרה.</td><td class="l">שונה מ-←, שהוא כתיבה בפועל לאוגר או לזיכרון.</td></tr>
 <tr><td><span class="m">(rb=0) → c2 : R[rb] + c2</span></td><td class="l">תנאי: <b>אם</b> rb=0 <b>אז</b> disp = c2, <b>אחרת</b> disp = R[rb] + c2.</td><td class="l">כאן ה-→ הוא "אם... אז", <b>לא</b> כתיבה, וה-":" הוא "אחרת". כלומר r0 בתור בסיס פירושו "אין בסיס", ולא התוכן של r0.</td></tr>
-<tr><td><span class="m">M[disp]</span></td><td class="l">התא בזיכרון שכתובתו disp (מילה של 32 סיביות).</td><td class="l">M = הזיכרון. בדיוק כמו <span class="m">R[…]</span> לאוגרים, רק לזיכרון.</td></tr>
+<tr><td><span class="m">M[disp]</span></td><td class="l">ה<b>תוכן</b> (הערך, מילה של 32 סיביות) ששמור בזיכרון <b>בכתובת</b> disp.</td><td class="l">disp הוא הכתובת ("איפה"), ו-M[disp] הוא מה שכתוב שם ("מה"). בדיוק כמו ra מול R[ra].</td></tr>
 <tr><td><span class="m">M[disp] + R[ra]</span></td><td class="l">הצד הימני: קוראים את התא מהזיכרון ומחברים לו את תוכן האוגר ra.</td><td class="l">זה מה שמחושב <b>קודם</b>.</td></tr>
 <tr><td><span class="m">M[disp] ← ...</span></td><td class="l">הצד השמאלי: התוצאה נכתבת <b>חזרה לאותו תא</b> בזיכרון.</td><td class="l">היעד הוא הזיכרון, לא אוגר. R[ra] לא משתנה.</td></tr>
 </table>
