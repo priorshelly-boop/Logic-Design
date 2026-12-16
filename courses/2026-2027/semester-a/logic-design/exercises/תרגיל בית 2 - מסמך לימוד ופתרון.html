@@ -72,6 +72,7 @@ table.ft td{text-align:right}
 @media (max-width:760px){.trio{grid-template-columns:1fr}}
 @media print{h2{page-break-before:always} .fig,table,.box,.step{page-break-inside:avoid}}
 
+.m{background:#eef3fb;border:1px solid #d0dcef;border-radius:5px;padding:0 5px;white-space:normal;display:inline}
 .fsy{display:inline-block;background:#e6fcf5;color:#087f5b;border:1px solid #63e6be;border-radius:999px;padding:0 9px;font-size:13.5px;font-weight:600;margin:1px 3px;white-space:nowrap}
 .fsn{display:inline-block;background:#f1f3f5;color:#868e96;border:1px solid #ced4da;border-radius:999px;padding:0 9px;font-size:13.5px;font-weight:600;margin:1px 3px}
 </style></head><body><main>
@@ -137,7 +138,7 @@ table.ft td{text-align:right}
 <details class="arch" open><summary>🧭 ארכיטקטורת 1-Bus – מתוך חומר העזר לבחינה, עמ' 6</summary><div class="archin"><img data-arch="bus1" alt="ארכיטקטורת 1-Bus"><div class="anote">באס אחד שכל היחידות מחוברות אליו. אוגר A בכניסה A של ה-ALU, ואוגר C (Master-Slave) ביציאה. MA ו-MD הם הממשק לזיכרון.</div></div></details>
 <div class="rules">
 <div class="rule"><div class="rn">1</div><div><b>ערך אחד על הבאס בכל מחזור.</b> רק רכיב אחד מוציא לבאס, אבל כמה רכיבים יכולים לקרוא ממנו באותו מחזור <span class="slide">ת5 עמ' 2</span>. <span class="fsn">✗ לא בדף הנוסחאות כחוק</span> (נובע מהשרטוט).</div></div>
-<div class="rule"><div class="rn">2</div><div><b>ה-ALU מחשב תמיד C ← A op Bus.</b> אופרנד ראשון חייב לחכות באוגר A (נטען במחזור קודם), התוצאה נכנסת ל-C ויוצאת לבאס רק במחזור הבא <span class="slide">ת5 עמ' 2</span>. לכן פעולה על שני אוגרים לוקחת 3 מחזורים.</div></div>
+<div class="rule"><div class="rn">2</div><div><b>ה-ALU מחשב תמיד <span class="m">C ← A op Bus</span>.</b> אופרנד ראשון חייב לחכות באוגר A (נטען במחזור קודם), התוצאה נכנסת ל-C ויוצאת לבאס רק במחזור הבא <span class="slide">ת5 עמ' 2</span>. לכן פעולה על שני אוגרים לוקחת 3 מחזורים.</div></div>
 <div class="rule"><div class="rn">3</div><div><b>C הוא Master-Slave:</b> אפשר באותו מחזור להוציא אותו לבאס וגם לכתוב לתוכו תוצאה חדשה <span class="slide">ת5 עמ' 2</span>. אוגר A <b>לא</b>.</div></div>
 <div class="rule"><div class="rn">4</div><div><b>גישה לזיכרון</b> (Read/Write) נמשכת מחזור אחד, ומותרת רק <b>במחזור שאחרי</b> טעינת MA (ובכתיבה גם MD) <span class="slide">ש' 1–2</span>. <span class="fsn">✗ לא בדף הנוסחאות</span> (הנחה של המטלה ושל ת5).</div></div>
 <div class="rule"><div class="rn">5</div><div><b>Fetch = T<sub>0</sub>–T<sub>2</sub></b>, ופקודה חדשה מתחילה ב-T<sub>3</sub> ומסתיימת בקו <span class="chip c-ctl">End</span> <span class="slide">ת5 עמ' 4–5</span>. <span class="fsy">📄 בדף הנוסחאות · עמ' 12</span>.</div></div>
@@ -181,8 +182,8 @@ table.ft td{text-align:right}
 <div class="box intu"><b class="t">אינטואיציה: ldx = "add ואז ld" בפקודה אחת</b>
 ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל במקום לכתוב את התוצאה לאוגר, שולחת אותה ל-MA ומבצעת את סוף ה-execute של ld (קריאה מהזיכרון וכתיבה ל-R[ra]).</div>
 <div class="box def"><b class="t">שתי הפקודות ש-ldx "מדביקה"</b>
-<b>add</b> (1-Bus): A←R[rb]; C←A+R[rc]; R[ra]←C <span class="fsy">📄 עמ' 13</span><br>
-<b>ld</b> (1-Bus): A←R[rb]; C←A+c2; MA←C; MD←M[MA]; R[ra]←MD <span class="fsy">📄 עמ' 12</span></div>
+<b>add</b> <span class="m">(1-Bus): A←R[rb]; C←A+R[rc]; R[ra]←C</span> <span class="fsy">📄 עמ' 13</span><br>
+<b>ld</b> <span class="m">(1-Bus): A←R[rb]; C←A+c2; MA←C; MD←M[MA]; R[ra]←MD</span> <span class="fsy">📄 עמ' 12</span></div>
 </div>
 <p><b>קו בקרה כביטוי לוגי</b> <span class="slide">ת6 עמ' 5</span>: כל קו בקרה הוא <b>OR</b> של כל המקומות שבהם הוא פעיל. כל מקום כזה הוא <b>AND</b> של אות הצעד (T<sub>i</sub>) ושל אות הפקודה. אות הפקודה הוא יציאה של מפענח 5×32 על ה-opcode: אם ה-opcode הוא 7, האות הוא D<sub>7</sub>. ב-Fetch אין צורך באות פקודה, כי ה-Fetch משותף לכל הפקודות.
 <span class="fsn">✗ הצורה "קו = Σ T<sub>i</sub>·פקודה" לא בדף הנוסחאות</span> (יש שם רק שרטוט יחידת הבקרה, עמ' 2: Control step decoder + Control signal encoder).</p>
@@ -192,7 +193,7 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <li>בקידוד: כמה אוגרים יש לפקודה? חפשי פורמט קיים בעמ' 8 עם שלושה שדות אוגרים (רמז: כמו add).</li>
 <li>ב-RTN: אל תשתמשי ב-BA<sub>out</sub> בשביל R[rb]. ההגדרה של ldx היא R[rb] פשוט, בלי המקרה המיוחד rb=0.</li>
 <li>שאלי בכל מחזור: מה נמצא על הבאס? אם שני דברים צריכים את הבאס, הם לא יכולים להיות באותו מחזור.</li>
-<li>ב-ld רגילה אחרי החישוב יש MA←C ורק במחזור הבא קריאה. האם אפשר לחסוך את זה כאן? (ב-1-Bus הרגיל ה-ALU כותב רק ל-C.)</li>
+<li>ב-ld רגילה אחרי החישוב יש <span class="m">MA←C</span> ורק במחזור הבא קריאה. האם אפשר לחסוך את זה כאן? (ב-1-Bus הרגיל ה-ALU כותב רק ל-C.)</li>
 <li>בסעיף ד: ld ra, 0(r30) היא ld רגילה לכל דבר (c2 = 0 לא מקצר אותה).</li>
 </ul>
 
@@ -207,7 +208,7 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 </svg><div class="cap">איור 1: הקידוד של ldx. אותו פורמט כמו add (דף הנוסחאות עמ' 8, פורמט 6).</div></div>
 
 <h4>סעיף ב: RTN קונקרטי וקווי בקרה</h4>
-<div class="remb"><b class="t"></b>ב-1-Bus: ערך אחד על הבאס בכל מחזור · ALU: C ← A op Bus · קריאה מהזיכרון רק במחזור שאחרי טעינת MA.</div>
+<div class="remb"><b class="t"></b>ב-1-Bus: ערך אחד על הבאס בכל מחזור · <span class="m">ALU: C ← A op Bus</span> · קריאה מהזיכרון רק במחזור שאחרי טעינת MA.</div>
 <table>
 <tr><th>צעד</th><th>RTN קונקרטי</th><th>קווי בקרה</th></tr>
 <tr><td>T<sub>0</sub>–T<sub>2</sub></td><td>Fetch</td><td>Fetch</td></tr>
@@ -226,7 +227,7 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <div class="ans"><b class="t">תשובה 1ב</b>3 מחזורי Fetch + 5 מחזורי execute = <b>8 מחזורים</b>. זה בדיוק כמו ld רגילה (8 בטבלה של עמ' 16): ההבדל היחיד הוא ש-R[rc] מחליף את c2 ב-T<sub>4</sub>.</div>
 
 <h4>סעיף ג: הביטוי הלוגי של MA<sub>in</sub></h4>
-<p><b>שלב 1: איפה MA<sub>in</sub> פעיל?</b> ב-Fetch: ב-T<sub>0</sub> (MA ← PC), בכל פקודה. ב-ldx: ב-T<sub>5</sub> (MA ← C) בלבד.</p>
+<p><b>שלב 1: איפה MA<sub>in</sub> פעיל?</b> ב-Fetch: ב-<span class="m">T<sub>0</sub> (MA ← PC)</span>, בכל פקודה. ב-ldx: ב-<span class="m">T<sub>5</sub> (MA ← C)</span> בלבד.</p>
 <p><b>שלב 2: אות הפקודה.</b> ה-opcode של ldx הוא 7, ולכן האות שמזהה אותה הוא היציאה D<sub>7</sub> של מפענח 5×32 על IR⟨31..27⟩ <span class="slide">ת6 עמ' 5</span>.</p>
 <p><b>שלב 3: OR של המקומות.</b></p>
 <div class="eq">MA<sub>in</sub> = T<sub>0</sub> + T<sub>5</sub> · D<sub>7</sub> &nbsp;&nbsp;(= T<sub>0</sub> + T<sub>5</sub> · ldx)</div>
@@ -247,8 +248,8 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <div class="ans"><b class="t">תשובה 1ג</b>MA<sub>in</sub> = T<sub>0</sub> + T<sub>5</sub> · D<sub>7</sub>, כאשר D<sub>7</sub> היא יציאה 7 של מפענח ה-opcode.</div>
 
 <h4>סעיף ד: השוואה לזוג הפקודות</h4>
-<p><b>שלב 1: add r30, rb, rc</b> ב-1-Bus: Fetch (3) + A←R[rb]; C←A+R[rc]; R[r30]←C (3) = <b>6</b> <span class="fsy">📄 עמ' 13, 16</span>.</p>
-<p><b>שלב 2: ld ra, 0(r30)</b>: Fetch (3) + A←R[r30]; C←A+0; MA←C; MD←M[MA]; R[ra]←MD (5) = <b>8</b> <span class="fsy">📄 עמ' 12, 16</span>. (rb = r30 ≠ 0, ולכן A←R[r30]. ה-c2 = 0 לא חוסך כלום: עדיין עוברים דרך ה-ALU ו-C.)</p>
+<p><b>שלב 1: add r30, rb, rc</b> ב-<span class="m">1-Bus: Fetch (3) + A←R[rb]; C←A+R[rc]; R[r30]←C (3) =</span> <b>6</b> <span class="fsy">📄 עמ' 13, 16</span>.</p>
+<p><b>שלב 2: ld ra, 0(r30)</b>: <span class="m">Fetch (3) + A←R[r30]; C←A+0; MA←C; MD←M[MA]; R[ra]←MD (5) =</span> <b>8</b> <span class="fsy">📄 עמ' 12, 16</span>. (rb = r30 ≠ 0, ולכן <span class="m">A←R[r30]</span>. ה-c2 = 0 לא חוסך כלום: עדיין עוברים דרך ה-ALU ו-C.)</p>
 <p><b>שלב 3: סה"כ</b> N<sub>old</sub> = 6 + 8 = <b>14</b>, N<sub>new</sub> (ldx) = <b>8</b>.</p>
 <div class="fig"><svg viewBox="0 0 700 120" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="13">
 <text x="690" y="38" text-anchor="end">add + ld</text><text x="690" y="88" text-anchor="end">ldx</text>
@@ -260,14 +261,14 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 </svg><div class="cap">איור 3 (השלמה שלי): כחול = Fetch, כתום = execute. ldx חוסכת 6 מחזורים: Fetch שלם אחד, ועוד 3 צעדי execute (הפירוט למטה).</div></div>
 <p><b>שלב 4: הצבה בנוסחה</b> <span class="rem">Speedup(%) = (T<sub>old</sub> − T<sub>new</sub>)/T<sub>new</sub> · 100, T = N·τ</span>. אותו מעבד, אותו τ, ולכן τ מצטמצם:</p>
 <div class="eq">Speedup = (14τ − 8τ) / 8τ · 100 = 6/8 · 100 = 75%</div>
-<div class="box mine"><b class="t">מאיפה בדיוק נחסכים 6 המחזורים?</b>Fetch אחד שלם (3). ובתוך ה-execute: הזוג עושה A←R[rb]; C←A+R[rc]; R[r30]←C; A←R[r30]; C←A+0; MA←C (6 צעדים עד MA), ו-ldx עושה A←R[rb]; C←A+R[rc]; MA←C (3 צעדים). עוד 3 נחסכים. 3+3 = 6. ובנוסף ldx לא דורסת את r30.</div>
+<div class="box mine"><b class="t">מאיפה בדיוק נחסכים 6 המחזורים?</b>Fetch אחד שלם (3). ובתוך ה-execute: הזוג עושה <span class="m">A←R[rb]; C←A+R[rc]; R[r30]←C; A←R[r30]; C←A+0; MA←C</span>(6 צעדים עד MA), ו-ldx עושה <span class="m">A←R[rb]; C←A+R[rc]; MA←C</span>(3 צעדים). עוד 3 נחסכים. 3+3 = 6. ובנוסף ldx לא דורסת את r30.</div>
 <div class="ans"><b class="t">תשובה 1ד</b>שתי הפקודות יחד: 14 מחזורים. ldx: 8 מחזורים. Speedup = <b>75%</b>.</div>
 
 <!-- ============================================================ -->
 <div class="part" id="q2"><span style="float:left;background:#fff;color:#0b63b6;border-radius:999px;padding:0 12px;font-size:16px">📌 עדיפות 2 לפי מבחני עבר</span>שאלה 2 – שלושה שיפורי חומרה ל-1-Bus</div>
 <div class="q"><span class="qh">השאלה <span class="slide">ש' 1</span></span>
 במעבד SRC בעל באס יחיד בוצעו שלושה שינויים:
-1. PC הוחלף במונה Master-Slave עם קו בקרה PC<sub>inc</sub>: כשהוא פעיל, בסוף המחזור PC ← PC + 4. PC<sub>out</sub>, PC<sub>in</sub> נשארו.
+1. PC הוחלף במונה Master-Slave עם קו בקרה PC<sub>inc</sub>: כשהוא פעיל, בסוף המחזור <span class="m">PC ← PC + 4. PC<sub>out</sub>, PC<sub>in</sub></span> נשארו.
 2. חיבור ישיר מקווי הנתונים של הזיכרון ל-IR, עם קו IR<sub>mem</sub>: במחזור קריאה שבו הקו פעיל, המילה נטענת ל-IR (במקביל ל-MD).
 3. חיבור ישיר ממוצא ה-ALU לכניסה של MA, עם קו MA<sub>alu</sub>: MA נטען בסוף המחזור בתוצאת ה-ALU, בלי לעבור דרך C.
 שאר המעבד כמו בתרגול 5 (C Master-Slave, גישה לזיכרון רק במחזור שאחרי טעינת MA). מינימום מחזורים בכל סעיף.<br>
@@ -304,8 +305,8 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <table>
 <tr><th>שינוי</th><th>מה הוא חוסך</th><th>איפה זה עוזר</th></tr>
 <tr><td>① PC<sub>inc</sub></td><td class="l">את ה-ALU ואת C בחישוב PC+4. ה-ALU פנוי ב-T<sub>0</sub>.</td><td class="l">Fetch בלבד</td></tr>
-<tr><td>② IR<sub>mem</sub></td><td class="l">את המחזור IR ← MD (כי IR נטען כבר במחזור הקריאה)</td><td class="l">Fetch בלבד</td></tr>
-<tr><td>③ MA<sub>alu</sub></td><td class="l">את המחזור MA ← C (הכתובת נכנסת ל-MA באותו מחזור שבו היא מחושבת)</td><td class="l">כל פקודה שמחשבת כתובת: ld, st</td></tr>
+<tr><td>② IR<sub>mem</sub></td><td class="l">את המחזור <span class="m">IR ← MD</span>(כי IR נטען כבר במחזור הקריאה)</td><td class="l">Fetch בלבד</td></tr>
+<tr><td>③ MA<sub>alu</sub></td><td class="l">את המחזור <span class="m">MA ← C</span>(הכתובת נכנסת ל-MA באותו מחזור שבו היא מחושבת)</td><td class="l">כל פקודה שמחשבת כתובת: ld, st</td></tr>
 </table>
 <div class="box intu"><b class="t">אינטואיציה: "מעקפים" סביב הבאס</b>כל שינוי הוא כביש עוקף: במקום שהמידע יחכה בתור לבאס (או ל-C), הוא נוסע בנתיב פרטי. מחזור נחסך רק אם המעקף מבטל צעד שהיה קיים <b>רק</b> בשביל להעביר מידע. אם הפקודה לא עוברת באותו מקום (למשל add לא נוגעת ב-MA), המעקף לא עוזר לה.</div>
 <p><b>Master-Slave</b> (גם ב-PC החדש וגם ב-C): אפשר לקרוא את הערך הישן באותו מחזור שבו כותבים ערך חדש, כי הכתיבה נכנסת לפלט רק בסוף המחזור <span class="slide">ת5 עמ' 2</span>. <span class="fsn">✗ לא בדף הנוסחאות כהסבר</span> (בשרטוט עמ' 6 כתוב רק "C master-slave").</p>
@@ -314,7 +315,7 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <ul>
 <li>Fetch: מה ה-ALU עושה ב-T<sub>0</sub> הישן? אם PC מקדם את עצמו, האם עדיין צריך את C?</li>
 <li>האם ה-Fetch יכול להיות מחזור אחד? <span class="rem">גישה לזיכרון רק במחזור שאחרי טעינת MA</span>.</li>
-<li>ld: איפה בדיוק נמצא הצעד MA ← C, ומה ③ עושה לו?</li>
+<li>ld: איפה בדיוק נמצא הצעד <span class="m">MA ← C</span>, ומה ③ עושה לו?</li>
 <li>st: גם MA וגם MD צריכים להיטען לפני הכתיבה, וכל אחד מהם דורש את הבאס (R[ra] ל-MD, c2 ל-ALU). האם אפשר לטעון את שניהם באותו מחזור?</li>
 <li>add ו-br: באיזה מהשינויים הן משתמשות בכלל?</li>
 <li>Speedup של סעיף ה: מחשבים קודם ממוצע מחזורים לכל מעבד, ורק אז כופלים ב-τ שלו.</li>
@@ -322,19 +323,19 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 
 <h3>2.3 פתרון מלא</h3>
 <h4>סעיף א: ה-Fetch החדש</h4>
-<div class="remb"><b class="t"></b>Fetch ישן: T<sub>0</sub> MA←PC : C←PC+4 · T<sub>1</sub> MD←M[MA] : PC←C · T<sub>2</sub> IR←MD (3 מחזורים).</div>
+<div class="remb"><b class="t"></b>Fetch ישן: <span class="m">T<sub>0</sub> MA←PC : C←PC+4 · T<sub>1</sub> MD←M[MA] : PC←C · T<sub>2</sub> IR←MD</span>(3 מחזורים).</div>
 <table>
 <tr><th>צעד</th><th>RTN קונקרטי</th><th>קווי בקרה</th></tr>
 <tr><td>T<sub>0</sub></td><td class="mono">MA ← PC : PC ← PC + 4</td><td><span class="chip c-out">PC<sub>out</sub></span> <span class="chip c-in">MA<sub>in</sub></span> <span class="chip c-op">PC<sub>inc</sub></span></td></tr>
 <tr><td>T<sub>1</sub></td><td class="mono">IR ← M[MA] : MD ← M[MA]</td><td><span class="chip c-mem">Read</span> <span class="chip c-mem">Wait</span> <span class="chip c-mem">IR<sub>mem</sub></span></td></tr>
 </table>
 <div class="step"><div class="sh"><span class="tn">T<sub>0</sub></span><span class="rtn">MA ← PC : PC ← PC + 4</span></div><div class="what">PC יוצא לבאס (<span class="chip c-out">PC<sub>out</sub></span>) ו-MA קורא אותו (<span class="chip c-in">MA<sub>in</sub></span>). באותו מחזור <span class="chip c-op">PC<sub>inc</sub></span> מקדם את PC ב-4 בסוף המחזור. זה חוקי כי PC הוא Master-Slave: במהלך המחזור הוא מוציא את הערך הישן, והערך החדש מופיע רק בסוף. ה-ALU ו-C לא משתתפים בכלל.</div></div>
-<div class="step"><div class="sh"><span class="tn">T<sub>1</sub></span><span class="rtn">IR ← M[MA] : MD ← M[MA]</span></div><div class="what">MA נטען ב-T<sub>0</sub>, אז עכשיו מותר לקרוא. <span class="chip c-mem">IR<sub>mem</sub></span> גורם למילה להיכנס ישר ל-IR (ובמקביל ל-MD, כך מוגדר החיבור). אין צורך ב-IR ← MD.</div></div>
+<div class="step"><div class="sh"><span class="tn">T<sub>1</sub></span><span class="rtn">IR ← M[MA] : MD ← M[MA]</span></div><div class="what">MA נטען ב-T<sub>0</sub>, אז עכשיו מותר לקרוא. <span class="chip c-mem">IR<sub>mem</sub></span> גורם למילה להיכנס ישר ל-IR (ובמקביל ל-MD, כך מוגדר החיבור). אין צורך ב-<span class="m">IR ← MD</span>.</div></div>
 <p><b>למה לא מחזור אחד?</b> הקריאה מהזיכרון חייבת להיות במחזור שאחרי טעינת MA, ולכן לפחות 2.</p>
-<div class="ans"><b class="t">תשובה 2א</b>קווי הבקרה ב-T<sub>0</sub>: <b>PC<sub>out</sub>, MA<sub>in</sub>, PC<sub>inc</sub></b>. ה-Fetch נמשך <b>2 מחזורים</b>. RTN של המחזור האחרון (T<sub>1</sub>): <b>IR ← M[MA] : MD ← M[MA]</b> (קווים: Read, Wait, IR<sub>mem</sub>).</div>
+<div class="ans"><b class="t">תשובה 2א</b>קווי הבקרה ב-T<sub>0</sub>: <b>PC<sub>out</sub>, MA<sub>in</sub>, PC<sub>inc</sub></b>. ה-Fetch נמשך <b>2 מחזורים</b>. RTN של המחזור האחרון (T<sub>1</sub>): <b><span class="m">IR ← M[MA] : MD ← M[MA]</span></b> (קווים: Read, Wait, IR<sub>mem</sub>).</div>
 
 <h4>סעיף ב: execute של ld ra, c2(rb)</h4>
-<div class="remb"><b class="t"></b>ld ישן ב-1-Bus (דף הנוסחאות עמ' 12): T<sub>3</sub> A←(rb=0?0:R[rb]) · T<sub>4</sub> C←A+c2 · T<sub>5</sub> MA←C · T<sub>6</sub> MD←M[MA] · T<sub>7</sub> R[ra]←MD. עכשיו ה-execute מתחיל ב-T<sub>2</sub>, כי ה-Fetch הוא T<sub>0</sub>–T<sub>1</sub>.</div>
+<div class="remb"><b class="t"></b>ld ישן ב-1-Bus (דף הנוסחאות עמ' 12)<span class="m">: T<sub>3</sub> A←(rb=0?0:R[rb]) · T<sub>4</sub> C←A+c2 · T<sub>5</sub> MA←C · T<sub>6</sub> MD←M[MA] · T<sub>7</sub> R[ra]←MD</span>. עכשיו ה-execute מתחיל ב-T<sub>2</sub>, כי ה-Fetch הוא T<sub>0</sub>–T<sub>1</sub>.</div>
 <table>
 <tr><th>צעד</th><th>RTN קונקרטי</th><th>קווי בקרה</th></tr>
 <tr><td>T<sub>2</sub></td><td class="mono">(rb=0) → (A ← 0) ; (rb≠0) → (A ← R[rb])</td><td><span class="chip c-sel">Gr<sub>b</sub></span> <span class="chip c-out">BA<sub>out</sub></span> <span class="chip c-in">A<sub>in</sub></span></td></tr>
@@ -343,7 +344,7 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <tr><td>T<sub>5</sub></td><td class="mono">R[ra] ← MD</td><td><span class="chip c-out">MD<sub>out</sub></span> <span class="chip c-sel">Gr<sub>a</sub></span> <span class="chip c-in">R<sub>in</sub></span> <span class="chip c-ctl">End</span></td></tr>
 </table>
 <div class="step"><div class="sh"><span class="tn">T<sub>2</sub></span><span class="rtn">A ← (rb=0 ? 0 : R[rb])</span></div><div class="what">כמו ב-ld הרגילה: <span class="chip c-out">BA<sub>out</sub></span> מוציא את R[rb], או 0 אם rb = 0 (זו ההגדרה של disp ב-SRC <span class="fsy">📄 עמ' 10</span>).</div></div>
-<div class="step"><div class="sh"><span class="tn">T<sub>3</sub></span><span class="rtn">MA ← A + c2</span></div><div class="what">c2 יוצא מה-IR לבאס (<span class="chip c-out">C2<sub>out</sub></span>), ה-ALU מחבר, ו<b>השינוי ③</b> מכניס את התוצאה ישר ל-MA (<span class="chip c-in">MA<sub>alu</sub></span>). זה הצעד שנחסך: אין יותר C ← … ואחריו MA ← C.</div></div>
+<div class="step"><div class="sh"><span class="tn">T<sub>3</sub></span><span class="rtn">MA ← A + c2</span></div><div class="what">c2 יוצא מה-IR לבאס (<span class="chip c-out">C2<sub>out</sub></span>), ה-ALU מחבר, ו<b>השינוי ③</b> מכניס את התוצאה ישר ל-MA (<span class="chip c-in">MA<sub>alu</sub></span>). זה הצעד שנחסך: אין יותר <span class="m">C ← A + c2</span> ואחריו <span class="m">MA ← C</span>.</div></div>
 <div class="step"><div class="sh"><span class="tn">T<sub>4</sub></span><span class="rtn">MD ← M[MA]</span></div><div class="what">MA נטען ב-T<sub>3</sub>, ולכן הקריאה מותרת עכשיו.</div></div>
 <div class="step"><div class="sh"><span class="tn">T<sub>5</sub></span><span class="rtn">R[ra] ← MD</span></div><div class="what">כתיבה לאוגר היעד וסיום.</div></div>
 <div class="ans"><b class="t">תשובה 2ב</b>ה-execute של ld נמשך <b>4 מחזורים</b> (T<sub>2</sub>–T<sub>5</sub>), לעומת 5 במעבד המקורי. עם Fetch: 2 + 4 = <b>6</b>.</div>
@@ -367,13 +368,13 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <tr><td>T<sub>4</sub></td><td class="mono">MD ← R[ra]</td><td><span class="chip c-sel">Gr<sub>a</sub></span> <span class="chip c-out">R<sub>out</sub></span> <span class="chip c-in">MD<sub>bus</sub></span></td></tr>
 <tr><td>T<sub>5</sub></td><td class="mono">M[MA] ← MD</td><td><span class="chip c-mem">Write</span> <span class="chip c-mem">Wait</span> <span class="chip c-ctl">End</span></td></tr>
 </table>
-<p><b>נימוק:</b> ③ חוסך את MA ← C (כמו ב-ld). למה לא לטעון את MD במקביל ל-T<sub>3</sub>? כי ב-T<sub>3</sub> הבאס תפוס ב-c2, וב-T<sub>2</sub> ב-R[rb], ו-R[ra] צריך את הבאס כדי להגיע ל-MD. לכן MD נטען ב-T<sub>4</sub> והכתיבה ב-T<sub>5</sub>. (אפשר גם להחליף סדר: MD ← R[ra] ראשון. יוצא אותו מספר.)</p>
+<p><b>נימוק:</b> ③ חוסך את <span class="m">MA ← C</span>(כמו ב-ld). למה לא לטעון את MD במקביל ל-T<sub>3</sub>? כי ב-T<sub>3</sub> הבאס תפוס ב-c2, וב-T<sub>2</sub> ב-R[rb], ו-R[ra] צריך את הבאס כדי להגיע ל-MD. לכן MD נטען ב-T<sub>4</sub> והכתיבה ב-T<sub>5</sub>. (אפשר גם להחליף סדר: <span class="m">MD ← R[ra]</span> ראשון. יוצא אותו מספר.)</p>
 
 <p><b>br rb, rc</b> – 2 מחזורי execute (ללא שינוי) <span class="fsy">📄 עמ' 13 (OPC 8)</span>:</p>
 <table>
 <tr><th>צעד</th><th>RTN</th><th>קווי בקרה</th></tr>
 <tr><td>T<sub>2</sub></td><td class="mono">CON ← cond(R[rc])</td><td><span class="chip c-sel">Gr<sub>c</sub></span> <span class="chip c-out">R<sub>out</sub></span> <span class="chip c-in">CON<sub>in</sub></span></td></tr>
-<tr><td>T<sub>3</sub></td><td class="mono">CON → (PC ← R[rb])</td><td><span class="chip c-sel">Gr<sub>b</sub></span> <span class="chip c-out">R<sub>out</sub></span> CON → <span class="chip c-in">PC<sub>in</sub></span> <span class="chip c-ctl">End</span></td></tr>
+<tr><td>T<sub>3</sub></td><td class="mono">CON → (PC ← R[rb])</td><td dir="ltr"><span class="chip c-sel">Gr<sub>b</sub></span> <span class="chip c-out">R<sub>out</sub></span> CON → <span class="chip c-in">PC<sub>in</sub></span> <span class="chip c-ctl">End</span></td></tr>
 </table>
 <p><b>נימוק:</b> br לא משתמשת ב-ALU, ב-MA או בזיכרון. כל צעד שלה מעביר ערך אחר על הבאס (R[rc] לבדיקת התנאי, R[rb] ל-PC), ולכן אף שינוי לא מקצר אותה.</p>
 <div class="ans"><b class="t">תשובה 2ג</b>execute: <b>add = 3</b> (כמו קודם), <b>st = 4</b> (במקום 5, בזכות MA<sub>alu</sub>), <b>br = 2</b> (כמו קודם).</div>
@@ -421,6 +422,48 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <b>בכל הארכיטקטורות:</b> גישה לזיכרון נמשכת מחזור אחד, ומותרת רק אחרי ש-MA (ובכתיבה גם MD) נטענו במחזור קודם. אוגרי קובץ האוגרים, MD ו-C (Master-Slave) יכולים להיקרא ולהיכתב באותו מחזור, אבל A לא.<br>
 א. RTN וקווי בקרה ב-1-Bus, מחזורים כולל Fetch. ב. אותו דבר ב-2-Bus וב-3-Bus. ג. τ<sub>2-Bus</sub> = 1.2τ<sub>1-Bus</sub>, τ<sub>3-Bus</sub> = 1.5τ<sub>1-Bus</sub>: Speedup ב-2-Bus וב-3-Bus ביחס ל-1-Bus. ד. ב-1-Bus בלי הפקודה: <span class="mono">ld r30, c2(rb) ; add r30, r30, ra ; st r30, c2(rb)</span>. כמה מחזורים? Speedup של addm ביחס אליהן?</div>
 
+<h3>3.0 מה הפקודה אומרת? פירוק סימן אחר סימן</h3>
+<div class="box warn"><b class="t">איך קוראים RTN (חשוב לפני הכול)</b>
+כל ביטוי RTN נכתב ונקרא <b>משמאל לימין</b>, כמו באנגלית, גם כשהוא באמצע משפט בעברית. במסמך כל ביטוי כזה מוצג עכשיו בתוך מסגרת אפורה-כחלחלה, כדי שהכיוון לא יתהפך.<br>
+<span class="m">X ← Y</span> פירושו: <b>מחשבים את הצד הימני Y, וכותבים את התוצאה לתוך X שבצד השמאלי</b>. החץ תמיד מצביע אל היעד. אפשר לקרוא אותו בקול "X מקבל את Y". <span class="fsy">📄 דף נוסחאות עמ' 10 (סימון ←)</span></div>
+<p style="break-after:avoid">הפקודה בשאלה, כפי שנכתבה במטלה:</p>
+<div class="eq">addm ra, c2(rb)  :  M[disp] ← M[disp] + R[ra]</div>
+<table>
+<tr><th>הסימן</th><th>מה הוא אומר</th><th>שימי לב</th></tr>
+<tr><td><span class="m">addm</span></td><td class="l">שם הפקודה (opcode). "add to memory", חיבור לתוך הזיכרון.</td><td class="l">פקודה חדשה, לא קיימת בדף הנוסחאות. צריך לבחור לה opcode פנוי (דף הנוסחאות עמ' 9).</td></tr>
+<tr><td><span class="m">ra</span></td><td class="l">שדה בפקודה (5 סיביות) שמכיל <b>מספר</b> של אוגר, 0 עד 31.</td><td class="l">ra הוא רק מספר, "איזה אוגר". זה לא הערך שבתוכו.</td></tr>
+<tr><td><span class="m">R[ra]</span></td><td class="l">ה<b>תוכן</b> של האוגר שמספרו ra. R הוא קובץ האוגרים, והסוגריים המרובעים אומרים "התא שמספרו...".</td><td class="l">למשל אם ra=3 ובאוגר r3 יש 7, אז R[ra]=7.</td></tr>
+<tr><td><span class="m">rb</span></td><td class="l">שדה נוסף (5 סיביות): מספר האוגר שמשמש <b>בסיס</b> לכתובת.</td><td class="l">כמו ב-ld/st: הכתובת היא בסיס + הזזה.</td></tr>
+<tr><td><span class="m">c2</span></td><td class="l">קבוע של 17 סיביות שכתוב בתוך הפקודה עצמה (ההזזה, displacement).</td><td class="l">עובר הרחבת סימן ל-32 סיביות, כך שהוא יכול להיות שלילי. <span class="fsy">📄 עמ' 8</span></td></tr>
+<tr><td><span class="m">c2(rb)</span></td><td class="l">הכתיב של האסמבלי לכתובת "c2 ועוד תוכן rb". למשל <span class="m">8(r5)</span> = 8 + R[5].</td><td class="l">הסוגריים העגולים כאן הם <b>לא</b> כפל. זה כתיב של "בסיס + הזזה".</td></tr>
+<tr><td><span class="m">disp</span></td><td class="l">שם לכתובת האפקטיבית שמחושבת מ-c2 ו-rb. מוגדר בנפרד:</td><td class="l"><span class="fsy">📄 עמ' 10–11, "Effective Address Calculations"</span></td></tr>
+<tr><td><span class="m">:=</span></td><td class="l">"מוגדר להיות". זו <b>הגדרה</b> של שם, לא פעולה שקורית בחומרה.</td><td class="l">שונה מ-←, שהוא כתיבה בפועל לאוגר או לזיכרון.</td></tr>
+<tr><td><span class="m">(rb=0) → c2 : R[rb] + c2</span></td><td class="l">תנאי: <b>אם</b> rb=0 <b>אז</b> disp = c2, <b>אחרת</b> disp = R[rb] + c2.</td><td class="l">כאן ה-→ הוא "אם... אז", <b>לא</b> כתיבה, וה-":" הוא "אחרת". כלומר r0 בתור בסיס פירושו "אין בסיס", ולא התוכן של r0.</td></tr>
+<tr><td><span class="m">M[disp]</span></td><td class="l">התא בזיכרון שכתובתו disp (מילה של 32 סיביות).</td><td class="l">M = הזיכרון. בדיוק כמו <span class="m">R[…]</span> לאוגרים, רק לזיכרון.</td></tr>
+<tr><td><span class="m">M[disp] + R[ra]</span></td><td class="l">הצד הימני: קוראים את התא מהזיכרון ומחברים לו את תוכן האוגר ra.</td><td class="l">זה מה שמחושב <b>קודם</b>.</td></tr>
+<tr><td><span class="m">M[disp] ← ...</span></td><td class="l">הצד השמאלי: התוצאה נכתבת <b>חזרה לאותו תא</b> בזיכרון.</td><td class="l">היעד הוא הזיכרון, לא אוגר. R[ra] לא משתנה.</td></tr>
+</table>
+<div class="fig"><svg viewBox="0 0 700 170" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="14" direction="ltr">
+<defs><marker id="a9" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#1d2433"/></marker></defs>
+<g text-anchor="middle">
+<rect x="20" y="20" width="150" height="50" rx="8" fill="#e7f5ff" stroke="#1c7ed6"/><text x="95" y="42">R[rb] = 100</text><text x="95" y="60" font-size="12">תוכן אוגר הבסיס r5</text>
+<rect x="20" y="95" width="150" height="50" rx="8" fill="#e7f5ff" stroke="#1c7ed6"/><text x="95" y="117">c2 = 8</text><text x="95" y="135" font-size="12">קבוע מתוך הפקודה</text>
+<rect x="230" y="55" width="130" height="56" rx="8" fill="#fff9db" stroke="#f08c00"/><text x="295" y="78">disp = 108</text><text x="295" y="97" font-size="12">100 + 8</text>
+<rect x="420" y="20" width="120" height="50" rx="8" fill="#f3f0ff" stroke="#7048e8"/><text x="480" y="42">M[108] = 20</text><text x="480" y="60" font-size="12">לפני</text>
+<rect x="420" y="95" width="120" height="50" rx="8" fill="#e7f5ff" stroke="#1c7ed6"/><text x="480" y="117">R[ra] = 7</text><text x="480" y="135" font-size="12">r3, לא משתנה</text>
+<rect x="590" y="55" width="100" height="56" rx="8" fill="#ebfbee" stroke="#2b8a3e"/><text x="640" y="78">M[108] = 27</text><text x="640" y="97" font-size="12">אחרי</text></g>
+<line x1="170" y1="45" x2="228" y2="75" stroke="#1d2433" marker-end="url(#a9)"/><line x1="170" y1="120" x2="228" y2="92" stroke="#1d2433" marker-end="url(#a9)"/>
+<line x1="360" y1="75" x2="418" y2="48" stroke="#1d2433" marker-end="url(#a9)"/>
+<line x1="540" y1="45" x2="588" y2="75" stroke="#1d2433" marker-end="url(#a9)"/><line x1="540" y1="120" x2="588" y2="92" stroke="#1d2433" marker-end="url(#a9)"/>
+</svg><div class="cap">איור 5א (השלמה שלי, מספרים לדוגמה): <span class="m">addm r3, 8(r5)</span> כאשר R[5]=100, R[3]=7, M[108]=20. הכתובת היא 108, והתא מקבל 20+7=27.</div></div>
+<div class="box mine"><b class="t">עוד שתי דוגמאות קטנות</b>
+<span class="m">addm r3, 200(r0)</span>: rb=0, ולכן disp = 200 (לא R[0]+200). התא M[200] גדל ב-R[3].<br>
+<span class="m">addm r3, -4(r5)</span> עם R[5]=100: disp = 96, ו-M[96] גדל ב-R[3]. (c2 שלילי בזכות הרחבת הסימן.)</div>
+<div class="box def"><b class="t">שני סימנים שמופיעים בפתרון: ":" ו-";"</b>
+ב-RTN הקונקרטי (שלב אחרי שלב): <span class="m">MD ← M[MA] : A ← R[ra]</span> עם <b>נקודתיים</b> = שתי הפעולות קורות <b>באותו מחזור שעון</b>, במקביל.<br>
+<span class="m">A ← R[rb] ; C ← A + R[rc]</span> עם <b>נקודה-פסיק</b> = קודם הראשונה ורק אחריה השנייה (מחזורים נפרדים). <span class="fsy">📄 עמ' 10</span></div>
+<div class="box intu"><b class="t">במילים פשוטות</b>addm לוקחת מספר מאוגר ra ו"מוסיפה" אותו ישירות לתא בזיכרון, בלי לטעון את התא לאוגר קודם. בלי הפקודה הזו צריך שלוש פקודות: ld (להביא את התא לאוגר), add (לחבר), st (להחזיר לזיכרון). זה בדיוק סעיף ד'.</div>
+
 <h3>3.1 סיכום החומר: מה קריטי לשאלה הזו</h3>
 <div class="box def"><b class="t">Read-Modify-Write</b>addm היא פקודה שקוראת מהזיכרון, משנה, וכותבת חזרה <b>לאותה כתובת</b>. שלושה שלבים: (1) חישוב הכתובת disp ל-MA, (2) קריאה ל-MD, (3) חישוב MD + R[ra] והחזרה ל-MD ואז כתיבה. הכתובת נשארת ב-MA לאורך כל הפקודה, ולכן מחשבים אותה פעם אחת. <span class="fsy">📄 ההגדרה של disp: עמ' 10 ("Effective Address Calculations")</span>.</div>
 <div class="fig"><svg viewBox="0 0 700 120" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="14">
@@ -444,20 +487,20 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 </table>
 <details class="arch"><summary>🧭 ארכיטקטורות 2-Bus ו-3-Bus – מתוך חומר העזר לבחינה, עמ' 7</summary><div class="trio"><div><img data-arch="bus1" alt="1-Bus">1-Bus</div><div><img data-arch="bus2" alt="2-Bus">2-Bus: A bus = "In", B bus = "Out"</div><div><img data-arch="bus3" alt="3-Bus">3-Bus: A, B מוציאים, C כותב</div></div></details>
 <p><b>סימוני קווי בקרה</b> (כמו בדף הנוסחאות עמ' 12): ב-2-Bus <span class="chip c-sel">Gr<sub>x</sub></span> בוחר אוגר להוצאה ל-B, <span class="chip c-sel">Sr<sub>x</sub></span> בוחר אוגר לכתיבה מ-A. ב-3-Bus <span class="chip c-sel">G<sup>A</sup>r<sub>x</sub></span>+<span class="chip c-out">R<sup>A</sup><sub>out</sub></span> מוציא ל-A-Bus, <span class="chip c-sel">G<sup>B</sup>r<sub>x</sub></span>+<span class="chip c-out">R<sup>B</sup><sub>out</sub></span> ל-B-Bus, <span class="chip c-out">BA<sup>A</sup><sub>out</sub></span> מוציא בסיס (או 0) ל-A-Bus.</p>
-<div class="box intu"><b class="t">הטריק החשוב בשאלה הזו: לנצל את מחזור הקריאה</b>בזמן ש-MD ← M[MA], הזיכרון עובד <b>והבאסים פנויים</b>. זה בדיוק מה שה-Fetch עושה ב-T<sub>1</sub> (מעדכן את PC בזמן הקריאה). ב-addm מנצלים את זה כדי לטעון את R[ra] לאוגר A, כך שהוא מחכה מוכן לחיבור.</div>
+<div class="box intu"><b class="t">הטריק החשוב בשאלה הזו: לנצל את מחזור הקריאה</b>בזמן ש-<span class="m">MD ← M[MA]</span>, הזיכרון עובד <b>והבאסים פנויים</b>. זה בדיוק מה שה-Fetch עושה ב-T<sub>1</sub> (מעדכן את PC בזמן הקריאה). ב-addm מנצלים את זה כדי לטעון את R[ra] לאוגר A, כך שהוא מחכה מוכן לחיבור.</div>
 
 <h3>3.2 רמזים וטיפים</h3>
 <ul>
 <li>התחילי מה-ld של דף הנוסחאות (עמ' 12) ומה-st באותו עמוד: addm היא "ld + add + st" כשהכתובת מחושבת פעם אחת.</li>
 <li>ב-1-Bus: איפה מחכה R[ra] כשמחברים אותו ל-MD? (רק לאוגר A יש "מקום המתנה" בכניסת ה-ALU.) מתי אוגר A מתפנה מתפקיד הבסיס?</li>
-<li>ב-2-Bus: MD יוצא ל-B ונכתב מ-A, ומותר לקרוא ולכתוב אותו באותו מחזור. כמה מחזורים לוקח MD ← A + MD?</li>
+<li>ב-2-Bus: MD יוצא ל-B ונכתב מ-A, ומותר לקרוא ולכתוב אותו באותו מחזור. כמה מחזורים לוקח <span class="m">MD ← A + MD?</span></li>
 <li>ב-3-Bus: לא להעתיק את ה-ld מהדף! שם הקריאה מהזיכרון באותו מחזור שבו טוענים את MA, ובמטלה זה אסור.</li>
 <li>סעיף ד: את המספרים של ld, add ו-st ב-1-Bus אפשר לקחת מהטבלה בעמ' 16.</li>
 </ul>
 
 <h3>3.3 פתרון מלא</h3>
 <h4>סעיף א: 1-Bus</h4>
-<div class="remb"><b class="t"></b>1-Bus: ערך אחד על הבאס · ALU: C ← A op Bus · A לא Master-Slave, C כן · זיכרון רק במחזור שאחרי טעינת MA (וב-Write גם MD).</div>
+<div class="remb"><b class="t"></b>1-Bus: ערך אחד על הבאס · <span class="m">ALU: C ← A op Bus · A</span> לא Master-Slave, C כן · זיכרון רק במחזור שאחרי טעינת MA (וב-Write גם MD).</div>
 <table>
 <tr><th>צעד</th><th>RTN קונקרטי</th><th>קווי בקרה</th></tr>
 <tr><td>T<sub>0</sub>–T<sub>2</sub></td><td>Fetch</td><td>Fetch</td></tr>
@@ -474,11 +517,11 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <div class="step"><div class="sh"><span class="tn">T<sub>7</sub></span><span class="rtn">C ← A + MD</span></div><div class="what">MD יוצא לבאס (כניסה B), ב-A מחכה R[ra], ה-ALU מחבר ל-C.</div></div>
 <div class="step"><div class="sh"><span class="tn">T<sub>8</sub></span><span class="rtn">MD ← C</span></div><div class="what">התוצאה חוזרת ל-MD דרך הבאס (<span class="chip c-in">MD<sub>bus</sub></span>). אי אפשר לכתוב ל-MD כבר ב-T<sub>7</sub> כי ה-ALU כותב רק ל-C, והבאס תפוס ב-MD<sub>out</sub>.</div></div>
 <div class="step"><div class="sh"><span class="tn">T<sub>9</sub></span><span class="rtn">M[MA] ← MD</span></div><div class="what">MA נטען מזמן, MD נטען ב-T<sub>8</sub>, ולכן עכשיו מותר לכתוב <span class="rem">Write רק אחרי ש-MA ו-MD נטענו במחזור קודם</span>.</div></div>
-<div class="box mine"><b class="t">בלי הטריק של T<sub>6</sub></b>אם לא טוענים את R[ra] בזמן הקריאה, צריך מחזור נוסף A ← R[ra] אחרי הקריאה, וסה"כ 11 מחזורים. החיסכון: מחזור אחד.</div>
+<div class="box mine"><b class="t">בלי הטריק של T<sub>6</sub></b>אם לא טוענים את R[ra] בזמן הקריאה, צריך מחזור נוסף <span class="m">A ← R[ra]</span> אחרי הקריאה, וסה"כ 11 מחזורים. החיסכון: מחזור אחד.</div>
 <div class="ans"><b class="t">תשובה 3א</b>1-Bus: 3 (Fetch) + 7 (T<sub>3</sub>–T<sub>9</sub>) = <b>10 מחזורים</b>.</div>
 
 <h4>סעיף ב (חלק 1): 2-Bus</h4>
-<div class="remb"><b class="t"></b>2-Bus: אוגרים ו-MD יוצאים ל-B · כותבים (אוגרים, A, MA, MD) רק מה-A-Bus · מעבר B→A בלי חישוב = C=B · אין אוגר C.</div>
+<div class="remb"><b class="t"></b>2-Bus: אוגרים ו-MD יוצאים ל-B · כותבים (אוגרים, A, MA, MD) רק מה-A-Bus · מעבר <span class="m">B→A</span> בלי חישוב = C=B · אין אוגר C.</div>
 <table>
 <tr><th>צעד</th><th>RTN קונקרטי</th><th>קווי בקרה</th></tr>
 <tr><td>T<sub>0</sub>–T<sub>2</sub></td><td>Fetch</td><td>Fetch</td></tr>
@@ -490,13 +533,13 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 </table>
 <div class="step"><div class="sh"><span class="tn">T<sub>3</sub></span><span class="rtn">A ← base</span></div><div class="what">הבסיס יוצא ל-B-Bus, אבל אוגר A נטען רק מה-A-Bus, ולכן ה-ALU מעביר אותו עם <span class="chip c-op">C=B</span>. (כמו ld ב-2-Bus בדף הנוסחאות עמ' 12.)</div></div>
 <div class="step"><div class="sh"><span class="tn">T<sub>4</sub></span><span class="rtn">MA ← A + c2</span></div><div class="what">c2 ב-B, התוצאה יוצאת ישר ל-A-Bus ונכנסת ל-MA. כאן אין צורך ב-C, ולכן חיסכון של מחזור לעומת 1-Bus.</div></div>
-<div class="step"><div class="sh"><span class="tn">T<sub>5</sub></span><span class="rtn">MD ← M[MA] : A ← R[ra]</span></div><div class="what">קריאה מהזיכרון, ובמקביל, כי שני הבאסים וה-ALU פנויים, R[ra] עובר B → C=B → A-Bus → אוגר A.</div></div>
+<div class="step"><div class="sh"><span class="tn">T<sub>5</sub></span><span class="rtn">MD ← M[MA] : A ← R[ra]</span></div><div class="what">קריאה מהזיכרון, ובמקביל, כי שני הבאסים וה-ALU פנויים, R[ra] עובר במסלול <span class="m">B-Bus → ALU (C=B) → A-Bus → A</span>, כלומר מגיע לאוגר A.</div></div>
 <div class="step"><div class="sh"><span class="tn">T<sub>6</sub></span><span class="rtn">MD ← A + MD</span></div><div class="what">MD יוצא ל-B (כניסה B של ה-ALU), A מחזיק את R[ra], הסכום יוצא ל-A-Bus ונכתב חזרה ל-MD. MD נקרא ונכתב באותו מחזור, וזה מותר לפי הנתון.</div></div>
 <div class="step"><div class="sh"><span class="tn">T<sub>7</sub></span><span class="rtn">M[MA] ← MD</span></div><div class="what">כתיבה (MD נטען ב-T<sub>6</sub>).</div></div>
 <div class="ans"><b class="t">תשובה 3ב, 2-Bus</b>3 (Fetch) + 5 (T<sub>3</sub>–T<sub>7</sub>) = <b>8 מחזורים</b>.</div>
 
 <h4>סעיף ב (חלק 2): 3-Bus</h4>
-<div class="remb"><b class="t"></b>3-Bus: A-Bus ← אוגר או BA<sub>out</sub> · B-Bus ← אוגר, C2<sub>out</sub> או MD<sub>out</sub> · C-Bus ← ALU, נכתב לאוגר, MA או MD · אין אוגרי עזר · Fetch = T<sub>0</sub>–T<sub>1</sub>.</div>
+<div class="remb"><b class="t"></b>3-Bus: ל-A-Bus יוצא אוגר או BA<sub>out</sub> · ל-B-Bus יוצא אוגר, C2<sub>out</sub> או MD<sub>out</sub> · תוצאת ה-ALU יוצאת ל-C-Bus ונכתבת לאוגר, ל-MA או ל-MD · אין אוגרי עזר · Fetch = T<sub>0</sub>–T<sub>1</sub>.</div>
 <table>
 <tr><th>צעד</th><th>RTN קונקרטי</th><th>קווי בקרה</th></tr>
 <tr><td>T<sub>0</sub>–T<sub>1</sub></td><td>Fetch</td><td>Fetch</td></tr>
@@ -527,7 +570,7 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <div class="eq">Speedup<sub>2</sub> = (10 − 9.6) / 9.6 · 100 = 0.4 / 9.6 · 100 ≈ 4.17%</div>
 <p><b>שלב 3: 3-Bus מול 1-Bus</b>:</p>
 <div class="eq">Speedup<sub>3</sub> = (10 − 9) / 9 · 100 = 1/9 · 100 ≈ 11.11%</div>
-<div class="box intu"><b class="t">אינטואיציה</b>2-Bus חוסך 20% מהמחזורים (10 → 8) אבל משלם 20% על כל מחזור, ולכן כמעט לא מרוויח. 3-Bus חוסך 40% מהמחזורים (10 → 6) ומשלם 50%, ומרוויח מעט יותר. ה-Speedup תלוי ביחס בין "כמה מחזורים חסכתי" לבין "כמה התארך כל מחזור".</div>
+<div class="box intu"><b class="t">אינטואיציה</b>2-Bus חוסך 20% מהמחזורים <span class="m">(10 → 8)</span> אבל משלם 20% על כל מחזור, ולכן כמעט לא מרוויח. 3-Bus חוסך 40% מהמחזורים <span class="m">(10 → 6)</span> ומשלם 50%, ומרוויח מעט יותר. ה-Speedup תלוי ביחס בין "כמה מחזורים חסכתי" לבין "כמה התארך כל מחזור".</div>
 <div class="ans"><b class="t">תשובה 3ג</b>2-Bus: <b>≈4.17%</b>. 3-Bus: <b>≈11.11%</b>.</div>
 
 <h4>סעיף ד: שלוש פקודות במקום addm (1-Bus)</h4>
@@ -541,7 +584,7 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 </table>
 <p><b>שלב 2: Speedup</b> (אותו מעבד, τ מצטמצם):</p>
 <div class="eq">Speedup = (22 − 10) / 10 · 100 = 12/10 · 100 = 120%</div>
-<div class="box mine"><b class="t">מאיפה ה-12 מחזורים?</b>שני Fetch שלמים (6). חישוב כתובת פעם אחת במקום פעמיים (st חוזרת על A←base; C←A+c2; MA←C, עוד 3). ובמקום add מלאה, R[ra] נטען לאוגר A בזמן הקריאה (עוד 3). 6 + 3 + 3 = 12. ובונוס: r30 לא נדרס.</div>
+<div class="box mine"><b class="t">מאיפה ה-12 מחזורים?</b>שני Fetch שלמים (6). חישוב כתובת פעם אחת במקום פעמיים (st חוזרת על <span class="m">A←base; C←A+c2; MA←C</span>, עוד 3). ובמקום add מלאה, R[ra] נטען לאוגר A בזמן הקריאה (עוד 3). 6 + 3 + 3 = 12. ובונוס: r30 לא נדרס.</div>
 <div class="ans"><b class="t">תשובה 3ד</b>שלוש הפקודות: <b>22 מחזורים</b>. addm: 10. Speedup = <b>120%</b>.</div>
 
 <!-- ============================================================ -->
@@ -567,20 +610,20 @@ PC מחזיק את כתובת הפקודה <b>הבאה</b>. ב-SRC הוא מתק
 <div class="box warn"><b class="t">הנקודה הקריטית: מה עוד תלוי ב-PC?</b>
 פקודות יחסיות ל-PC משתמשות ב-PC <b>אחרי</b> ההתקדמות:
 <ul style="margin:4px 0">
-<li><b>lar ra, c1</b>: R[ra] ← PC + c1 <span class="fsy">📄 עמ' 9, 11 (rel := PC + c1)</span></li>
+<li><b>lar ra, c1</b>: <span class="m">R[ra] ← PC + c1</span> <span class="fsy">📄 עמ' 9, 11 (rel := PC + c1)</span></li>
 <li>ldr / str / brl גם הן משתמשות ב-PC המעודכן.</li>
 </ul>
 לכן אם INC4 מוסיף 8, גם הכתובות היחסיות זזות ב-4.</div>
 <p><b>הפקודות בתוכנית</b> <span class="fsy">📄 RTN: עמ' 9, 11</span>:</p>
 <table>
 <tr><th>פקודה</th><th>מה עושה</th></tr>
-<tr><td class="mono">la ra, c2</td><td class="l">R[ra] ← c2 (כי rb = 0, כלומר טוען קבוע)</td></tr>
-<tr><td class="mono">lar ra, c1</td><td class="l">R[ra] ← PC + c1 (PC = כבר אחרי ההתקדמות)</td></tr>
-<tr><td class="mono">addi ra, rb, c2</td><td class="l">R[ra] ← R[rb] + c2</td></tr>
-<tr><td class="mono">br rb</td><td class="l">PC ← R[rb] (תמיד, c3 = 1)</td></tr>
-<tr><td class="mono">add / sub ra, rb, rc</td><td class="l">R[ra] ← R[rb] ± R[rc] (sub: rb פחות rc!)</td></tr>
-<tr><td class="mono">st ra, c2</td><td class="l">M[c2] ← R[ra]</td></tr>
-<tr><td class="mono">stop</td><td class="l">Run ← 0</td></tr>
+<tr><td class="mono">la ra, c2</td><td class="l"><span class="m">R[ra] ← c2</span>(כי rb = 0, כלומר טוען קבוע)</td></tr>
+<tr><td class="mono">lar ra, c1</td><td class="l"><span class="m">R[ra] ← PC + c1</span>(PC = כבר אחרי ההתקדמות)</td></tr>
+<tr><td class="mono">addi ra, rb, c2</td><td class="l"><span class="m">R[ra] ← R[rb] + c2</span></td></tr>
+<tr><td class="mono">br rb</td><td class="l"><span class="m">PC ← R[rb]</span>(תמיד, c3 = 1)</td></tr>
+<tr><td class="mono">add / sub ra, rb, rc</td><td class="l"><span class="m">R[ra] ← R[rb]</span> ± R[rc] (sub: rb פחות rc!)</td></tr>
+<tr><td class="mono">st ra, c2</td><td class="l"><span class="m">M[c2] ← R[ra]</span></td></tr>
+<tr><td class="mono">stop</td><td class="l"><span class="m">Run ← 0</span></td></tr>
 </table>
 <div class="box intu"><b class="t">אינטואיציה: הקורא שמדלג על כל שורה שנייה</b>תחשבי על מישהי שקוראת רשימה, ובכל פעם מזיזה את האצבע שתי שורות במקום שורה אחת. היא תקרא את שורות 0, 2, 4, … (כתובות 0, 8, 16, …). קפיצה (br) מעבירה את האצבע למקום מדויק, ומשם היא שוב מדלגת על כל שורה שנייה.</div>
 
@@ -601,8 +644,8 @@ PC מחזיק את כתובת הפקודה <b>הבאה</b>. ב-SRC הוא מתק
 <tr><td>T<sub>1</sub></td><td class="mono">MD ← M[MA] : PC ← C</td><td><span class="chip c-mem">Read</span> <span class="chip c-mem">Wait</span> <span class="chip c-out">C<sub>out</sub></span> <span class="chip c-in">PC<sub>in</sub></span></td></tr>
 <tr><td>T<sub>2</sub></td><td class="mono">IR ← MD</td><td><span class="chip c-out">MD<sub>out</sub></span> <span class="chip c-in">IR<sub>in</sub></span></td></tr>
 </table>
-<p><b>הסבר:</b> אותם קווי בקרה בדיוק כמו במעבד התקין (דף הנוסחאות עמ' 12). ההבדל היחיד הוא ב-T<sub>0</sub>: ה-ALU, כשמופעל INC4, מחשב B + 8, ולכן C ← PC + 8, ובסוף T<sub>1</sub> PC ← PC + 8.</p>
-<div class="ans"><b class="t">תשובה 4א</b>T<sub>0</sub>: MA ← PC : C ← PC + 8 · T<sub>1</sub>: MD ← M[MA] : PC ← C · T<sub>2</sub>: IR ← MD.</div>
+<p><b>הסבר:</b> אותם קווי בקרה בדיוק כמו במעבד התקין (דף הנוסחאות עמ' 12). ההבדל היחיד הוא ב-T<sub>0</sub>: ה-ALU, כשמופעל INC4, מחשב B + 8, ולכן <span class="m">C ← PC + 8</span>, ובסוף <span class="m">T<sub>1</sub> PC ← PC + 8</span>.</p>
+<div class="ans"><b class="t">תשובה 4א</b><span class="m">T<sub>0</sub>: MA ← PC : C ← PC + 8 · T<sub>1</sub>: MD ← M[MA] : PC ← C · T<sub>2</sub>: IR ← MD</span>.</div>
 
 <h4>סעיף ב: הרצת התוכנית</h4>
 <p><b>מעבד תקין</b> (PC מתקדם ב-4):</p>
@@ -612,7 +655,7 @@ PC מחזיק את כתובת הפקודה <b>הבאה</b>. ב-SRC הוא מתק
 <tr><td>4</td><td class="mono">la r2, 10</td><td>8</td><td class="l">r2 = 10</td></tr>
 <tr><td>8</td><td class="mono">lar r3, 8</td><td>12</td><td class="l">r3 = PC + 8 = 12 + 8 = <b>20</b></td></tr>
 <tr><td>12</td><td class="mono">addi r1, r1, 1</td><td>16</td><td class="l">r1 = 3 + 1 = 4</td></tr>
-<tr><td>16</td><td class="mono">br r3</td><td>20</td><td class="l">PC ← r3 = 20</td></tr>
+<tr><td>16</td><td class="mono">br r3</td><td>20</td><td class="l"><span class="m">PC ← r3 = 20</span></td></tr>
 <tr><td>20</td><td class="mono">add r4, r1, r2</td><td>24</td><td class="l">r4 = 4 + 10 = 14</td></tr>
 <tr><td>24</td><td class="mono">sub r5, r2, r1</td><td>28</td><td class="l">r5 = 10 − 4 = 6</td></tr>
 <tr><td>28</td><td class="mono">st r4, 100</td><td>32</td><td class="l">M[100] = 14</td></tr>
@@ -624,7 +667,7 @@ PC מחזיק את כתובת הפקודה <b>הבאה</b>. ב-SRC הוא מתק
 <tr><th>כתובת</th><th>פקודה</th><th>PC אחרי Fetch</th><th>מה קורה</th></tr>
 <tr><td>0</td><td class="mono">la r1, 3</td><td>8</td><td class="l">r1 = 3 (הפקודה בכתובת 4 מדולגת)</td></tr>
 <tr><td>8</td><td class="mono">lar r3, 8</td><td>16</td><td class="l">r3 = PC + 8 = 16 + 8 = <b>24</b></td></tr>
-<tr><td>16</td><td class="mono">br r3</td><td>24</td><td class="l">PC ← r3 = 24</td></tr>
+<tr><td>16</td><td class="mono">br r3</td><td>24</td><td class="l"><span class="m">PC ← r3 = 24</span></td></tr>
 <tr><td>24</td><td class="mono">sub r5, r2, r1</td><td>32</td><td class="l">r5 = r2 − r1 = 0 − 3 = −3</td></tr>
 <tr><td>32</td><td class="mono">st r5, 104</td><td>40</td><td class="l">M[104] = −3</td></tr>
 <tr><td>40</td><td class="mono">stop</td><td>48</td><td class="l">עצירה</td></tr>
@@ -684,10 +727,10 @@ PC מחזיק את כתובת הפקודה <b>הבאה</b>. ב-SRC הוא מתק
 <table>
 <tr><th>סעיף</th><th>תשובה</th></tr>
 <tr><td>1א</td><td class="l">opcode 7 (00111), ra, rb, rc, השאר unused (פורמט של add)</td></tr>
-<tr><td>1ב</td><td class="l">A←R[rb]; C←A+R[rc]; MA←C; MD←M[MA]; R[ra]←MD · <b>8 מחזורים</b></td></tr>
+<tr><td>1ב</td><td class="l"><span class="m">A←R[rb]; C←A+R[rc]; MA←C; MD←M[MA]; R[ra]←MD</span> · <b>8 מחזורים</b></td></tr>
 <tr><td>1ג</td><td class="l">MA<sub>in</sub> = T<sub>0</sub> + T<sub>5</sub>·D<sub>7</sub></td></tr>
 <tr><td>1ד</td><td class="l">14 מחזורים לזוג · Speedup = <b>75%</b></td></tr>
-<tr><td>2א</td><td class="l">T<sub>0</sub>: PC<sub>out</sub>, MA<sub>in</sub>, PC<sub>inc</sub> · Fetch = <b>2</b> · T<sub>1</sub>: IR ← M[MA] : MD ← M[MA]</td></tr>
+<tr><td>2א</td><td class="l">T<sub>0</sub>: PC<sub>out</sub>, MA<sub>in</sub>, PC<sub>inc</sub> · Fetch = <b>2</b> · <span class="m">T<sub>1</sub>: IR ← M[MA] : MD ← M[MA]</span></td></tr>
 <tr><td>2ב</td><td class="l">ld execute = <b>4</b></td></tr>
 <tr><td>2ג</td><td class="l">add 3, st 4, br 2</td></tr>
 <tr><td>2ד</td><td class="l">8τ מול 6.6τ · <b>≈21.2%</b></td></tr>
@@ -696,7 +739,7 @@ PC מחזיק את כתובת הפקודה <b>הבאה</b>. ב-SRC הוא מתק
 <tr><td>3ב</td><td class="l">2-Bus: <b>8</b> · 3-Bus: <b>6</b></td></tr>
 <tr><td>3ג</td><td class="l">2-Bus <b>≈4.17%</b> · 3-Bus <b>≈11.11%</b></td></tr>
 <tr><td>3ד</td><td class="l">22 מחזורים · Speedup = <b>120%</b></td></tr>
-<tr><td>4א</td><td class="l">MA←PC : C←PC+8 ; MD←M[MA] : PC←C ; IR←MD</td></tr>
+<tr><td>4א</td><td class="l"><span class="m">MA←PC : C←PC+8 ; MD←M[MA] : PC←C ; IR←MD</span></td></tr>
 <tr><td>4ב</td><td class="l">תקין: r1..r5 = 4,10,20,14,6; M[100]=14, M[104]=6 · תקול: 3,0,24,0,−3; M[100]=0, M[104]=−3</td></tr>
 <tr><td>4ג</td><td class="l">lar משתמשת ב-PC שכבר קודם ב-8: 16 + 8 = 24</td></tr>
 <tr><td>4ד</td><td class="l">פקודות בכתובות כפולות של 8, עדכון יעדי קפיצה והיסטים יחסיים</td></tr>
