@@ -338,7 +338,7 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <div class="remb"><b class="t"></b>ld ישן ב-1-Bus (דף הנוסחאות עמ' 12)<span class="m">: T<sub>3</sub> A←(rb=0?0:R[rb]) · T<sub>4</sub> C←A+c2 · T<sub>5</sub> MA←C · T<sub>6</sub> MD←M[MA] · T<sub>7</sub> R[ra]←MD</span>. עכשיו ה-execute מתחיל ב-T<sub>2</sub>, כי ה-Fetch הוא T<sub>0</sub>–T<sub>1</sub>.</div>
 <table>
 <tr><th>צעד</th><th>RTN קונקרטי</th><th>קווי בקרה</th></tr>
-<tr><td>T<sub>2</sub></td><td class="mono">(rb=0) → (A ← 0) ; (rb≠0) → (A ← R[rb])</td><td><span class="chip c-sel">Gr<sub>b</sub></span> <span class="chip c-out">BA<sub>out</sub></span> <span class="chip c-in">A<sub>in</sub></span></td></tr>
+<tr><td>T<sub>2</sub></td><td class="mono">(rb=0) → (A ← 0) : (rb≠0) → (A ← R[rb])</td><td><span class="chip c-sel">Gr<sub>b</sub></span> <span class="chip c-out">BA<sub>out</sub></span> <span class="chip c-in">A<sub>in</sub></span></td></tr>
 <tr><td>T<sub>3</sub></td><td class="mono">MA ← A + c2{Sign Ext}</td><td><span class="chip c-out">C2<sub>out</sub></span> <span class="chip c-op">ADD</span> <span class="chip c-in">MA<sub>alu</sub></span></td></tr>
 <tr><td>T<sub>4</sub></td><td class="mono">MD ← M[MA]</td><td><span class="chip c-mem">Read</span> <span class="chip c-mem">Wait</span></td></tr>
 <tr><td>T<sub>5</sub></td><td class="mono">R[ra] ← MD</td><td><span class="chip c-out">MD<sub>out</sub></span> <span class="chip c-sel">Gr<sub>a</sub></span> <span class="chip c-in">R<sub>in</sub></span> <span class="chip c-ctl">End</span></td></tr>
@@ -363,7 +363,7 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <div class="remb"><b class="t"></b>כתיבה לזיכרון רק במחזור שאחרי שגם MA וגם MD נטענו.</div>
 <table>
 <tr><th>צעד</th><th>RTN</th><th>קווי בקרה</th></tr>
-<tr><td>T<sub>2</sub></td><td class="mono">(rb=0) → (A ← 0) ; (rb≠0) → (A ← R[rb])</td><td><span class="chip c-sel">Gr<sub>b</sub></span> <span class="chip c-out">BA<sub>out</sub></span> <span class="chip c-in">A<sub>in</sub></span></td></tr>
+<tr><td>T<sub>2</sub></td><td class="mono">(rb=0) → (A ← 0) : (rb≠0) → (A ← R[rb])</td><td><span class="chip c-sel">Gr<sub>b</sub></span> <span class="chip c-out">BA<sub>out</sub></span> <span class="chip c-in">A<sub>in</sub></span></td></tr>
 <tr><td>T<sub>3</sub></td><td class="mono">MA ← A + c2{Sign Ext}</td><td><span class="chip c-out">C2<sub>out</sub></span> <span class="chip c-op">ADD</span> <span class="chip c-in">MA<sub>alu</sub></span></td></tr>
 <tr><td>T<sub>4</sub></td><td class="mono">MD ← R[ra]</td><td><span class="chip c-sel">Gr<sub>a</sub></span> <span class="chip c-out">R<sub>out</sub></span> <span class="chip c-in">MD<sub>bus</sub></span></td></tr>
 <tr><td>T<sub>5</sub></td><td class="mono">M[MA] ← MD</td><td><span class="chip c-mem">Write</span> <span class="chip c-mem">Wait</span> <span class="chip c-ctl">End</span></td></tr>
@@ -461,7 +461,7 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <span class="m">addm r3, -4(r5)</span> עם R[5]=100: disp = 96, ו-M[96] גדל ב-R[3]. (c2 שלילי בזכות הרחבת הסימן.)</div>
 <div class="box def"><b class="t">שני סימנים שמופיעים בפתרון: ":" ו-";"</b>
 ב-RTN הקונקרטי (שלב אחרי שלב): <span class="m">MD ← M[MA] : A ← R[ra]</span> עם <b>נקודתיים</b> = שתי הפעולות קורות <b>באותו מחזור שעון</b>, במקביל.<br>
-<span class="m">A ← R[rb] ; C ← A + R[rc]</span> עם <b>נקודה-פסיק</b> = קודם הראשונה ורק אחריה השנייה (מחזורים נפרדים). <span class="fsy">📄 עמ' 10</span></div>
+<span class="m">A ← R[rb] ; C ← A + R[rc]</span> עם <b>נקודה-פסיק</b> = קודם הראשונה ורק אחריה השנייה (מחזורים נפרדים). בנוסף, "<b>:</b>" מפריד גם בין חלופות של תנאי, למשל <span class="m">(rb=0) → … : (rb≠0) → …</span>, כשרק אחת מהן מתבצעת. <span class="fsy">📄 עמ' 10</span></div>
 <div class="box intu"><b class="t">במילים פשוטות</b>addm לוקחת מספר מאוגר ra ו"מוסיפה" אותו ישירות לתא בזיכרון, בלי לטעון את התא לאוגר קודם. בלי הפקודה הזו צריך שלוש פקודות: ld (להביא את התא לאוגר), add (לחבר), st (להחזיר לזיכרון). זה בדיוק סעיף ד'.</div>
 
 <h3>3.1 סיכום החומר: מה קריטי לשאלה הזו</h3>
@@ -504,7 +504,7 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <table>
 <tr><th>צעד</th><th>RTN קונקרטי</th><th>קווי בקרה</th></tr>
 <tr><td>T<sub>0</sub>–T<sub>2</sub></td><td>Fetch</td><td>Fetch</td></tr>
-<tr><td>T<sub>3</sub></td><td class="mono">(rb=0) → (A ← 0) ; (rb≠0) → (A ← R[rb])</td><td><span class="chip c-sel">Gr<sub>b</sub></span> <span class="chip c-out">BA<sub>out</sub></span> <span class="chip c-in">A<sub>in</sub></span></td></tr>
+<tr><td>T<sub>3</sub></td><td class="mono">(rb=0) → (A ← 0) : (rb≠0) → (A ← R[rb])</td><td><span class="chip c-sel">Gr<sub>b</sub></span> <span class="chip c-out">BA<sub>out</sub></span> <span class="chip c-in">A<sub>in</sub></span></td></tr>
 <tr><td>T<sub>4</sub></td><td class="mono">C ← A + c2{Sign Ext}</td><td><span class="chip c-out">C2<sub>out</sub></span> <span class="chip c-op">ADD</span> <span class="chip c-in">C<sub>in</sub></span></td></tr>
 <tr><td>T<sub>5</sub></td><td class="mono">MA ← C</td><td><span class="chip c-out">C<sub>out</sub></span> <span class="chip c-in">MA<sub>in</sub></span></td></tr>
 <tr><td>T<sub>6</sub></td><td class="mono">MD ← M[MA] : A ← R[ra]</td><td><span class="chip c-mem">Read</span> <span class="chip c-mem">Wait</span> <span class="chip c-sel">Gr<sub>a</sub></span> <span class="chip c-out">R<sub>out</sub></span> <span class="chip c-in">A<sub>in</sub></span></td></tr>
@@ -512,6 +512,10 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <tr><td>T<sub>8</sub></td><td class="mono">MD ← C</td><td><span class="chip c-out">C<sub>out</sub></span> <span class="chip c-in">MD<sub>bus</sub></span></td></tr>
 <tr><td>T<sub>9</sub></td><td class="mono">M[MA] ← MD</td><td><span class="chip c-mem">Write</span> <span class="chip c-mem">Wait</span> <span class="chip c-ctl">End</span></td></tr>
 </table>
+<div class="box warn"><b class="t">איך לקרוא את שורת T<sub>3</sub>: למה ":" ולא ";", ומה זה {Sign Ext}</b>
+<b>שני תנאים עם ":".</b> השורה <span class="m">(rb=0) → (A ← 0) : (rb≠0) → (A ← R[rb])</span> פירושה "אם rb=0 אז A מקבל 0, <b>ואם</b> rb≠0 אז A מקבל R[rb]". רק אחד משני התנאים מתקיים, ולכן בפועל קורית פעולה אחת בלבד, במחזור אחד. בחומרה זה קו בקרה אחד, <span class="chip c-out">BA<sub>out</sub></span>, שמוציא 0 כש-rb=0 ואת R[rb] אחרת.<br>
+בכתיב של SRC מפרידים בין חלופות כאלה ב-"<b>:</b>", כמו בהגדרה של cond בדף הנוסחאות <span class="fsy">📄 עמ' 11</span>. "<b>;</b>" אומר "קודם זה ואחר כך זה", כלומר שני צעדים בזה אחר זה, וזה לא מה שקורה כאן. בדף הנוסחאות עצמו (עמ' 12, ld בשלב T<sub>3</sub>) שתי החלופות פשוט כתובות בשתי שורות, בלי סימן ביניהן. בגרסה קודמת של המסמך כתבתי כאן ";", וזו הייתה טעות שלי בכתיב. מספר המחזורים לא משתנה.<br>
+<b>{Sign Ext}</b> (sign extension, הרחבת סימן) היא <b>הערה</b> שמסבירה איך c2 נכנס לחישוב, ולא פעולה נוספת או מחזור נוסף. c2 בפקודה הוא רק 17 סיביות, וה-ALU עובד על 32. לכן משכפלים את סיבית הסימן (סיבית 16) לסיביות 17–31: קבוע חיובי מקבל אפסים משמאל, וקבוע שלילי מקבל אחדות, כך ש-c2=−4 נשאר −4. זה קורה אוטומטית בחומרה כש-<span class="chip c-out">C2<sub>out</sub></span> מוציא את הקבוע לבאס <span class="fsy">📄 עמ' 11 ("2's comp. sign ext."), עמ' 12</span>.</div>
 <div class="step"><div class="sh"><span class="tn">T<sub>3</sub>–T<sub>5</sub></span><span class="rtn">MA ← disp</span></div><div class="what">בדיוק כמו ld בדף הנוסחאות (עמ' 12): הבסיס לאוגר A (<span class="chip c-out">BA<sub>out</sub></span> מוציא 0 אם rb=0, וזה מממש את ההגדרה של disp), חיבור עם c2 ל-C, והעברה ל-MA. שלושה צעדים כי ה-ALU כותב רק ל-C.</div></div>
 <div class="step"><div class="sh"><span class="tn">T<sub>6</sub></span><span class="rtn">MD ← M[MA] : A ← R[ra]</span></div><div class="what">הזיכרון קורא (MA נטען ב-T<sub>5</sub>). <b>הבאס פנוי</b>, ולכן באותו מחזור R[ra] יוצא לבאס ונכנס לאוגר A. מותר לדרוס את A עכשיו, כי הבסיס כבר לא נחוץ (הכתובת ב-MA).</div></div>
 <div class="step"><div class="sh"><span class="tn">T<sub>7</sub></span><span class="rtn">C ← A + MD</span></div><div class="what">MD יוצא לבאס (כניסה B), ב-A מחכה R[ra], ה-ALU מחבר ל-C.</div></div>
@@ -525,7 +529,7 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <table>
 <tr><th>צעד</th><th>RTN קונקרטי</th><th>קווי בקרה</th></tr>
 <tr><td>T<sub>0</sub>–T<sub>2</sub></td><td>Fetch</td><td>Fetch</td></tr>
-<tr><td>T<sub>3</sub></td><td class="mono">(rb=0) → (A ← 0) ; (rb≠0) → (A ← R[rb])</td><td><span class="chip c-sel">Gr<sub>b</sub></span> <span class="chip c-out">BA<sub>out</sub></span> <span class="chip c-op">C=B</span> <span class="chip c-in">A<sub>in</sub></span></td></tr>
+<tr><td>T<sub>3</sub></td><td class="mono">(rb=0) → (A ← 0) : (rb≠0) → (A ← R[rb])</td><td><span class="chip c-sel">Gr<sub>b</sub></span> <span class="chip c-out">BA<sub>out</sub></span> <span class="chip c-op">C=B</span> <span class="chip c-in">A<sub>in</sub></span></td></tr>
 <tr><td>T<sub>4</sub></td><td class="mono">MA ← A + c2{Sign Ext}</td><td><span class="chip c-out">C2<sub>out</sub></span> <span class="chip c-op">ADD</span> <span class="chip c-in">MA<sub>in</sub></span></td></tr>
 <tr><td>T<sub>5</sub></td><td class="mono">MD ← M[MA] : A ← R[ra]</td><td><span class="chip c-mem">Read</span> <span class="chip c-mem">Wait</span> <span class="chip c-sel">Gr<sub>a</sub></span> <span class="chip c-out">R<sub>out</sub></span> <span class="chip c-op">C=B</span> <span class="chip c-in">A<sub>in</sub></span></td></tr>
 <tr><td>T<sub>6</sub></td><td class="mono">MD ← A + MD</td><td><span class="chip c-out">MD<sub>out</sub></span> <span class="chip c-op">ADD</span> <span class="chip c-in">MD<sub>bus</sub></span></td></tr>
@@ -543,7 +547,7 @@ ldx בעצם עושה את ה-execute של add (חישוב R[rb]+R[rc]), אבל 
 <table>
 <tr><th>צעד</th><th>RTN קונקרטי</th><th>קווי בקרה</th></tr>
 <tr><td>T<sub>0</sub>–T<sub>1</sub></td><td>Fetch</td><td>Fetch</td></tr>
-<tr><td>T<sub>2</sub></td><td class="mono">(rb=0) → (MA ← c2{Sign Ext}) ; (rb≠0) → (MA ← R[rb] + c2{Sign Ext})</td><td><span class="chip c-sel">G<sup>A</sup><sub>rb</sub></span> <span class="chip c-out">BA<sup>A</sup><sub>out</sub></span> <span class="chip c-out">C2<sub>out</sub></span> <span class="chip c-op">ADD</span> <span class="chip c-in">MA<sub>in</sub></span></td></tr>
+<tr><td>T<sub>2</sub></td><td class="mono">(rb=0) → (MA ← c2{Sign Ext}) : (rb≠0) → (MA ← R[rb] + c2{Sign Ext})</td><td><span class="chip c-sel">G<sup>A</sup><sub>rb</sub></span> <span class="chip c-out">BA<sup>A</sup><sub>out</sub></span> <span class="chip c-out">C2<sub>out</sub></span> <span class="chip c-op">ADD</span> <span class="chip c-in">MA<sub>in</sub></span></td></tr>
 <tr><td>T<sub>3</sub></td><td class="mono">MD ← M[MA]</td><td><span class="chip c-mem">Read</span> <span class="chip c-mem">Wait</span></td></tr>
 <tr><td>T<sub>4</sub></td><td class="mono">MD ← R[ra] + MD</td><td><span class="chip c-sel">G<sup>A</sup><sub>ra</sub></span> <span class="chip c-out">R<sup>A</sup><sub>out</sub></span> <span class="chip c-out">MD<sub>out</sub></span> <span class="chip c-op">ADD</span> <span class="chip c-in">MD<sub>bus</sub></span></td></tr>
 <tr><td>T<sub>5</sub></td><td class="mono">M[MA] ← MD</td><td><span class="chip c-mem">Write</span> <span class="chip c-mem">Wait</span> <span class="chip c-ctl">End</span></td></tr>
