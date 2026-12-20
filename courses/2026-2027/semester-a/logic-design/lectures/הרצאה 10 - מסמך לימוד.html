@@ -351,27 +351,125 @@ for i = 0 to 99:
 כי היא פועלת בכל גישה לזיכרון, וזמן מטמון הוא מחזורים בודדים. תוכנה הייתה איטית מהזיכרון עצמו (שקף 11).</details>
 
 <h2 id="ex14">תרגיל: מבנה הכתובת ב-SRC <span class="slide">שקף 14</span></h2>
-<p><b>השאלה:</b> במעבד SRC יש מטמון של 8 בלוקים, 64 מילים בכל בלוק. רשמי את מבנה הכתובת וכמה סיביות כל חלק.</p>
-<h4>שלב 1: גודל מילה בבתים</h4>
-<p>מילה ב-SRC = 32 סיביות = <span class="m">32/8 = 4</span> בתים <span class="slide">שקף 14</span>. <span class="why">למה זה חשוב? כי הכתובת ב-SRC מצביעה על בית, אז צריך לספור בתים ולא מילים.</span></p>
-<h4>שלב 2: גודל בלוק בבתים</h4>
-<div class="eq">64 מילים · 4 בתים = 256 בתים = 2<sup>8</sup></div>
-<h4>שלב 3: שדה הבית (Byte)</h4>
-<p>נוסחה: <span class="m">Byte = log<sub>2</sub>(בתים בבלוק)</span>, כי השדה צריך לבחור בית אחד מתוך הבלוק. הצבה: <span class="m">log<sub>2</sub>256 = 8</span> סיביות.</p>
-<h4>שלב 4: שדה הבלוק</h4>
-<p>כתובת ב-SRC היא 32 סיביות. מה שנשאר אחרי שדה הבית הוא מספר הבלוק בזיכרון: <span class="m">32 − 8 = 24</span> סיביות.</p>
+<p><b>השאלה (שקף 14):</b> במעבד SRC יש מטמון של 8 בלוקים, 64 מילים בכל בלוק. רשמי את מבנה הכתובת וכמה סיביות כל חלק.</p>
+<p><b>הפתרון בשקף</b> (שלוש שורות): כל מילה ב-SRC היא 4 בתים; כל בלוק מכיל 64 מילים, כלומר 256 בתים; לכן שדה הבית הוא 8 סיביות ושדה הבלוק 24 סיביות. למטה מפורט כל צעד: מאיפה הוא בא ולמה הוא נכון.</p>
+
+<h4>שלב 0: מה בכלל שואלים</h4>
+<p>"מבנה הכתובת" הוא האופן שבו מחלקים את 32 הסיביות של כתובת שהמעבד שולח לכמה <b>שדות</b>. כל שדה עונה על שאלה אחרת:</p>
+<ul>
+<li><b>שדה הבלוק</b>: באיזה בלוק בזיכרון נמצא הנתון?</li>
+<li><b>שדה הבית</b> (Byte): איפה בתוך הבלוק נמצא הנתון?</li>
+</ul>
+<p class="why">למה צריך את החלוקה? בין הזיכרון למטמון עוברים בלוקים שלמים (שקף 11). כדי לבדוק אם הנתון במטמון, המטמון צריך לדעת לאיזה בלוק הכתובת שייכת, ואחרי שמצא את הבלוק, איזה בית מתוכו לשלוח.</p>
+
+<h4>שלב 1: מה נתון ומה רלוונטי</h4>
+<table>
+<tr><th>נתון</th><th>ערך</th><th>משפיע על התשובה?</th></tr>
+<tr><td>סוג המעבד</td><td>SRC</td><td>כן: קובע שמילה = 32 סיביות, שהזיכרון ממוען לפי בית, ושכתובת היא 32 סיביות</td></tr>
+<tr><td>מילים בבלוק</td><td>64</td><td>כן: קובע את גודל הבלוק</td></tr>
+<tr><td>בלוקים במטמון</td><td>8</td><td><b>לא</b> (ראי שלב 7)</td></tr>
+</table>
+
+<h4>שלב 2: למה סופרים בתים ולא מילים</h4>
+<p>ב-SRC הזיכרון <b>ממוען לפי בית</b> (byte-addressable): כל כתובת מצביעה על בית אחד של 8 סיביות. מילה של 32 סיביות תופסת <span class="m">32/8 = 4</span> כתובות עוקבות. לכן כתובות של מילים עוקבות קופצות ב-4: מילה 0 בכתובות 0–3, מילה 1 בכתובות 4–7, וכן הלאה.</p>
 <div class="fig">
-<svg viewBox="0 0 520 80" width="520" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+<svg viewBox="0 0 700 120" width="700" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="13">
   <g text-anchor="middle">
-  <rect x="20" y="20" width="360" height="36" fill="#e8f1fb" stroke="#0b63b6"/><text x="200" y="43">מספר בלוק: 24 סיביות (31…8)</text>
-  <rect x="380" y="20" width="120" height="36" fill="#effaf1" stroke="#3a9a52"/><text x="440" y="43">Byte: 8 (7…0)</text>
-  <text x="20" y="14" font-size="12">31</text><text x="500" y="14" font-size="12">0</text>
+  <text x="40" y="45">כתובת:</text>
+  <g>
+  <rect x="80" y="55" width="60" height="30" fill="#e8f1fb" stroke="#0b63b6"/><text x="110" y="75">בית</text><text x="110" y="45">0</text>
+  <rect x="140" y="55" width="60" height="30" fill="#e8f1fb" stroke="#0b63b6"/><text x="170" y="75">בית</text><text x="170" y="45">1</text>
+  <rect x="200" y="55" width="60" height="30" fill="#e8f1fb" stroke="#0b63b6"/><text x="230" y="75">בית</text><text x="230" y="45">2</text>
+  <rect x="260" y="55" width="60" height="30" fill="#e8f1fb" stroke="#0b63b6"/><text x="290" y="75">בית</text><text x="290" y="45">3</text>
+  <rect x="320" y="55" width="60" height="30" fill="#effaf1" stroke="#3a9a52"/><text x="350" y="75">בית</text><text x="350" y="45">4</text>
+  <rect x="380" y="55" width="60" height="30" fill="#effaf1" stroke="#3a9a52"/><text x="410" y="75">בית</text><text x="410" y="45">5</text>
+  <rect x="440" y="55" width="60" height="30" fill="#effaf1" stroke="#3a9a52"/><text x="470" y="75">בית</text><text x="470" y="45">6</text>
+  <rect x="500" y="55" width="60" height="30" fill="#effaf1" stroke="#3a9a52"/><text x="530" y="75">בית</text><text x="530" y="45">7</text>
+  <text x="620" y="75">…</text>
+  </g>
+  <text x="200" y="108" fill="#0b63b6">מילה 0 (4 בתים)</text><text x="440" y="108" fill="#3a9a52">מילה 1 (4 בתים)</text>
+  <text x="350" y="20" fill="#5b6475">כל כתובת = בית אחד. מילה ב-SRC = 4 כתובות.</text>
   </g>
 </svg>
-<div class="cap">איור 5: מבנה הכתובת של שקף 14.</div>
+<div class="cap">איור 5א (שלי): מיעון לפי בית ב-SRC.</div>
 </div>
-<div class="box warn"><b class="t">שימי לב</b>
-מספר הבלוקים <b>במטמון</b> (8) לא השפיע על התשובה. בשקף לא נאמר מה סוג המיפוי, ולכן הכתובת חולקה רק ל"בית" ו"בלוק". באסוציאטיבי מלא כל 24 הסיביות הן Tag. במיפוי ישיר היו מפצלים אותן ל-<span class="m">Group = log<sub>2</sub>8 = 3</span> ו-<span class="m">Tag = 24 − 3 = 21</span> (השלמה שלי, לפי שקפים 36, 40).</div>
+<p>כיוון שהכתובת מצביעה על בית, השדה שבוחר "איפה בתוך הבלוק" צריך לבחור <b>בית</b>, ולכן גם את גודל הבלוק צריך למדוד בבתים.</p>
+
+<h4>שלב 3: גודל הבלוק בבתים</h4>
+<div class="eq">64 מילים · 4 בתים למילה = 256 בתים</div>
+<p class="why">פירוט: <span class="m">64·4 = 256</span>. וכדאי לזהות מיד ש-<span class="m">256 = 2<sup>8</sup></span> (כי <span class="m">2<sup>8</sup> = 2·2·2·2·2·2·2·2 = 256</span>).</p>
+<p>כך מחולק הזיכרון לבלוקים: בלוק 0 = כתובות 0–255, בלוק 1 = כתובות 256–511, בלוק 2 = כתובות 512–767. באופן כללי בלוק <span class="m">k</span> מתחיל בכתובת <span class="m">256·k</span> ונגמר ב-<span class="m">256·k + 255</span>.</p>
+
+<h4>שלב 4: שדה הבית (Byte)</h4>
+<p><b>הנוסחה:</b> <span class="m">Byte = log<sub>2</sub>(מספר הבתים בבלוק)</span>.</p>
+<p class="why">למה? עם <span class="m">n</span> סיביות אפשר לכתוב <span class="m">2<sup>n</sup></span> ערכים שונים (0 עד <span class="m">2<sup>n</sup> − 1</span>). השדה צריך לתת מספר שונה לכל אחד מהבתים בבלוק, ולכן <span class="m">2<sup>n</sup></span> = מספר הבתים, כלומר <span class="m">n = log<sub>2</sub></span> שלו.</p>
+<p><b>הצבה:</b> <span class="m">Byte = log<sub>2</sub>256 = log<sub>2</sub>2<sup>8</sup> = 8</span> סיביות. 8 סיביות נותנות את הערכים 0 עד 255, בדיוק מספר אחד לכל בית בבלוק.</p>
+<div class="box warn"><b class="t">הטעות הנפוצה: 6 סיביות</b>
+<span class="m">log<sub>2</sub>64 = 6</span> סופר <b>מילים</b> בבלוק. זה היה נכון רק אם הזיכרון היה ממוען לפי מילה. ב-SRC הכתובת מצביעה על בית, אז צריך 8. (שתי הסיביות הנוספות בוחרות את הבית בתוך המילה, ראי שלב 6.)</div>
+
+<h4>שלב 5: שדה הבלוק</h4>
+<p>כתובת ב-SRC היא <b>32 סיביות</b> (רגיסטרים של 32 סיביות, וזיכרון של <span class="m">2<sup>32</sup></span> בתים). מה שנשאר אחרי שדה הבית הוא מספר הבלוק:</p>
+<div class="eq">שדה הבלוק = 32 − 8 = 24 סיביות</div>
+<p><b>בדיקת שפיות:</b> 24 סיביות ← <span class="m">2<sup>24</sup></span> בלוקים בזיכרון. בכל בלוק <span class="m">2<sup>8</sup></span> בתים. סך הכול <span class="m">2<sup>24</sup>·2<sup>8</sup> = 2<sup>24+8</sup> = 2<sup>32</sup></span> בתים, בדיוק כל מרחב הכתובות ✓.</p>
+<div class="fig">
+<svg viewBox="0 0 560 120" width="560" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <g text-anchor="middle">
+  <rect x="20" y="20" width="360" height="36" fill="#e8f1fb" stroke="#0b63b6"/><text x="200" y="43">מספר בלוק: 24 סיביות (31…8)</text>
+  <rect x="380" y="20" width="160" height="36" fill="#effaf1" stroke="#3a9a52"/><text x="460" y="43">Byte: 8 (7…0)</text>
+  <text x="22" y="14" font-size="12">31</text><text x="538" y="14" font-size="12">0</text>
+  <rect x="380" y="70" width="120" height="30" fill="#fff7e6" stroke="#c99520"/><text x="440" y="90" font-size="12">מילה בבלוק: 6 (7…2)</text>
+  <rect x="500" y="70" width="40" height="30" fill="#fdecec" stroke="#c0392b"/><text x="520" y="90" font-size="12">2</text>
+  <text x="520" y="115" font-size="11">בית במילה</text>
+  </g>
+</svg>
+<div class="cap">איור 5: מבנה הכתובת של שקף 14. השורה התחתונה (שלי) מראה ששדה הבית מתפרק ל-6 סיביות של מספר מילה ו-2 סיביות של בית במילה.</div>
+</div>
+
+<h4>שלב 6: למה דווקא הסיביות הנמוכות הן שדה הבית</h4>
+<p>כל כתובת אפשר לכתוב כ-<span class="m">כתובת = 256·(מספר בלוק) + (מיקום בבלוק)</span>, כשהמיקום בין 0 ל-255. כיוון ש-256 הוא <span class="m">2<sup>8</sup></span>, הכפל ב-256 הוא הזזה של 8 מקומות שמאלה בבינארי. לכן 8 הסיביות הנמוכות הן בדיוק המיקום בבלוק, וכל השאר הוא מספר הבלוק. אין צורך לחלק: פשוט חותכים.</p>
+<div class="box mine"><b class="t">דוגמה במספרים: כתובת 1000</b>
+<p><b>בעשרוני:</b> <span class="m">1000 = 3·256 + 232</span> (כי <span class="m">3·256 = 768</span> ו-<span class="m">1000 − 768 = 232</span>). כלומר בלוק 3, בית 232 בתוכו.</p>
+<p><b>בבינארי:</b> <span class="m">1000 = 512 + 256 + 128 + 64 + 32 + 8</span> ← <bdo dir="ltr" class="mono">11 1110 1000</bdo>. בתוך 32 סיביות:</p>
+<p class="ltr" style="text-align:center"><span class="mono"><span style="color:#3b8fe0">0000 0000 0000 0000 0000 0011</span> <span style="color:#3fae5f">1110 1000</span></span></p>
+<p>24 הסיביות העליונות: <bdo dir="ltr" class="mono">…0011</bdo> = 3 ← בלוק 3 ✓. 8 הסיביות הנמוכות: <bdo dir="ltr" class="mono">1110 1000</bdo> = <span class="m">128 + 64 + 32 + 8 = 232</span> ← בית 232 ✓.</p>
+<p><b>ועוד צעד:</b> בית 232 בבלוק = מילה <span class="m">232/4 = 58</span>, שארית 0. בבינארי: 6 הסיביות העליונות של שדה הבית <bdo dir="ltr" class="mono">111010</bdo> = <span class="m">32 + 16 + 8 + 2 = 58</span>, ו-2 התחתונות <bdo dir="ltr" class="mono">00</bdo> = 0 ✓.</p></div>
+<div class="box mine"><b class="t">דוגמה בהקס: כתובת 0x00012345</b>
+<p>בהקס כל ספרה היא 4 סיביות, אז 8 סיביות = <b>2 ספרות הקס</b>. החיתוך קל: שתי הספרות האחרונות <bdo dir="ltr" class="mono">45</bdo> הן שדה הבית, וכל השאר <bdo dir="ltr" class="mono">000123</bdo> הוא מספר הבלוק.</p>
+<p>מספר הבלוק: <span class="m">0x123 = 1·256 + 2·16 + 3 = 291</span>. הבית: <span class="m">0x45 = 4·16 + 5 = 69</span>. בתוך הבלוק זו מילה <span class="m">69/4 = 17</span> שארית 1, כלומר הבית השני (מספר 1) במילה 17.</p></div>
+
+<h4>שלב 7: למה 8 הבלוקים של המטמון לא השפיעו</h4>
+<p>השאלה לא ציינה את סוג המיפוי, ולכן הכתובת חולקה רק לבלוק ובית. הנתון "8 בלוקים במטמון" נכנס לתמונה רק כשמחלקים את שדה הבלוק לפי שיטת המיפוי (השלמה שלי, לפי שקפים 27, 36, 40):</p>
+<table>
+<tr><th>שיטת מיפוי</th><th>מספר קבוצות/שורות</th><th>Group</th><th>Tag</th><th>Byte</th></tr>
+<tr><td>אסוציאטיבי מלא</td><td>— (בלוק לכל מקום)</td><td>0</td><td>24</td><td>8</td></tr>
+<tr><td>מיפוי ישיר</td><td>8 שורות</td><td class="m">log<sub>2</sub>8 = 3</td><td class="m">24 − 3 = 21</td><td>8</td></tr>
+<tr><td>2-way</td><td class="m">8/2 = 4 קבוצות</td><td class="m">log<sub>2</sub>4 = 2</td><td class="m">24 − 2 = 22</td><td>8</td></tr>
+</table>
+<p>בכל השיטות סכום השדות הוא 32, ושדה הבית לא משתנה: רק שדה הבלוק מתחלק אחרת.</p>
+
+<h4>המתכון הכללי</h4>
+<ol>
+<li>גודל בלוק בבתים = מילים בבלוק · בתים במילה (ב-SRC: · 4).</li>
+<li><span class="m">Byte = log<sub>2</sub>(גודל בלוק בבתים)</span>.</li>
+<li>רוחב כתובת: ב-SRC 32 (באופן כללי <span class="m">log<sub>2</sub></span> של גודל הזיכרון בבתים).</li>
+<li>שדה הבלוק = רוחב כתובת − Byte. אם יש שיטת מיפוי, מפצלים אותו ל-Tag ו-Group.</li>
+<li>בדיקה: <span class="m">2<sup>בלוק</sup>·2<sup>Byte</sup> = 2<sup>רוחב</sup></span>.</li>
+</ol>
+
+<details><summary>נסי לבד: מטמון SRC של 16 בלוקים, 32 מילים בכל בלוק</summary>
+<details><summary>שלב 1: גודל בלוק בבתים</summary><span class="m">32·4 = 128 = 2<sup>7</sup></span> בתים.</details>
+<details><summary>שלב 2: שדה הבית</summary><span class="m">log<sub>2</sub>128 = 7</span> סיביות (5 למילה בבלוק + 2 לבית במילה).</details>
+<details><summary>שלב 3: שדה הבלוק</summary><span class="m">32 − 7 = 25</span> סיביות. בדיקה: <span class="m">2<sup>25</sup>·2<sup>7</sup> = 2<sup>32</sup></span> ✓. במיפוי ישיר: Group = <span class="m">log<sub>2</sub>16 = 4</span>, Tag = <span class="m">25 − 4 = 21</span>.</details>
+</details>
+
+<table>
+<tr><th colspan="4">לזכור: מבנה כתובת</th></tr>
+<tr><th>פריט</th><th>כלל</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>מילה ב-SRC</td><td>4 בתים; הכתובת לפי בית</td><td>14</td><td>לא (דף העזר עמ' 8 מתאר את SRC)</td></tr>
+<tr><td>Byte</td><td class="m">log<sub>2</sub>(בתים בבלוק)</td><td>14</td><td>לא</td></tr>
+<tr><td>שדה בלוק</td><td class="m">32 − Byte</td><td>14</td><td>לא</td></tr>
+<tr><td>בדיקה</td><td class="m">2<sup>בלוק</sup>·2<sup>Byte</sup> = 2<sup>32</sup></td><td>—</td><td>לא</td></tr>
+</table>
 
 <h2 id="pol">מדיניות עבודה במטמון <span class="slide">שקפים 15–17</span></h2>
 <h3>Valid bit ו-Valid vector <span class="slide">שקף 15</span></h3>
