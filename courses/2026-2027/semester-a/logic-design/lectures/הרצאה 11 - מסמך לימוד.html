@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>תכן לוגי – הרצאה 11: מסמך לימוד</title>
+<style>
+  :root{--blue:#0b63b6;--ink:#1d2433;--muted:#5b6475;--line:#d9dee7;--soft:#f5f7fb;}
+  *{box-sizing:border-box}
+  body{font-family:"Segoe UI","Arial",sans-serif;color:var(--ink);background:#fff;margin:0;line-height:1.75;font-size:17px}
+  main{max-width:980px;margin:0 auto;padding:32px 24px 80px}
+  h1{color:var(--blue);font-size:34px;margin:0 0 4px}
+  h2{color:var(--blue);font-size:26px;border-bottom:3px solid var(--blue);padding-bottom:6px;margin-top:56px}
+  h3{font-size:21px;margin-top:34px;color:#123}
+  h4{font-size:18px;margin:22px 0 6px}
+  .sub{color:var(--muted);margin-bottom:24px}
+  .slide{display:inline-block;background:#e8f1fb;color:var(--blue);border:1px solid #b9d4f2;border-radius:999px;padding:0 10px;font-size:14px;font-weight:600;white-space:nowrap;margin-inline-start:6px;vertical-align:middle}
+  .box{border-radius:10px;padding:14px 18px;margin:16px 0;border:1px solid}
+  .box b.t{display:block;margin-bottom:4px}
+  .def{background:#eef5ff;border-color:#b9d4f2}
+  .intu{background:#effaf1;border-color:#a9dcb4}
+  .warn{background:#fff7e6;border-color:#f1cf86}
+  .mine{background:#f6f1fd;border-color:#cfbcef}
+  .mine b.t::before{content:"השלמה שלי (לא מופיע בשקפים): ";font-weight:400;color:#6b4fa3}
+  .eq{direction:ltr;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:20px;margin:10px 0;unicode-bidi:isolate}
+  .m{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;white-space:nowrap}
+  table{border-collapse:collapse;margin:12px 0;font-size:16px}
+  th,td{border:1px solid var(--line);padding:5px 10px;text-align:center}
+  th{background:var(--soft)}
+  td.l{text-align:right}
+  .ltr{direction:ltr}
+  .fig{direction:ltr;text-align:center;margin:18px 0;background:#fcfdff;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .fig svg{max-width:100%;height:auto}
+  .cap{direction:rtl;color:var(--muted);font-size:14px;margin-top:6px}
+  .mono{font-family:Consolas,"Courier New",monospace;direction:ltr;unicode-bidi:isolate}
+  .toc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 22px}
+  .toc a{color:var(--blue);text-decoration:none}
+  .hl{background:#fff2a8}
+  details{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0}
+  summary{cursor:pointer;font-weight:600}
+  @media print{h2{page-break-before:always} .fig,table,.box{page-break-inside:avoid}}
+</style>
+
+<style>td.m,td .m{white-space:normal} bdo.mono{white-space:nowrap;display:inline-block} .why{color:#6b4fa3;font-size:14px}pre{direction:ltr;background:#fbfbfd;border:1px solid #d9dee7;border-radius:8px;padding:8px 14px;font-size:15px;overflow-x:auto}</style>
+</head>
+<body>
+<main>
+
+<h1>תכן לוגי – הרצאה 11</h1>
+<div class="sub">מסמך לימוד מפורט: מטמון במיפוי ישיר (Direct Mapped), מטמון N-Way Set Associative, שיקולי גודל ומטמון רב-רמתי (AMAT), מדיניות עדכון ועקרון ההכלה, ושישה תרגילים ממבחנים פתורים צעד אחר צעד.<br>
+המקור: <b>הרצאה מבוא 10+11.pdf</b> (67 שקפים, הרצאות 10 ו-11 בקובץ אחד). המסמך הזה מכסה את <b>שקפים 36–67</b>. שקפים 1–35 (היררכיה, מדיניות, זמנים ומטמון אסוציאטיבי מלא) נמצאים ב<b>מסמך של הרצאה 10</b>. החלוקה בין שתי ההרצאות היא שלי. כל תגית <span class="slide">שקף N</span> מפנה לעמוד N בקובץ ה-PDF. התמלול המלא נמצא ב-<span class="mono">ai data/lectures/הרצאה מבוא 10+11.md</span>.<br>
+המסמך בנוי לפי סדר השקפים. קופסה סגולה מסמנת הסבר, דוגמה או חישוב שהוספתי ואינם מופיעים בשקפים. קופסה צהובה מסמנת מלכודת, או מקום שבו בדקתי ומצאתי בשקף טעות או חוסר עקביות.</div>
+
+<div class="box def"><b class="t">הסיכום בעמוד אחד</b>
+<ul>
+<li><b>מיפוי ישיר</b> <span class="slide">שקפים 36–41</span>: כתובת = <b>Tag | Group | Byte</b>. <span class="m">Group = מספר בלוק mod מספר שורות</span>, <span class="m">Tag = מספר בלוק div מספר שורות</span>. בודקים שורה אחת בלבד, משווה אחד. זול ופשוט, בלי מדיניות החלפה, אבל יש "פינג-פונג" בין בלוקים מאותה קבוצה.</li>
+<li><b>חישוב שדות</b>: <span class="m">Byte = log<sub>2</sub>(בתים בבלוק)</span>; <span class="m">Group = log<sub>2</sub>(מספר קבוצות)</span>, כשמספר הקבוצות = <span class="m">בלוקים במטמון / N</span> (N = 1 במיפוי ישיר); <span class="m">Tag = רוחב כתובת − Group − Byte</span>.</li>
+<li><b>N-way</b> <span class="slide">שקפים 42–47</span>: N מטמונים במקביל. בלוק נכנס לקבוצה אחת (לפי Group), אבל לכל אחד מ-N המקומות בה. N משווים. 1-way = ישיר, N = כל הבלוקים = אסוציאטיבי מלא.</li>
+<li><b>גודל מטמון</b> <span class="slide">שקף 48</span>: מטמון גדול = יותר hits אבל איטי וצורך אנרגיה ← כמה רמות: L1 קטן ומהיר, L2, L3, ואז זיכרון. אחרי hit ברמה מסוימת לא ממשיכים למטה.</li>
+<li><b>AMAT</b> <span class="slide">שקפים 49–51</span>: <span class="m">AMAT = L1 + MR1·(L2 + MR2·Mem)</span>; לשלוש רמות <span class="m">L1 + MR1·[L2 + MR2·(L3 + MR3·Mem)]</span>.</li>
+<li><b>עקרון ההכלה</b> <span class="slide">שקף 53</span>: כל רמה מכילה את כל מה שברמות שמעליה. פינוי מרמה נמוכה מחייב פינוי מהגבוהות (snoop).</li>
+<li><b>תרגילים</b> <span class="slide">שקפים 55–64</span>: הכלה (ו'), miss rate משולב (א'), hit מ-Speed-Up (0.6), קריאה ממטמון ישיר (0xFF), גודל כולל כולל תקורה (2944 ביט), FIFO בלולאה (2552/2560).</li>
+</ul></div>
+
+<div class="toc">
+<b>תוכן העניינים</b>
+<ol>
+  <li><a href="#map">מפת המצגת</a></li>
+  <li><a href="#refresh">רענון: מה צריך לזכור מהרצאה 10</a></li>
+  <li><a href="#dm">מיפוי ישיר: הרעיון ומבנה הכתובת</a> <span class="slide">שקף 36</span></li>
+  <li><a href="#dmmech">המנגנון של מיפוי ישיר</a> <span class="slide">שקף 37</span></li>
+  <li><a href="#ping">דוגמה: אפקט הפינג-פונג</a> <span class="slide">שקף 38</span></li>
+  <li><a href="#dmpc">יתרונות וחסרונות מיפוי ישיר</a> <span class="slide">שקף 39</span></li>
+  <li><a href="#dmex">דוגמאות 1–2: שדות הכתובת, ואיזו כתובת תחליף בלוק</a> <span class="slide">שקפים 40–41</span></li>
+  <li><a href="#nway">N-Way Set Associative וספקטרום האסוציאטיביות</a> <span class="slide">שקפים 42–44</span></li>
+  <li><a href="#nwayex">דוגמה 2-way, מטמון 4-way ודוגמת 8-way</a> <span class="slide">שקפים 45–47</span></li>
+  <li><a href="#levels">גודל המטמון ומטמון רב-רמתי (AMAT)</a> <span class="slide">שקפים 48–51</span></li>
+  <li><a href="#incl">מדיניות עדכון, עקרון ההכלה וטבלת האירועים</a> <span class="slide">שקפים 52–54</span></li>
+  <li><a href="#ex1">תרגיל 1: מטמון היררכי ועקרון ההכלה</a> <span class="slide">שקפים 55–56</span></li>
+  <li><a href="#ex2">תרגיל 2: איזה מטמון הכי מהיר</a> <span class="slide">שקפים 57–58</span></li>
+  <li><a href="#ex3">תרגיל 3: hit ratio מתוך Speed-Up</a> <span class="slide">שקף 59</span></li>
+  <li><a href="#ex4">תרגיל 4: קריאה ממטמון ישיר נתון</a> <span class="slide">שקף 60</span></li>
+  <li><a href="#ex5">תרגיל 5: שדות וגודל כולל של 4-way</a> <span class="slide">שקפים 61–62</span></li>
+  <li><a href="#ex6">תרגיל 6: לולאה, FIFO ו-hit ratio מדויק</a> <span class="slide">שקפים 63–64</span></li>
+  <li><a href="#end">סיכום ההרצאה</a> <span class="slide">שקפים 65–67</span></li>
+  <li><a href="#more">תרגול נוסף שלי</a></li>
+  <li><a href="#sum">דף נוסחאות מרוכז, "קריטי לזכור" וטעויות נפוצות</a></li>
+</ol>
+</div>
+
+<h2 id="map">מפת המצגת</h2>
+<table>
+<tr><th>שקפים</th><th>נושא</th><th>מה חשוב לקחת</th></tr>
+<tr><td>36</td><td>מיפוי ישיר: מטריצת group × tag</td><td>Tag | Group | Byte; בלוק לשורה אחת בלבד</td></tr>
+<tr><td>37</td><td>מנגנון החומרה</td><td>מפענח Group, משווה Tag אחד, Valid, Selector</td></tr>
+<tr><td>38</td><td>מחרוזת 0 4 0 4…</td><td>פינג-פונג: 8 בקשות, 8 החטאות</td></tr>
+<tr><td>39</td><td>יתרונות וחסרונות</td><td>זול, בלי מדיניות החלפה; לא מנצל את כל המטמון</td></tr>
+<tr><td>40–41</td><td>דוגמאות שדות</td><td>21/8/5; פירוק הקס לבינארי ובדיקת Group+Tag</td></tr>
+<tr><td>42–44</td><td>N-way, ספקטרום</td><td>Set = Group; N משווים; 1-way עד fully</td></tr>
+<tr><td>45</td><td>אותה מחרוזת ב-2-way</td><td>8 בקשות, 2 החטאות</td></tr>
+<tr><td>46</td><td>4-way של 32 סיביות</td><td>Tag 22, Index 8; MUX 4→1</td></tr>
+<tr><td>47</td><td>דוגמת 8-way</td><td>גודל מטמון 2<sup>14</sup> בתים, 2<sup>12</sup> בלוקים ב-MM</td></tr>
+<tr><td>48–51</td><td>רמות מטמון, AMAT</td><td>AMAT = 2 + 0.1·(50 + 0.2·200) = 11</td></tr>
+<tr><td>52–54</td><td>Write back/through ברמות, הכלה, טבלת H/M</td><td>אחרי H עוצרים; אין דילוג על רמה</td></tr>
+<tr><td>55–64</td><td>תרגילים 1–6</td><td>ראי פרק לכל תרגיל</td></tr>
+<tr><td>65–67</td><td>סיכום, בהצלחה, שקף הפסקה</td><td>—</td></tr>
+</table>
+
+<h2 id="refresh">רענון: מה צריך לזכור מהרצאה 10</h2>
+<div class="box mine"><b class="t">מושגים שהחומר נשען עליהם</b>
+<table>
+<tr><th>מושג</th><th>תזכורת</th><th>איפה</th></tr>
+<tr><td>Hit / Miss</td><td>Hit: המילה במטמון. Miss: מביאים את <b>כל הבלוק</b> מהזיכרון.</td><td>הרצאה 10, שקף 10</td></tr>
+<tr><td>זמן ממוצע</td><td class="m">T<sub>av</sub> = h·T<sub>C</sub> + (1−h)·T<sub>M</sub></td><td>שקפים 19–23; דף העזר עמ' 7</td></tr>
+<tr><td>Speed-Up</td><td class="m">T<sub>without</sub>/T<sub>with</sub> · 100%</td><td>שקף 21; דף העזר עמ' 7</td></tr>
+<tr><td>Valid bit</td><td>האם השורה במטמון מכילה בלוק תקין</td><td>שקף 15</td></tr>
+<tr><td>Dirty bit</td><td>הבלוק שונה מהעותק בזיכרון; צריך Write back (וב-Write allocate)</td><td>שקפים 16–17</td></tr>
+<tr><td>ReRead</td><td>ב-miss: קודם הבלוק למטמון, ואז קריאה מהמטמון</td><td>שקף 16</td></tr>
+<tr><td>FIFO</td><td>מוציאים את הבלוק שנכנס ראשון; hit לא משנה את הסדר</td><td>שקף 18</td></tr>
+<tr><td>אסוציאטיבי מלא</td><td>כתובת = Tag | Byte; משווה לכל שורה</td><td>שקפים 26–29</td></tr>
+<tr><td>שדה Byte</td><td class="m">log<sub>2</sub>(בתים בבלוק)</td><td>שקפים 14, 27</td></tr>
+<tr><td>הקס ↔ בינארי</td><td>ספרה הקסדצימלית = 4 סיביות. 0=0000, 1=0001, 2=0010, 4=0100, 8=1000, A=1010, B=1011, C=1100, D=1101, E=1110, F=1111</td><td>הרצאות 1–2</td></tr>
+<tr><td>mod ו-div</td><td>עבור <span class="m">b = q·n + r</span> (עם <span class="m">0 ≤ r &lt; n</span>): <span class="m">b div n = q</span>, <span class="m">b mod n = r</span>. כש-n חזקה של 2, ה-mod הוא הסיביות הנמוכות וה-div הוא הסיביות העליונות.</td><td>—</td></tr>
+</table></div>
+
+<h2 id="dm">מיפוי ישיר: הרעיון ומבנה הכתובת <span class="slide">שקף 36</span></h2>
+<div class="box def"><b class="t">הגדרה</b>
+<b>מטמון במיפוי ישיר (Direct Mapped):</b> בלוק מהזיכרון הראשי יכול להגיע ל<b>מקום אחד בלבד</b> במטמון, בהתאם למספר ה-<b>Group</b> שלו. הזיכרון הראשי מחולק למטריצה של <b>group</b> (שורות) ו-<b>tag</b> (עמודות) <span class="slide">שקף 36</span>.<br>
+"Key idea" מהשקף: כל בלוקי הזיכרון מקבוצה נתונה יכולים להיכנס רק למקום אחד במטמון, זה שמתאים למספר הקבוצה.</div>
+
+<h3>הדוגמה של השקף: 8192 בלוקים, 256 שורות</h3>
+<div class="fig">
+<svg viewBox="0 0 800 330" width="800" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs><marker id="b1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker><marker id="b1l" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M8,0 L0,4 L8,8 z" fill="#333"/></marker></defs>
+  <g text-anchor="middle">
+  <text x="50" y="18" font-weight="bold">Tag mem</text><text x="105" y="18" font-weight="bold">V</text><text x="175" y="18" font-weight="bold">Cache</text>
+  <text x="560" y="18" font-weight="bold">Main memory block numbers (עמודה = Tag)</text><text x="770" y="18" font-weight="bold">Group</text>
+  <!-- rows -->
+  <rect x="25" y="28" width="50" height="24" fill="#fff" stroke="#888"/><text x="50" y="45">30</text>
+  <rect x="25" y="52" width="50" height="24" fill="#fff" stroke="#888"/><text x="50" y="69">9</text>
+  <rect x="25" y="76" width="50" height="24" fill="#fff" stroke="#888"/><text x="50" y="93">1</text>
+  <rect x="25" y="100" width="50" height="40" fill="#fff" stroke="#888"/><text x="50" y="125">⋮</text>
+  <rect x="25" y="140" width="50" height="24" fill="#fff" stroke="#888"/><text x="50" y="157">1</text>
+  <rect x="92" y="28" width="26" height="24" fill="#fff" stroke="#888"/><text x="105" y="45">1</text>
+  <rect x="92" y="52" width="26" height="24" fill="#fff" stroke="#888"/><text x="105" y="69">1</text>
+  <rect x="92" y="76" width="26" height="24" fill="#fff" stroke="#888"/><text x="105" y="93">1</text>
+  <rect x="92" y="100" width="26" height="40" fill="#fff" stroke="#888"/><text x="105" y="125">⋮</text>
+  <rect x="92" y="140" width="26" height="24" fill="#fff" stroke="#888"/><text x="105" y="157">1</text>
+  <rect x="135" y="28" width="80" height="24" fill="#999" stroke="#888"/><text x="175" y="45">7680</text>
+  <rect x="135" y="52" width="80" height="24" fill="#f4a6c0" stroke="#888"/><text x="175" y="69">2305</text>
+  <rect x="135" y="76" width="80" height="24" fill="#ddd" stroke="#888"/><text x="175" y="93">258</text>
+  <rect x="135" y="100" width="80" height="40" fill="#fff" stroke="#888"/><text x="175" y="125">⋮</text>
+  <rect x="135" y="140" width="80" height="24" fill="#fbd3e0" stroke="#888"/><text x="175" y="157">511</text>
+  <text x="228" y="45">0</text><text x="228" y="69">1</text><text x="228" y="93">2</text><text x="228" y="157">255</text>
+  <g font-size="12">
+  <rect x="320" y="28" width="50" height="24" fill="#fff" stroke="#888"/><text x="345" y="45">0</text>
+  <rect x="370" y="28" width="50" height="24" fill="#fff" stroke="#888"/><text x="395" y="45">256</text>
+  <rect x="420" y="28" width="50" height="24" fill="#fff" stroke="#888"/><text x="445" y="45">512</text>
+  <rect x="470" y="28" width="120" height="24" fill="#fff" stroke="#888"/><text x="530" y="45">…</text>
+  <rect x="590" y="28" width="60" height="24" fill="#999" stroke="#888"/><text x="620" y="45">7680</text>
+  <rect x="650" y="28" width="60" height="24" fill="#fff" stroke="#888"/><text x="680" y="45">7936</text>
+  <rect x="320" y="52" width="50" height="24" fill="#fff" stroke="#888"/><text x="345" y="69">1</text>
+  <rect x="370" y="52" width="50" height="24" fill="#fff" stroke="#888"/><text x="395" y="69">257</text>
+  <rect x="420" y="52" width="50" height="24" fill="#fff" stroke="#888"/><text x="445" y="69">513</text>
+  <rect x="470" y="52" width="120" height="24" fill="#fff" stroke="#888"/><text x="530" y="69">… 2305 (tag 9) …</text>
+  <rect x="590" y="52" width="60" height="24" fill="#fff" stroke="#888"/><text x="620" y="69">7681</text>
+  <rect x="650" y="52" width="60" height="24" fill="#fff" stroke="#888"/><text x="680" y="69">7937</text>
+  <rect x="320" y="76" width="50" height="24" fill="#fff" stroke="#888"/><text x="345" y="93">2</text>
+  <rect x="370" y="76" width="50" height="24" fill="#ddd" stroke="#888"/><text x="395" y="93">258</text>
+  <rect x="420" y="76" width="50" height="24" fill="#fff" stroke="#888"/><text x="445" y="93">514</text>
+  <rect x="470" y="76" width="120" height="24" fill="#fff" stroke="#888"/><text x="530" y="93">…</text>
+  <rect x="590" y="76" width="60" height="24" fill="#fff" stroke="#888"/><text x="620" y="93">7682</text>
+  <rect x="650" y="76" width="60" height="24" fill="#fff" stroke="#888"/><text x="680" y="93">7938</text>
+  <rect x="320" y="100" width="390" height="40" fill="#fff" stroke="#888"/><text x="515" y="125">⋮</text>
+  <rect x="320" y="140" width="50" height="24" fill="#fff" stroke="#888"/><text x="345" y="157">255</text>
+  <rect x="370" y="140" width="50" height="24" fill="#fbd3e0" stroke="#888"/><text x="395" y="157">511</text>
+  <rect x="420" y="140" width="50" height="24" fill="#fff" stroke="#888"/><text x="445" y="157">767</text>
+  <rect x="470" y="140" width="180" height="24" fill="#fff" stroke="#888"/><text x="560" y="157">…</text>
+  <rect x="650" y="140" width="60" height="24" fill="#fff" stroke="#888"/><text x="680" y="157">8191</text>
+  </g>
+  <text x="770" y="45">0</text><text x="770" y="69">1</text><text x="770" y="93">2</text><text x="770" y="157">255</text>
+  <text x="345" y="182" font-size="12">Tag 0</text><text x="395" y="182" font-size="12">1</text><text x="445" y="182" font-size="12">2</text><text x="620" y="182" font-size="12">30</text><text x="680" y="182" font-size="12">31</text>
+  <line x1="240" y1="40" x2="318" y2="40" stroke="#333" marker-end="url(#b1)" marker-start="url(#b1l)"/>
+  <line x1="240" y1="88" x2="318" y2="88" stroke="#333" marker-end="url(#b1)" marker-start="url(#b1l)"/>
+  <line x1="240" y1="152" x2="318" y2="152" stroke="#333" marker-end="url(#b1)" marker-start="url(#b1l)"/>
+  <text x="300" y="215" font-size="14">כתובת MM (16 סיביות):</text>
+  <rect x="420" y="198" width="80" height="28" fill="#e8f1fb" stroke="#0b63b6"/><text x="460" y="217">Tag 5</text>
+  <rect x="500" y="198" width="120" height="28" fill="#fff7e6" stroke="#c99520"/><text x="560" y="217">Group 8</text>
+  <rect x="620" y="198" width="70" height="28" fill="#effaf1" stroke="#3a9a52"/><text x="655" y="217">Byte 3</text>
+  <text x="400" y="255" font-size="14">מספר בלוק = Tag·256 + Group.&nbsp; לדוגמה 2305 = 9·256 + 1 ← יושב בשורה 1 עם Tag 9.</text>
+  <text x="400" y="280" font-size="14">7680 = 30·256 + 0 ← שורה 0, Tag 30.&nbsp; 258 = 1·256 + 2 ← שורה 2, Tag 1.&nbsp; 511 = 1·256 + 255 ← שורה 255, Tag 1.</text>
+  <text x="400" y="310" font-size="12" fill="#5b6475">בכל שורה של המטמון יכול לשבת רק אחד מ-32 הבלוקים שבאותה שורה במטריצה.</text>
+  </g>
+</svg>
+<div class="cap">איור 1: שחזור שקף 36. הזיכרון (8192 בלוקים של 8 בתים) מסודר כמטריצה של 256 קבוצות × 32 עמודות (Tag).</div>
+</div>
+
+<h4>איך מחשבים את השדות (שלב אחר שלב)</h4>
+<ol>
+<li><b>Byte:</b> בלוק = 8 בתים ← <span class="m">log<sub>2</sub>8 = 3</span> סיביות.</li>
+<li><b>Group:</b> 256 שורות במטמון ← <span class="m">log<sub>2</sub>256 = 8</span> סיביות. <span class="why">למה? Group בוחר שורה אחת מתוך 256.</span></li>
+<li><b>Tag:</b> כתובת של <span class="m">log<sub>2</sub>(8192·8) = log<sub>2</sub>2<sup>16</sup> = 16</span> סיביות ← <span class="m">16 − 8 − 3 = 5</span> סיביות. בדיקה: <span class="m">2<sup>5</sup> = 32</span> עמודות ✓.</li>
+</ol>
+<div class="box intu"><b class="t">אינטואיציה: חניה עם מספר קבוע</b>
+במיפוי ישיר לכל רכב יש מקום חניה אחד שנקבע לפי הספרות האחרונות של מספר הרישוי (ה-Group). כדי לדעת איזה רכב חונה שם, רושמים על השלט את שאר הספרות (ה-Tag). באסוציאטיבי מלא אפשר לחנות בכל מקום, אבל כדי למצוא רכב צריך לבדוק את כל המקומות.</div>
+
+<h2 id="dmmech">המנגנון של מיפוי ישיר <span class="slide">שקף 37</span></h2>
+<ol>
+<li><b>מפענחים</b> את שדה ה-Group של הכתובת (מפענח 8→256) ובוחרים שורה אחת.</li>
+<li>מוציאים מהשורה את ה-Tag השמור ואת ה-Valid bit.</li>
+<li><b>משווים</b> את ה-Tag השמור ל-Tag של הכתובת במשווה אחד של 5 סיביות.</li>
+<li>אם יש התאמה <b>וגם</b> Valid = 1 ← <b>Hit</b>. אחרת ← Miss.</li>
+<li>ב-Hit מוציאים את שורת המטמון (64 סיביות = 8 בתים).</li>
+<li>שדה ה-Byte (3 סיביות) בוחר ב-Selector את הבית המבוקש (8 סיביות).</li>
+</ol>
+<div class="fig">
+<svg viewBox="0 0 760 250" width="760" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs><marker id="b2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+  <g text-anchor="middle">
+  <rect x="250" y="10" width="80" height="28" fill="#e8f1fb" stroke="#0b63b6"/><text x="290" y="29">Tag 5</text>
+  <rect x="330" y="10" width="110" height="28" fill="#fff7e6" stroke="#c99520"/><text x="385" y="29">Group 8</text>
+  <rect x="440" y="10" width="70" height="28" fill="#effaf1" stroke="#3a9a52"/><text x="475" y="29">Byte 3</text>
+  <line x1="385" y1="38" x2="385" y2="60" stroke="#333" marker-end="url(#b2)"/>
+  <rect x="345" y="62" width="80" height="28" fill="#fff" stroke="#333"/><text x="385" y="81">8→256</text>
+  <line x1="345" y1="76" x2="300" y2="120" stroke="#333" marker-end="url(#b2)"/><text x="300" y="98" font-size="12">שורה אחת</text>
+  <rect x="60" y="120" width="70" height="26" fill="#fff" stroke="#888"/><text x="95" y="138">Tag</text>
+  <rect x="130" y="120" width="30" height="26" fill="#fff" stroke="#888"/><text x="145" y="138">V</text>
+  <rect x="160" y="120" width="260" height="26" fill="#fff" stroke="#888"/><text x="290" y="138">שורת מטמון: 8 בתים</text>
+  <line x1="95" y1="146" x2="95" y2="180" stroke="#333" marker-end="url(#b2)"/>
+  <line x1="290" y1="38" x2="290" y2="60" stroke="#333"/><line x1="290" y1="60" x2="40" y2="60" stroke="#333"/><line x1="40" y1="60" x2="40" y2="195" stroke="#333"/><line x1="40" y1="195" x2="68" y2="195" stroke="#333" marker-end="url(#b2)"/>
+  <rect x="70" y="182" width="70" height="28" fill="#fff7e6" stroke="#c99520"/><text x="105" y="201">= (5 bit)</text>
+  <line x1="140" y1="196" x2="185" y2="196" stroke="#333" marker-end="url(#b2)"/>
+  <line x1="145" y1="146" x2="195" y2="186" stroke="#333"/>
+  <rect x="187" y="184" width="40" height="26" fill="#fff" stroke="#333"/><text x="207" y="202">AND</text>
+  <line x1="207" y1="210" x2="207" y2="235" stroke="#333" marker-end="url(#b2)"/><text x="240" y="240">Hit / Miss</text>
+  <line x1="420" y1="133" x2="560" y2="170" stroke="#333" marker-end="url(#b2)"/><text x="490" y="140" font-size="12">64</text>
+  <rect x="560" y="160" width="110" height="36" fill="#e8f1fb" stroke="#0b63b6"/><text x="615" y="183">Selector 8→1</text>
+  <line x1="475" y1="38" x2="475" y2="60" stroke="#3a9a52"/><line x1="475" y1="60" x2="700" y2="60" stroke="#3a9a52"/><line x1="700" y1="60" x2="700" y2="178" stroke="#3a9a52"/><line x1="700" y1="178" x2="672" y2="178" stroke="#3a9a52" marker-end="url(#b2)"/>
+  <line x1="615" y1="196" x2="615" y2="232" stroke="#333" marker-end="url(#b2)"/><text x="660" y="232">8 → CPU</text>
+  </g>
+</svg>
+<div class="cap">איור 2: מבנה פשוט יותר של המנגנון בשקף 37. ההבדל העיקרי מאסוציאטיבי מלא: <b>משווה אחד</b> במקום משווה לכל שורה.</div>
+</div>
+
+<h2 id="ping">דוגמה: אפקט הפינג-פונג <span class="slide">שקף 38</span></h2>
+<p><b>נתונים:</b> מטמון Direct Mapped של 4 בלוקים, ריק בהתחלה. מחרוזת הכתובות (משמאל לימין): <span class="mono">0 4 0 4 0 4 0 4</span>.</p>
+<div class="box warn"><b class="t">חוסר עקביות בשקף</b>
+בשקף כתוב "גודל בלוק 4 מילים" ו"בלוק 0: כתובות 0–3, בלוק 1: כתובות 4–7". אבל אם כך, כתובת 0 בבלוק 0 וכתובת 4 בבלוק 1, ובמטמון של 4 שורות הם יושבים בשורות <span class="m">0 mod 4 = 0</span> ו-<span class="m">1 mod 4 = 1</span>, כלומר אין שום התנגשות.<br>
+האיור בשקף (Tag 00 ואז 01 באותה שורה) מתאים ל<b>בלוק של מילה אחת</b>, כמו בדוגמה המקורית מספר הלימוד: כתובת 0 = בלוק 0, כתובת 4 = בלוק 4, ו-<span class="m">4 mod 4 = 0</span>. לכן שתיהן מתנגשות בשורה 0. הפתרון כאן מבוסס על הקריאה הזאת, שמתאימה לאיור ולתשובה (8 החטאות).</div>
+<h4>שלב 1: לאיזו שורה הולכת כל כתובת</h4>
+<p>4 שורות ← Group = 2 סיביות. בלוק של מילה אחת ← מספר הבלוק = הכתובת.</p>
+<table>
+<tr><th>כתובת</th><th>בינארי (3 סיביות)</th><th>Group = mod 4</th><th>Tag = div 4</th></tr>
+<tr><td>0</td><td class="mono">0|00</td><td>00 = 0</td><td>0 ← "00"</td></tr>
+<tr><td>4</td><td class="mono">1|00</td><td>00 = 0</td><td>1 ← "01"</td></tr>
+</table>
+<h4>שלב 2: מעקב אחרי המטמון</h4>
+<div class="fig">
+<svg viewBox="0 0 800 210" width="800" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+  <g text-anchor="middle">
+  <g transform="translate(10,0)">
+    <text x="45" y="16" font-weight="bold">1: 0 miss</text>
+    <rect x="0" y="24" width="30" height="20" fill="#fdecec" stroke="#888"/><text x="15" y="38">00</text><rect x="30" y="24" width="60" height="20" fill="#fdecec" stroke="#888"/><text x="60" y="38">Mem(0)</text>
+    <rect x="0" y="44" width="90" height="20" fill="#fff" stroke="#888"/><rect x="0" y="64" width="90" height="20" fill="#fff" stroke="#888"/><rect x="0" y="84" width="90" height="20" fill="#fff" stroke="#888"/>
+  </g>
+  <g transform="translate(110,0)">
+    <text x="45" y="16" font-weight="bold">2: 4 miss</text>
+    <rect x="0" y="24" width="30" height="20" fill="#fdecec" stroke="#888"/><text x="15" y="38">01</text><rect x="30" y="24" width="60" height="20" fill="#fdecec" stroke="#888"/><text x="60" y="38">Mem(4)</text>
+    <rect x="0" y="44" width="90" height="20" fill="#fff" stroke="#888"/><rect x="0" y="64" width="90" height="20" fill="#fff" stroke="#888"/><rect x="0" y="84" width="90" height="20" fill="#fff" stroke="#888"/>
+  </g>
+  <g transform="translate(210,0)">
+    <text x="45" y="16" font-weight="bold">3: 0 miss</text>
+    <rect x="0" y="24" width="30" height="20" fill="#fdecec" stroke="#888"/><text x="15" y="38">00</text><rect x="30" y="24" width="60" height="20" fill="#fdecec" stroke="#888"/><text x="60" y="38">Mem(0)</text>
+    <rect x="0" y="44" width="90" height="20" fill="#fff" stroke="#888"/><rect x="0" y="64" width="90" height="20" fill="#fff" stroke="#888"/><rect x="0" y="84" width="90" height="20" fill="#fff" stroke="#888"/>
+  </g>
+  <g transform="translate(310,0)">
+    <text x="45" y="16" font-weight="bold">4: 4 miss</text>
+    <rect x="0" y="24" width="30" height="20" fill="#fdecec" stroke="#888"/><text x="15" y="38">01</text><rect x="30" y="24" width="60" height="20" fill="#fdecec" stroke="#888"/><text x="60" y="38">Mem(4)</text>
+    <rect x="0" y="44" width="90" height="20" fill="#fff" stroke="#888"/><rect x="0" y="64" width="90" height="20" fill="#fff" stroke="#888"/><rect x="0" y="84" width="90" height="20" fill="#fff" stroke="#888"/>
+  </g>
+  <text x="480" y="60" font-size="14">… וכך עוד 4 פעמים</text>
+  <text x="400" y="140" font-size="14">כל גישה מגרשת את הבלוק שהגישה הבאה צריכה: 8 בקשות, 8 החטאות.</text>
+  <text x="400" y="165" font-size="14">3 השורות האחרות נשארות ריקות כל הזמן: המטמון לא מנוצל.</text>
+  <text x="400" y="195" font-size="12" fill="#5b6475">אדום = השורה שהוחלפה באותו צעד. בכל צעד נכתב Tag חדש ונטען בלוק חדש.</text>
+  </g>
+</svg>
+<div class="cap">איור 3: ארבעת הצעדים הראשונים של שקף 38 (כל ארבעה צעדים חוזרים על עצמם).</div>
+</div>
+<p>מסקנת השקף: נוצר <b>אפקט פינג-פונג</b>, כי כל בלוק חייב להיכנס לאותו מקום במטמון. Miss ratio = <span class="m">8/8 = 100%</span>.</p>
+
+<h2 id="dmpc">יתרונות וחסרונות מיפוי ישיר <span class="slide">שקף 39</span></h2>
+<table>
+<tr><th>יתרונות</th><th>חסרונות</th></tr>
+<tr><td class="l">אין צורך במדיניות החלפה (יש רק מקום אחד, אז ברור מי יוצא)<br>מיפוי פשוט, חומרה זולה ופשוטה יותר<br>רק Tag אחד מושווה (באסוציאטיבי: כל ה-Tags)</td><td class="l">לא מובטח ניצול של כל המטמון<br>גישה לסירוגין לבלוקים מאותה קבוצה ← החטאות כל הזמן<br>רק בלוק אחד מכל קבוצה יכול להיות במטמון בזמן נתון</td></tr>
+</table>
+<table>
+<tr><th colspan="4">לזכור: מיפוי ישיר מול אסוציאטיבי מלא</th></tr>
+<tr><th></th><th>ישיר</th><th>אסוציאטיבי מלא</th><th>שקף</th></tr>
+<tr><td>מקומות לבלוק</td><td>1</td><td>כל השורות</td><td>12</td></tr>
+<tr><td>שדות</td><td>Tag | Group | Byte</td><td>Tag | Byte</td><td>27, 36</td></tr>
+<tr><td>משווים</td><td>1</td><td>אחד לכל שורה</td><td>28, 39</td></tr>
+<tr><td>מדיניות החלפה</td><td>לא צריך</td><td>צריך</td><td>28, 39</td></tr>
+<tr><td>ניצול</td><td>לא מובטח</td><td>מלא</td><td>28, 39</td></tr>
+</table>
+<details><summary>שאלת שליפה: למה למיפוי ישיר אין צורך במדיניות החלפה?</summary>
+כי לכל בלוק יש בדיוק מקום אחד. ב-miss הבלוק החדש תמיד מחליף את מה שיושב בשורה של ה-Group שלו, ואין בין מה לבחור.</details>
+
+<h2 id="dmex">דוגמאות 1–2 <span class="slide">שקפים 40–41</span></h2>
+<h3>דוגמה 1: גודל השדות <span class="slide">שקף 40</span></h3>
+<p><b>נתונים:</b> מרחב כתובות <span class="m">2<sup>34</sup></span> (בתים), מטמון 8K (בתים), בלוק 32 בתים, מיפוי ישיר.</p>
+<h4>שלב 1: Byte</h4>
+<p><span class="m">32 = 2<sup>5</sup></span> ← <span class="m">Byte = 5</span> סיביות.</p>
+<h4>שלב 2: מספר שורות במטמון</h4>
+<p><span class="m">8K = 8·1024 = 2<sup>3</sup>·2<sup>10</sup> = 2<sup>13</sup></span> בתים. מספר שורות = גודל מטמון / גודל בלוק:</p>
+<div class="eq">2<sup>13</sup> / 2<sup>5</sup> = 2<sup>13−5</sup> = 2<sup>8</sup> = 256 ← Group = 8</div>
+<h4>שלב 3: Tag</h4>
+<div class="eq">Tag = 34 − 5 − 8 = 21</div>
+<div class="fig">
+<svg viewBox="0 0 520 90" width="520" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <g text-anchor="middle">
+  <rect x="20" y="20" width="240" height="32" fill="#e8f1fb" stroke="#0b63b6"/><text x="140" y="41">Tag 21</text>
+  <rect x="260" y="20" width="140" height="32" fill="#fff7e6" stroke="#c99520"/><text x="330" y="41">Group 8</text>
+  <rect x="400" y="20" width="100" height="32" fill="#effaf1" stroke="#3a9a52"/><text x="450" y="41">Byte 5</text>
+  <path d="M262,58 Q380,78 498,58" fill="none" stroke="#333"/><text x="380" y="85" font-size="12">INDEX (13 = log₂ גודל המטמון)</text>
+  </g>
+</svg>
+<div class="cap">איור 4: שקף 40. Group + Byte יחד = 13 סיביות = log<sub>2</sub> של גודל המטמון בבתים.</div>
+</div>
+<div class="box mine"><b class="t">קיצור שימושי</b>
+במיפוי ישיר <span class="m">Group + Byte = log<sub>2</sub>(גודל המטמון בבתים)</span>, ולכן <span class="m">Tag = רוחב כתובת − log<sub>2</sub>(גודל המטמון)</span>. כאן <span class="m">34 − 13 = 21</span> ✓.</div>
+
+<h3>דוגמה 2: איזו כתובת תחליף את הבלוק <span class="slide">שקף 41</span></h3>
+<p><b>נתונים:</b> Direct mapped, 128KB. בלוק = 32 מילים, מילה = 32 סיביות, גישה לפי בית. ה-CPU ניגש ל-<span class="mono">0x01BAF120</span> והבלוק הובא. <b>מבוקש:</b> הכתובת הקרובה ביותר שתגרום להחלפת הבלוק.</p>
+<h4>שלב 1: Byte</h4>
+<p>בלוק = <span class="m">32 מילים · 4 בתים = 128 = 2<sup>7</sup></span> בתים ← <span class="m">Byte = 7</span>.</p>
+<h4>שלב 2: Group</h4>
+<p><span class="m">128KB = 2<sup>7</sup>·2<sup>10</sup> = 2<sup>17</sup></span> בתים. שורות: <span class="m">2<sup>17</sup>/2<sup>7</sup> = 2<sup>10</sup></span> ← <span class="m">Group = 10</span>.</p>
+<h4>שלב 3: Tag</h4>
+<p>הכתובת בת 8 ספרות הקס = <span class="m">8·4 = 32</span> סיביות ← <span class="m">Tag = 32 − 10 − 7 = 15</span>.</p>
+<h4>שלב 4: פירוק הכתובת המקורית</h4>
+<p>כל ספרה הקס ← 4 סיביות: 0=0000, 1=0001, B=1011, A=1010, F=1111, 1=0001, 2=0010, 0=0000.</p>
+<div class="fig">
+<svg viewBox="0 0 800 120" width="800" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, Courier New, monospace" font-size="15">
+  <g text-anchor="middle">
+  <text x="400" y="20" font-family="Segoe UI, Arial" fill="#c0392b">0 &#160;&#160;&#160;&#160; 1 &#160;&#160;&#160;&#160; B &#160;&#160;&#160;&#160; A &#160;&#160;&#160;&#160; F &#160;&#160;&#160;&#160; 1 &#160;&#160;&#160;&#160; 2 &#160;&#160;&#160;&#160; 0</text>
+  <text x="400" y="50"><tspan fill="#0b63b6">0000 0001 1011 101</tspan><tspan fill="#3a9a52">0 1111 0001 0</tspan><tspan fill="#c0392b">010 0000</tspan></text>
+  <text x="200" y="80" font-family="Segoe UI, Arial" font-size="12" direction="ltr" fill="#0b63b6">Tag (15) = 000000011011101 = 0xDD = 221</text>
+  <text x="520" y="80" font-family="Segoe UI, Arial" font-size="12" direction="ltr" fill="#3a9a52">Group (10) = 0111100010 = 482</text>
+  <text x="720" y="80" font-family="Segoe UI, Arial" font-size="12" direction="ltr" fill="#c0392b">Byte (7) = 32</text>
+  <text x="400" y="108" font-family="Segoe UI, Arial" font-size="12" fill="#5b6475">Group: 256+128+64+32+2 = 482.&#160; Tag: 128+64+16+8+4+1 = 221 = 0xDD.&#160; Byte: 0100000 = 32.</text>
+  </g>
+</svg>
+<div class="cap">איור 5: פירוק 0x01BAF120 לשדות, באותם צבעים כמו בשקף 41 (כחול = Tag, ירוק = Group, אדום = Byte).</div>
+</div>
+<h4>שלב 5: מתי בלוק מוחלף?</h4>
+<p>במיפוי ישיר בלוק מוחלף כשמגיעה כתובת עם <b>אותו Group</b> (אותה שורה) אבל <b>Tag אחר</b>. אם גם ה-Tag זהה, זה אותו בלוק (Hit).</p>
+<h4>שלב 6: בדיקת כל תשובה</h4>
+<table>
+<tr><th>תשובה</th><th>כתובת</th><th>Tag</th><th>Group</th><th>Byte</th><th>מסקנה</th></tr>
+<tr><td>א</td><td class="mono">01BAF124</td><td>0xDD</td><td>482</td><td>36</td><td>אותו בלוק ← Hit</td></tr>
+<tr><td>ב</td><td class="mono">01BAF120</td><td>0xDD</td><td>482</td><td>32</td><td>אותה כתובת ← Hit</td></tr>
+<tr class="hl"><td>ג</td><td class="mono">01BCF100</td><td>0xDE</td><td>482</td><td>0</td><td><b>מחליף</b>; Tag גדול ב-1, Byte = 0</td></tr>
+<tr><td>ד</td><td class="mono">01DAF100</td><td>0xED</td><td>482</td><td>0</td><td>גם מחליף, אבל רחוק יותר</td></tr>
+<tr><td>ה</td><td class="mono">01BAF140</td><td>0xDD</td><td>482</td><td>64</td><td>אותו בלוק ← Hit</td></tr>
+</table>
+<p>פירוק של ג: <span class="mono">0000 0001 1011 110<b>0 1111 0001 0</b>000 0000</span> ← Tag <span class="mono">000000011011110</span> = 0xDE, Group זהה, Byte = 0.</p>
+<p>תשובת השקף: <b>ג</b>. הנימוק בשקף: "כדי שיוחלף בלוק, שדה ה-Tag צריך לגדול ב-1 עם אותו שדה Group כאשר שדה ה-Byte מאופס".</p>
+<div class="box warn"><b class="t">שימי לב: גם ד' גורמת להחלפה</b>
+גם ל-<span class="mono">01DAF100</span> יש Group 482 ו-Tag שונה (0xED), אז גם היא מחליפה את הבלוק. מה שמכריע הוא "הקרובה ביותר": ג' היא הכתובת הקטנה ביותר שגדולה מהמקורית ומחליפה את הבלוק. בשאלות כאלה צריך לבדוק את <b>כל</b> התשובות, לא לעצור בראשונה שמתאימה.</div>
+<div class="box mine"><b class="t">דרך מהירה בלי לפרק הכול</b>
+גודל המטמון הוא <span class="m">2<sup>17</sup> = 0x20000</span> בתים. שתי כתובות מתנגשות במיפוי ישיר אם ההפרש ביניהן הוא כפולה של גודל המטמון (ולא באותו בלוק). <span class="mono">0x01BCF100 − 0x01BAF100 = 0x20000</span> בדיוק ← אותו Group, Tag+1. <span class="mono">0x01DAF100 − 0x01BAF100 = 0x200000 = 16·0x20000</span> ← אותו Group, Tag+16.</div>
+
+<details><summary>נסי לבד: אותו מטמון, כתובת 0x00ABCDEF. מה ה-Group וה-Byte?</summary>
+<details><summary>שלב 1: בינארי</summary><span class="mono">0000 0000 1010 1011 1100 1101 1110 1111</span></details>
+<details><summary>שלב 2: Byte = 7 הסיביות הנמוכות</summary><span class="mono">110 1111</span> = 64+32+8+4+2+1 = <b>111</b></details>
+<details><summary>שלב 3: Group = 10 הסיביות הבאות (16…7)</summary>סיביות 16…7: <span class="mono">1 1100 1101 1</span> = 512+256+128+16+8+2+1 = <b>923</b>. Tag = 15 הסיביות העליונות: <span class="mono">000 0000 0101 0101</span> = 0x55 = 85.</details>
+</details>
+
+<h2 id="nway">N-Way Set Associative וספקטרום האסוציאטיביות <span class="slide">שקפים 42–44</span></h2>
+<div class="box def"><b class="t">הגדרה <span class="slide">שקף 42</span></b>
+<b>N-Way Set Associative:</b> שילוב של מיפוי ישיר ואסוציאטיבי. הזיכרון מחולק לקבוצות (Groups/Sets). במטמון יש <b>N מטמונים</b> (N "דרכים"), ולכן N בלוקים בכל קבוצה. כל בלוק ממופה לקבוצה <b>אחת</b> בלבד לפי מספר ה-Group (כמו בישיר), אבל יכול לשבת <b>בכל אחד מ-N הבלוקים</b> שבה (כמו באסוציאטיבי).<br>
+יש N עמודות של cache memory, Tag memory ו-Valid bit. ה-Tag של הכתובת מושווה <b>במקביל</b> ל-N ה-Tags של אותה שורה ← <b>N משווים</b>. זול יותר מאסוציאטיבי מלא.</div>
+
+<h4>הנוסחאות (השלמה שלי, לפי שקפים 44 ו-47)</h4>
+<div class="eq">מספר קבוצות = (בלוקים במטמון) / N &nbsp;&nbsp;⇒&nbsp;&nbsp; Group = log<sub>2</sub>(בלוקים במטמון / N)</div>
+<div class="eq">Tag = רוחב כתובת − Group − Byte &nbsp;&nbsp;,&nbsp;&nbsp; קבוצה = מספר בלוק mod מספר הקבוצות</div>
+
+<div class="fig">
+<svg viewBox="0 0 800 250" width="800" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+  <g text-anchor="middle">
+  <text x="90" y="18" font-weight="bold">1-way (ישיר): 8 קבוצות</text>
+  <g><rect x="40" y="26" width="100" height="16" fill="#fff" stroke="#888"/><rect x="40" y="42" width="100" height="16" fill="#fff" stroke="#888"/><rect x="40" y="58" width="100" height="16" fill="#fff" stroke="#888"/><rect x="40" y="74" width="100" height="16" fill="#fff" stroke="#888"/><rect x="40" y="90" width="100" height="16" fill="#fff" stroke="#888"/><rect x="40" y="106" width="100" height="16" fill="#fff" stroke="#888"/><rect x="40" y="122" width="100" height="16" fill="#fff" stroke="#888"/><rect x="40" y="138" width="100" height="16" fill="#fff" stroke="#888"/></g>
+  <text x="300" y="18" font-weight="bold">2-way: 4 קבוצות</text>
+  <g><rect x="220" y="26" width="80" height="16" fill="#fff" stroke="#888"/><rect x="300" y="26" width="80" height="16" fill="#fff" stroke="#888"/><rect x="220" y="42" width="80" height="16" fill="#fff" stroke="#888"/><rect x="300" y="42" width="80" height="16" fill="#fff" stroke="#888"/><rect x="220" y="58" width="80" height="16" fill="#fff" stroke="#888"/><rect x="300" y="58" width="80" height="16" fill="#fff" stroke="#888"/><rect x="220" y="74" width="80" height="16" fill="#fff" stroke="#888"/><rect x="300" y="74" width="80" height="16" fill="#fff" stroke="#888"/></g>
+  <text x="600" y="18" font-weight="bold">4-way: 2 קבוצות</text>
+  <g><rect x="440" y="26" width="80" height="16" fill="#fff" stroke="#888"/><rect x="520" y="26" width="80" height="16" fill="#fff" stroke="#888"/><rect x="600" y="26" width="80" height="16" fill="#fff" stroke="#888"/><rect x="680" y="26" width="80" height="16" fill="#fff" stroke="#888"/><rect x="440" y="42" width="80" height="16" fill="#fff" stroke="#888"/><rect x="520" y="42" width="80" height="16" fill="#fff" stroke="#888"/><rect x="600" y="42" width="80" height="16" fill="#fff" stroke="#888"/><rect x="680" y="42" width="80" height="16" fill="#fff" stroke="#888"/></g>
+  <text x="400" y="185" font-weight="bold">8-way = אסוציאטיבי מלא: קבוצה אחת</text>
+  <g><rect x="80" y="195" width="80" height="18" fill="#fff" stroke="#888"/><rect x="160" y="195" width="80" height="18" fill="#fff" stroke="#888"/><rect x="240" y="195" width="80" height="18" fill="#fff" stroke="#888"/><rect x="320" y="195" width="80" height="18" fill="#fff" stroke="#888"/><rect x="400" y="195" width="80" height="18" fill="#fff" stroke="#888"/><rect x="480" y="195" width="80" height="18" fill="#fff" stroke="#888"/><rect x="560" y="195" width="80" height="18" fill="#fff" stroke="#888"/><rect x="640" y="195" width="80" height="18" fill="#fff" stroke="#888"/></g>
+  <text x="400" y="240" fill="#5b6475">כל תא = Tag + Data. אותם 8 בלוקים; ככל ש-N גדל, יש פחות קבוצות (Group קצר יותר) ויותר משווים (Tag ארוך יותר).</text>
+  </g>
+</svg>
+<div class="cap">איור 6: ספקטרום האסוציאטיביות, לפי שקף 43, למטמון של 8 בלוקים.</div>
+</div>
+
+<h3>2-Way עם 512 שורות <span class="slide">שקף 44</span></h3>
+<p>אותו זיכרון כמו בשקף 36 (8192 בלוקים של 8 בתים, כתובת 16 סיביות), אבל עכשיו שני מטמונים של 256 שורות. כתובת: <b>Tag 5 | Set 8 | Byte 3</b>. בשקף: בקבוצה 0 יושבים 512 (Tag 2) ו-7680 (Tag 30); בקבוצה 1 יושבים 513 (Tag 2) ו-2304 (Tag 9). שני בלוקים מאותה קבוצה יכולים להיות במטמון <b>בו-זמנית</b>.</p>
+<div class="box warn"><b class="t">בדיקה של האיור בשקף 44</b>
+<span class="m">2304 = 9·256 + 0</span>, כלומר בלוק 2304 שייך לקבוצה <b>0</b> ולא לקבוצה 1 (בשקף 36 הוא הופיע כ-2305 בקבוצה 1). <span class="m">513 = 2·256 + 1</span> אכן בקבוצה 1 עם Tag 2. כנראה שבשקף 44 הייתה צריכה להופיע 2305. העיקרון לא משתנה.</div>
+
+<details><summary>שאלת שליפה: מטמון של 64 בלוקים, 4-way. כמה קבוצות, וכמה סיביות Group?</summary>
+<span class="m">64/4 = 16</span> קבוצות ← <span class="m">Group = log<sub>2</sub>16 = 4</span>.</details>
+
+<h2 id="nwayex">דוגמה 2-way, מטמון 4-way ודוגמת 8-way <span class="slide">שקפים 45–47</span></h2>
+<h3>אותה מחרוזת ב-2-way <span class="slide">שקף 45</span></h3>
+<p><b>נתונים:</b> מטמון של 4 בלוקים: 2 מטמונים, 2 בלוקים בכל אחד ← <b>2 קבוצות</b>. מחרוזת: <span class="mono">0 4 0 4 0 4 0 4</span>.</p>
+<p>(אותה הערה כמו בשקף 38: האיור מתאים לבלוקים של מילה אחת, Tag = כתובת div 2.)</p>
+<h4>שלב 1: לאיזו קבוצה</h4>
+<table>
+<tr><th>כתובת</th><th>בינארי</th><th>Set = mod 2</th><th>Tag = div 2</th></tr>
+<tr><td>0</td><td class="mono">000|0</td><td>0</td><td>000</td></tr>
+<tr><td>4</td><td class="mono">010|0</td><td>0</td><td>010</td></tr>
+</table>
+<h4>שלב 2: מעקב</h4>
+<div class="fig">
+<svg viewBox="0 0 800 170" width="800" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+  <g text-anchor="middle">
+  <g transform="translate(20,0)"><text x="90" y="16" font-weight="bold">1: 0 miss</text>
+    <text x="-8" y="38">0</text><rect x="0" y="24" width="35" height="22" fill="#fdecec" stroke="#888"/><text x="17" y="39">000</text><rect x="35" y="24" width="55" height="22" fill="#fdecec" stroke="#888"/><text x="62" y="39">Mem(0)</text><rect x="95" y="24" width="90" height="22" fill="#fff" stroke="#888"/>
+    <text x="-8" y="60">1</text><rect x="0" y="46" width="90" height="22" fill="#fff" stroke="#888"/><rect x="95" y="46" width="90" height="22" fill="#fff" stroke="#888"/></g>
+  <g transform="translate(220,0)"><text x="90" y="16" font-weight="bold">2: 4 miss</text>
+    <rect x="0" y="24" width="35" height="22" fill="#fff" stroke="#888"/><text x="17" y="39">000</text><rect x="35" y="24" width="55" height="22" fill="#fff" stroke="#888"/><text x="62" y="39">Mem(0)</text><rect x="95" y="24" width="35" height="22" fill="#fdecec" stroke="#888"/><text x="112" y="39">010</text><rect x="130" y="24" width="55" height="22" fill="#fdecec" stroke="#888"/><text x="157" y="39">Mem(4)</text>
+    <rect x="0" y="46" width="90" height="22" fill="#fff" stroke="#888"/><rect x="95" y="46" width="90" height="22" fill="#fff" stroke="#888"/></g>
+  <g transform="translate(420,0)"><text x="90" y="16" font-weight="bold">3: 0 hit</text>
+    <rect x="0" y="24" width="35" height="22" fill="#effaf1" stroke="#888"/><text x="17" y="39">000</text><rect x="35" y="24" width="55" height="22" fill="#effaf1" stroke="#888"/><text x="62" y="39">Mem(0)</text><rect x="95" y="24" width="35" height="22" fill="#fff" stroke="#888"/><text x="112" y="39">010</text><rect x="130" y="24" width="55" height="22" fill="#fff" stroke="#888"/><text x="157" y="39">Mem(4)</text>
+    <rect x="0" y="46" width="90" height="22" fill="#fff" stroke="#888"/><rect x="95" y="46" width="90" height="22" fill="#fff" stroke="#888"/></g>
+  <g transform="translate(620,0)"><text x="90" y="16" font-weight="bold">4: 4 hit</text>
+    <rect x="0" y="24" width="35" height="22" fill="#fff" stroke="#888"/><text x="17" y="39">000</text><rect x="35" y="24" width="55" height="22" fill="#fff" stroke="#888"/><text x="62" y="39">Mem(0)</text><rect x="95" y="24" width="35" height="22" fill="#effaf1" stroke="#888"/><text x="112" y="39">010</text><rect x="130" y="24" width="55" height="22" fill="#effaf1" stroke="#888"/><text x="157" y="39">Mem(4)</text>
+    <rect x="0" y="46" width="90" height="22" fill="#fff" stroke="#888"/><rect x="95" y="46" width="90" height="22" fill="#fff" stroke="#888"/></g>
+  <text x="400" y="105" font-size="14">צעדים 5–8: כולם hit (שני הבלוקים יושבים יחד בקבוצה 0).</text>
+  <text x="400" y="130" font-size="14">8 בקשות, 2 החטאות. Miss ratio = 2/8 = 25% (במקום 100% בישיר).</text>
+  <text x="400" y="158" font-size="12" fill="#5b6475">עמודה שמאלית = דרך 0, ימנית = דרך 1. שורה עליונה = קבוצה 0. אדום = נטען, ירוק = hit.</text>
+  </g>
+</svg>
+<div class="cap">איור 7: שקף 45 צעד אחר צעד.</div>
+</div>
+<p>מסקנת השקף: ה-2-way <b>פותר את אפקט הפינג-פונג</b>, כי יש עכשיו 2 מקומות לבלוקים מאותה קבוצה.</p>
+
+<h3>Four-Way Set Associative <span class="slide">שקף 46</span></h3>
+<p>כתובת של 32 סיביות: <b>Tag 22</b> (סיביות 31–10), <b>Index 8</b> (סיביות 9–2, 256 קבוצות). ה-Tag מושווה במקביל ל-4 ה-Tags של הקבוצה. במקרה של התאמה, ה-Tri-state של הבלוק שעבורו התקבל hit מעביר אותו ל-MUX 4→1, ושדה ה-byte בוחר את המילה. Hit = OR של ארבע התוצאות (משווה AND Valid).</p>
+<div class="box mine"><b class="t">מה עם 2 הסיביות הנמוכות?</b>
+<span class="m">32 − 22 − 8 = 2</span> סיביות (1–0) הן Byte בתוך מילה: <span class="m">2<sup>2</sup> = 4</span> בתים. כלומר בשקף הזה הבלוק הוא מילה אחת של 32 סיביות. נפח הנתונים: <span class="m">4 דרכים · 256 קבוצות · 4 בתים = 4096 בתים = 4KB</span>.</div>
+
+<h3>דוגמה: 8-way <span class="slide">שקף 47</span></h3>
+<p><b>נתונים:</b> 8-way set associative. <span class="m">Byte = 4, Group = 7, Tag = 5</span>. לחשב רק את רגיסטרי הנתונים (בלי Tag, Valid וכו').</p>
+<h4>שלב 1: גודל בלוק</h4>
+<p>Byte = 4 ← <span class="m">2<sup>4</sup> = 16</span> בתים בבלוק.</p>
+<h4>שלב 2: מספר בלוקים במטמון</h4>
+<p>Group = 7 ← <span class="m">2<sup>7</sup> = 128</span> קבוצות. בכל קבוצה 8 בלוקים (8-way):</p>
+<div class="eq">2<sup>3</sup> · 2<sup>7</sup> = 2<sup>10</sup> = 1024 בלוקים</div>
+<h4>שלב 3: גודל המטמון</h4>
+<div class="eq">2<sup>4</sup> · 2<sup>10</sup> = 2<sup>14</sup> בתים = 16KB</div>
+<h4>שלב 4: הזיכרון הראשי</h4>
+<p>כתובת: <span class="m">5 + 7 + 4 = 16</span> סיביות ← זיכרון של <span class="m">2<sup>16</sup></span> בתים ← <span class="m">2<sup>16</sup>/2<sup>4</sup> = 2<sup>12</sup></span> בלוקים.</p>
+<h4>שלב 5: בדיקת התשובות</h4>
+<table>
+<tr><th>תשובה</th><th>טענה</th><th>נכון?</th></tr>
+<tr><td>א</td><td>גודל המטמון 2<sup>7</sup> בתים</td><td>לא (זה מספר הקבוצות)</td></tr>
+<tr class="hl"><td>ב</td><td>גודל המטמון 2<sup>14</sup> בתים</td><td><b>כן</b></td></tr>
+<tr><td>ג</td><td>2<sup>10</sup> בלוקים ב-MM</td><td>לא (זה מספר הבלוקים <b>במטמון</b>)</td></tr>
+<tr><td>ד</td><td>2<sup>28</sup> בלוקים ב-MM</td><td>לא (2<sup>12</sup>)</td></tr>
+<tr><td>ה</td><td>שתיים נכונות</td><td>לא</td></tr>
+</table>
+<div class="box warn"><b class="t">המלכודות בשאלה</b>
+תשובות א' וג' בנויות על טעויות נפוצות: לשכוח להכפיל ב-N (א'), או לבלבל בין מספר הבלוקים במטמון למספר הבלוקים בזיכרון (ג').</div>
+
+<details><summary>שאלת שליפה: אותה כתובת (5/7/4), אבל 2-way. מה גודל המטמון?</summary>
+<span class="m">2 · 2<sup>7</sup> = 2<sup>8</sup></span> בלוקים, ו-<span class="m">2<sup>8</sup> · 2<sup>4</sup> = 2<sup>12</sup></span> בתים = 4KB.</details>
+
+<h2 id="levels">גודל המטמון ומטמון רב-רמתי <span class="slide">שקפים 48–51</span></h2>
+<p><span class="slide">שקף 48</span> מטמון גדול נותן hit ratio טוב יותר, אבל כשהוא גדול מדי הוא צורך הרבה אנרגיה וזמן הגישה שלו מתארך. <b>הפתרון:</b> כמה רמות. L1 קטן ומהיר (מחזורים בודדים), ואחריו L2 ו-L3, גדולים ואיטיים יותר, ואז הזיכרון הראשי.</p>
+<p>המעבד פונה קודם ל-L1. ב-miss ממשיך ל-L2, וכן הלאה, עד שהכתובת נמצאת באחת הרמות או בזיכרון. <b>אחרי hit ברמה מסוימת לא פונים לרמה שמתחתיה.</b></p>
+
+<h3>AMAT <span class="slide">שקפים 49–50</span></h3>
+<div class="eq">2 רמות: AMAT = L1 + MR1 · (L2 + MR2 · Memory)</div>
+<div class="eq">3 רמות: AMAT = L1 + MR1 · [L2 + MR2 · (L3 + MR3 · Memory)]</div>
+<p>L1, L2, L3 = זמני ה-hit של כל רמה. MR1, MR2, MR3 = יחסי ה-miss של כל רמה. Memory = זמן הגישה לזיכרון הראשי.</p>
+<div class="box intu"><b class="t">למה הנוסחה נראית כך</b>
+כל גישה משלמת בוודאות את L1. רק בשבר MR1 של הגישות ממשיכים ל-L2 ומשלמים את L2. מתוכן, רק בשבר MR2 ממשיכים לזיכרון. מכאן הקינון: כל רמה "עטופה" ביחס ה-miss של הרמה שמעליה.</div>
+<div class="box warn"><b class="t">שימי לב: זה לא אותו מודל כמו h·T<sub>C</sub> + (1−h)·T<sub>M</sub></b>
+ב-AMAT זמן ה-hit של L1 <b>תמיד</b> משולם (גם ב-miss בודקים קודם את L1), ולכן אין מקדם h לפניו. בנוסחה של הרצאה 10, <span class="m">T<sub>M</sub></span> הוא הזמן <b>הכולל</b> של גישה שהסתיימה ב-miss, ולכן כופלים ב-h. שתי הנוסחאות נכונות, כל אחת לפי ההגדרה של הזמנים בה. בשאלה, בדקי איזו הגדרה נתונה.</div>
+
+<h3>תרגיל-דוגמה <span class="slide">שקף 51</span></h3>
+<p><b>נתונים:</b> L1 hit time = 2T, L1 hit rate = 90%, L2 hit time = 50T, L2 hit rate = 80%, זיכרון ראשי 200T.</p>
+<h4>שלב 1: יחסי miss</h4>
+<p><span class="m">MR1 = 1 − 0.9 = 0.1</span>, <span class="m">MR2 = 1 − 0.8 = 0.2</span>.</p>
+<h4>שלב 2: מהפנים החוצה</h4>
+<p>הסוגריים הפנימיים: <span class="m">L2 + MR2·Memory = 50 + 0.2·200 = 50 + 40 = 90T</span>.</p>
+<h4>שלב 3: הרמה החיצונית</h4>
+<div class="eq">AMAT = 2 + 0.1 · 90 = 2 + 9 = 11T</div>
+<div class="box mine"><b class="t">מה היה בלי L2?</b>
+<span class="m">AMAT = 2 + 0.1·200 = 2 + 20 = 22T</span>. L2 חוסך חצי מהזמן הממוצע (Speed-Up של <span class="m">22/11 = 2</span>, כלומר 200%).</div>
+
+<details><summary>נסי לבד: 3 רמות. L1 = 1T (MR 0.05), L2 = 10T (MR 0.2), L3 = 40T (MR 0.5), Memory = 200T</summary>
+<details><summary>שלב 1: הסוגריים הפנימיים</summary><span class="m">L3 + MR3·Mem = 40 + 0.5·200 = 140T</span></details>
+<details><summary>שלב 2: רמה אמצעית</summary><span class="m">L2 + MR2·140 = 10 + 0.2·140 = 10 + 28 = 38T</span></details>
+<details><summary>שלב 3: תוצאה</summary><span class="m">AMAT = 1 + 0.05·38 = 1 + 1.9 = 2.9T</span></details>
+</details>
+
+<h2 id="incl">מדיניות עדכון, עקרון ההכלה וטבלת האירועים <span class="slide">שקפים 52–54</span></h2>
+<h3>מדיניות עדכון ברמות <span class="slide">שקף 52</span></h3>
+<table>
+<tr><th>מדיניות</th><th>בזמן כתיבה</th><th>כשהבלוק יוצא מהמטמון</th></tr>
+<tr><td><b>Write back</b></td><td>מעדכנים רק את הרמה הנוכחית</td><td>אז מעדכנים את שאר הרמות</td></tr>
+<tr><td><b>Write through</b></td><td>מעדכנים את הרמה הנוכחית וגם את כל הרמות שמתחתיה</td><td>אין צורך לעדכן</td></tr>
+</table>
+
+<h3>עקרון ההכלה <span class="slide">שקף 53</span></h3>
+<div class="box def"><b class="t">הגדרה</b>
+<b>עקרון ההכלה (Inclusion):</b> כל רמה מכילה את כל הנתונים שנמצאים ברמות שמעליה. בלוק שנמצא ברמה גבוהה (קרובה למעבד) נמצא גם בכל הרמות שמתחתיו. כלומר <span class="m">L1 ⊆ L2 ⊆ L3 ⊆ Memory</span>.</div>
+<ul>
+<li>מפשט את הפרוטוקולים בין הרמות.</li>
+<li>פינוי בלוק מרמה נמוכה גורר פינוי של אותו בלוק גם מהרמות הגבוהות.</li>
+<li>לפני שרמה מוחקת נתון, היא "מסתכלת" על הרמה שמעליה. אם הנתון שם, מוחקים אותו קודם. זו פעולת <b>snoop</b> (חטטנות).</li>
+</ul>
+<div class="fig">
+<svg viewBox="0 0 520 200" width="520" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <g text-anchor="middle">
+  <rect x="20" y="20" width="480" height="170" rx="10" fill="#f5f7fb" stroke="#888"/><text x="460" y="45">Memory</text>
+  <rect x="50" y="55" width="340" height="125" rx="10" fill="#fff7e6" stroke="#c99520"/><text x="355" y="80">L3</text>
+  <rect x="80" y="90" width="220" height="80" rx="10" fill="#effaf1" stroke="#3a9a52"/><text x="270" y="115">L2</text>
+  <rect x="110" y="120" width="110" height="40" rx="10" fill="#e8f1fb" stroke="#0b63b6"/><text x="165" y="145">L1</text>
+  </g>
+</svg>
+<div class="cap">איור 8 (שלי): עקרון ההכלה כקבוצות מקוננות.</div>
+</div>
+
+<h3>אילו רצפי אירועים אפשריים <span class="slide">שקף 54</span></h3>
+<p>האירועים מתוארים לפי הסדר L1, אחר כך L2, ובסוף L3. משבצת ריקה = לא הייתה פנייה לרמה הזאת.</p>
+<div class="box mine"><b class="t">שלושה כללים שמכריעים כל שורה</b>
+<ol>
+<li><b>אחרי H עוצרים:</b> אחרי hit אין פנייה לרמה מתחת. לכן אחרי H חייבות לבוא רק משבצות ריקות.</li>
+<li><b>אחרי M ממשיכים:</b> אחרי miss חייבים לפנות לרמה הבאה (אין משבצת ריקה מיד אחרי M, חוץ מאחרי L3 שאחריו הזיכרון).</li>
+<li><b>מתחילים מ-L1 ולא מדלגים:</b> L1 תמיד מופיע, ואין קפיצה מעל רמה.</li>
+</ol>
+עקרון ההכלה מוסיף סיבה: H ב-L1 ואז M ב-L2 אומר שהבלוק ב-L1 ולא ב-L2, בסתירה ל-L1 ⊆ L2.</div>
+<table>
+<tr><th>L1</th><th>L2</th><th>L3</th><th>אפשרי?</th><th>נימוק (לפי השקף)</th><th>כלל</th></tr>
+<tr><td>H</td><td>H</td><td>H</td><td>לא</td><td class="l">אחרי פגיעה ברמה הראשונה לא פונים לרמה שמתחתיה</td><td>1</td></tr>
+<tr><td>H</td><td>M</td><td></td><td>לא</td><td class="l">אחרי פגיעה לא פונים למטה; בנוסף סתירה להכלה</td><td>1 + הכלה</td></tr>
+<tr><td>M</td><td>H</td><td></td><td>כן</td><td class="l">הבלוק נמצא ברמה השנייה</td><td>—</td></tr>
+<tr><td></td><td>M</td><td>H</td><td>לא</td><td class="l">חייבים לעבור דרך הרמה הראשונה</td><td>3</td></tr>
+<tr><td>H</td><td></td><td></td><td>כן</td><td class="l">הבלוק נמצא ברמה הראשונה</td><td>—</td></tr>
+<tr><td>M</td><td>M</td><td>M</td><td>כן</td><td class="l">הבלוק נמצא בזיכרון המרכזי</td><td>—</td></tr>
+<tr><td>M</td><td>H</td><td>M</td><td>לא</td><td class="l">אחרי פגיעה לא פונים למטה; בנוסף סתירה להכלה</td><td>1 + הכלה</td></tr>
+<tr><td>M</td><td>H</td><td>H</td><td>לא</td><td class="l">אחרי פגיעה לא פונים למטה</td><td>1</td></tr>
+<tr><td>M</td><td>M</td><td>H</td><td>כן</td><td class="l">הבלוק נמצא ברמה השלישית</td><td>—</td></tr>
+<tr><td>M</td><td>M</td><td></td><td>לא</td><td class="l">חסרה פנייה לרמה השלישית אחרי ההחטאות</td><td>2</td></tr>
+<tr><td>M</td><td></td><td>H</td><td>לא</td><td class="l">חייבים לעבור דרך הרמה השנייה</td><td>3</td></tr>
+</table>
+<p>יש בדיוק <b>4 רצפים אפשריים</b>: H, MH, MMH, MMM.</p>
+
+<h2 id="ex1">תרגיל 1: מטמון היררכי ועקרון ההכלה <span class="slide">שקפים 55–56</span></h2>
+<p><b>השאלה:</b> מטמון של שתי רמות שמקיים את עקרון ההכלה (L1 קרוב למעבד, L2 מתחתיו). כל מקרה נבחן <b>ביחס למטמון לא היררכי</b> עם רק אחת הרמות (L1 או L2) באותה תצורה.</p>
+<ul>
+<li>מקרה א: L1 ו-L2 באותו גודל.</li>
+<li>מקרה ב: L2 גדול מ-L1, וזמן הגישה ב-hit זהה.</li>
+<li>מקרה ג: זמן הגישה ל-L2 זהה לזמן הגישה לזיכרון הראשי.</li>
+</ul>
+<p>איזה משפט הכי מדויק? (א' עד ה': ההיררכי טוב יותר במקרים מסוימים; ו': בשלושת המקרים ההיררכי <b>לא</b> טוב יותר.)</p>
+<h4>מקרה א: |L1| = |L2|</h4>
+<p>לפי עקרון ההכלה <span class="m">L1 ⊆ L2</span>, ובאותו גודל זה אומר <span class="m">L1 = L2</span> (אותו מידע בדיוק). Miss ב-L1 ← בטוח Miss ב-L2. כלומר L2 רק מוסיף זמן בדיקה ולא חוסך אף גישה לזיכרון. <b>אין שיפור</b> (אין צורך ב-L2).</p>
+<h4>מקרה ב: |L1| &lt; |L2|, אותו זמן hit</h4>
+<p>L1 הוא תת-קבוצה של L2, ול-L2 יש גם מידע נוסף. כל מה ש-L1 נותן, L2 נותן באותו זמן, ועוד יותר. לכן אין טעם ב-L1: מטמון של L2 לבד טוב לפחות כמו ההיררכי. <b>אין שיפור</b> (יש צורך רק ב-L2).</p>
+<h4>מקרה ג: זמן L2 = זמן הזיכרון</h4>
+<p>מה ש-L2 מספק, הזיכרון מספק באותו זמן. אפשר לוותר על L2 ולעבוד מול הזיכרון. <b>אין שיפור</b>.</p>
+<h4>מסקנה</h4>
+<p>תשובה <b>ו'</b>: בשלושת המקרים המטמון ההיררכי אינו טוב יותר.</p>
+<div class="box mine"><b class="t">מה כן צריך כדי ש-L2 יעזור</b>
+L2 עוזר רק אם הוא <b>גדול</b> יותר מ-L1 (אחרת אין לו מה להוסיף בגלל ההכלה) ו<b>מהיר</b> יותר מהזיכרון (אחרת אין חיסכון), וגם L1 <b>מהיר</b> יותר מ-L2 (אחרת L1 מיותר). זה בדיוק ההפך משלושת המקרים.</div>
+
+<h2 id="ex2">תרגיל 2: איזה מטמון הכי מהיר <span class="slide">שקפים 57–58</span></h2>
+<table>
+<tr><th></th><th>סוג</th><th>בלוק W (bytes)</th><th>Data Read Miss</th><th>Instruction Fetch Miss</th></tr>
+<tr><td>מטמון 1</td><td>Direct Mapped</td><td>1</td><td>8%</td><td>4%</td></tr>
+<tr><td>מטמון 2</td><td>Direct Mapped</td><td>4</td><td>5%</td><td>2%</td></tr>
+<tr><td>מטמון 3</td><td>2-way</td><td>4</td><td>4%</td><td>2%</td></tr>
+</table>
+<p>לכל פקודה גישה אחת להבאת הפקודה, ו<b>רבע</b> מהפקודות ניגשות גם לנתון. Hit = 1. Miss = <span class="m">3 + 2W</span>.</p>
+<h4>שלב 1: חלוקת הגישות</h4>
+<p>על כל 4 פקודות: 4 גישות לפקודות + <span class="m">4·¼ = 1</span> גישה לנתון = 5 גישות. לכן <span class="m">4/5 = 0.8</span> מהגישות לפקודות ו-<span class="m">1/5 = 0.2</span> לנתונים.</p>
+<h4>שלב 2: miss rate משולב (ממוצע משוקלל)</h4>
+<div class="eq">Cache 1: 0.8·4% + 0.2·8% = 3.2% + 1.6% = 4.8%</div>
+<div class="eq">Cache 2: 0.8·2% + 0.2·5% = 1.6% + 1.0% = 2.6%</div>
+<div class="eq">Cache 3: 0.8·2% + 0.2·4% = 1.6% + 0.8% = 2.4%</div>
+<h4>שלב 3: זמן miss לכל מטמון</h4>
+<p><span class="m">T<sub>M</sub> = 3 + 2W</span>: מטמון 1 (W=1): <span class="m">3 + 2 = 5</span>. מטמונים 2, 3 (W=4): <span class="m">3 + 8 = 11</span>.</p>
+<h4>שלב 4: זמן ממוצע</h4>
+<p>נוסחה: <span class="m">T<sub>av</sub> = h·T<sub>C</sub> + (1−h)·T<sub>M</sub></span>, עם <span class="m">T<sub>C</sub> = 1</span>.</p>
+<div class="eq">Cache 1: 0.952·1 + 0.048·5 = 0.952 + 0.240 = 1.192</div>
+<div class="eq">Cache 2: 0.974·1 + 0.026·11 = 0.974 + 0.286 = 1.260</div>
+<div class="eq">Cache 3: 0.976·1 + 0.024·11 = 0.976 + 0.264 = 1.240</div>
+<h4>שלב 5: מסקנה</h4>
+<p>הכי מהיר: מטמון 1 (1.192). הכי איטי: מטמון 2 (1.26). תשובה <b>א'</b>.</p>
+<div class="box warn"><b class="t">הלקח</b>
+למטמון 1 יש את ה-miss rate <b>הגרוע</b> ביותר, ובכל זאת הוא הכי מהיר, כי ה-miss שלו זול (בלוק קטן = העברה קצרה). זה בדיוק שקף 25: בלוק גדול מקטין החטאות אבל מגדיל את זמן ההעברה. אל תבחרי מטמון רק לפי miss rate.</div>
+
+<h2 id="ex3">תרגיל 3: hit ratio מתוך Speed-Up <span class="slide">שקף 59</span></h2>
+<p><b>נתונים:</b> Direct mapped. Hit = 30ns, Miss = 80ns. בלי מטמון: 70ns. Speed-Up = 140%. <b>מבוקש:</b> hit ratio.</p>
+<h4>שלב 1: זמן עם מטמון כפונקציה של h</h4>
+<div class="eq">T<sub>with</sub> = h·30 + (1−h)·80 = 30h + 80 − 80h = 80 − 50h</div>
+<h4>שלב 2: משוואת Speed-Up</h4>
+<div class="eq">70 / (80 − 50h) · 100% = 140% &nbsp;⇒&nbsp; 70 / (80 − 50h) = 1.4</div>
+<h4>שלב 3: פתרון</h4>
+<p><span class="m">80 − 50h = 70/1.4 = 50</span> ← <span class="m">50h = 80 − 50 = 30</span> ← <span class="m">h = 30/50 = 0.6</span>.</p>
+<h4>שלב 4: בדיקה</h4>
+<p><span class="m">T<sub>with</sub> = 0.6·30 + 0.4·80 = 18 + 32 = 50</span>, ו-<span class="m">70/50 = 1.4 = 140%</span> ✓. תשובה <b>ב'</b>.</p>
+<div class="box warn"><b class="t">שימי לב</b>
+זמן ה-miss כאן (80ns) גדול מזמן הגישה בלי מטמון (70ns), כי בודקים קודם את המטמון ואז מביאים בלוק. לכן מטמון עם hit ratio נמוך מדי היה <b>מאט</b>: עם <span class="m">h &lt; 0.2</span> מקבלים <span class="m">80 − 50h &gt; 70</span>.</div>
+
+<h2 id="ex4">תרגיל 4: קריאה ממטמון ישיר נתון <span class="slide">שקף 60</span></h2>
+<p><b>נתונים:</b> Direct Mapped, מילה = בית אחד, בלוק = 2 בתים, 8 שורות (Index 0–7). המעבד קורא מכתובת <span class="mono">0x0F4</span>.</p>
+<table>
+<tr><th>Index</th><th>V</th><th>TAG</th><th>Byte #1</th><th>Byte #0</th><th>Dirty</th></tr>
+<tr><td>0</td><td>1</td><td>0x08</td><td>0x04</td><td>0x0A</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0xA0</td><td>0xFF</td><td>0x0F</td><td>1</td></tr>
+<tr class="hl"><td>2</td><td>1</td><td>0x0F</td><td>0x05</td><td><b>0xFF</b></td><td>1</td></tr>
+<tr><td>3</td><td>1</td><td>0x0A</td><td>0x00</td><td>0x01</td><td>0</td></tr>
+<tr><td>4</td><td>1</td><td>0x14</td><td>0x04</td><td>0x0A</td><td>0</td></tr>
+<tr><td>5</td><td>1</td><td>0x17</td><td>0xFF</td><td>0x0F</td><td>0</td></tr>
+<tr><td>6</td><td>1</td><td>0x12</td><td>0x05</td><td>0xFF</td><td>1</td></tr>
+<tr><td>7</td><td>1</td><td>0x04</td><td>0x00</td><td>0x01</td><td>0</td></tr>
+</table>
+<p>תכולת הזיכרון הראשי: <span class="mono">0x0BE: 0x10, 0x0F4: 0xB5, 0x12D: 0xA5, 0x148: 0x0A</span>.</p>
+<h4>שלב 1: השדות</h4>
+<p>בלוק של 2 בתים ← <span class="m">Byte = log<sub>2</sub>2 = 1</span>. 8 שורות ← <span class="m">Group = log<sub>2</sub>8 = 3</span>. הכתובת 3 ספרות הקס = 12 סיביות ← <span class="m">Tag = 12 − 3 − 1 = 8</span>.</p>
+<h4>שלב 2: בינארי</h4>
+<p><span class="mono">0x0F4</span>: 0 = 0000, F = 1111, 4 = 0100 ← <span class="mono">0000 1111 0100</span>.</p>
+<div class="fig">
+<svg viewBox="0 0 560 90" width="560" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, Courier New, monospace" font-size="16">
+  <g text-anchor="middle">
+  <rect x="40" y="15" width="260" height="34" fill="#e8f1fb" stroke="#0b63b6"/><text x="170" y="38">0000 1111</text>
+  <rect x="300" y="15" width="120" height="34" fill="#fff7e6" stroke="#c99520"/><text x="360" y="38">010</text>
+  <rect x="420" y="15" width="60" height="34" fill="#effaf1" stroke="#3a9a52"/><text x="450" y="38">0</text>
+  <text x="170" y="75" font-family="Segoe UI, Arial" font-size="13">Tag = 0x0F</text><text x="360" y="75" font-family="Segoe UI, Arial" font-size="13">Group = 2</text><text x="450" y="75" font-family="Segoe UI, Arial" font-size="13">Byte = 0</text>
+  </g>
+</svg>
+<div class="cap">איור 9: פירוק 0x0F4 (שקף 60).</div>
+</div>
+<h4>שלב 3: בדיקה במטמון</h4>
+<p>שורה 2: Tag = 0x0F ✓ (שווה ל-Tag של הכתובת), V = 1 ✓ ← <b>Hit</b>. Byte = 0 ← העמודה <b>Byte #0</b> = <b>0xFF</b>.</p>
+<h4>שלב 4: מסקנה</h4>
+<p>תשובה <b>א': 0xFF</b>.</p>
+<div class="box warn"><b class="t">המלכודת: 0xB5</b>
+בזיכרון הראשי בכתובת 0x0F4 כתוב <b>0xB5</b>, וזו תשובה ג'. אבל יש Hit, והמעבד מקבל את מה שבמטמון. ה-Dirty bit של שורה 2 הוא 1: הבלוק שונה במטמון ועוד לא נכתב חזרה (Write back), ולכן העותק בזיכרון "ישן". זו הסיבה שהערכים שונים.</div>
+
+<h2 id="ex5">תרגיל 5: שדות וגודל כולל של 4-way <span class="slide">שקפים 61–62</span></h2>
+<p><b>נתונים:</b> מטמון DATA, 4-way. זיכרון <span class="m">2<sup>32</sup></span> בתים. מטמון 256 בתים, 32 בלוקים. מילה 4 בתים. מדיניות: ReRead, Write allocate, Write back.</p>
+<h4>שלב 0: רוחב כתובת</h4>
+<p><span class="m">2<sup>32</sup></span> בתים ← כתובת של <b>32</b> סיביות.</p>
+<h4>שלב 1: Byte</h4>
+<p>גודל בלוק = <span class="m">256/32 = 8</span> בתים ← <span class="m">Byte = log<sub>2</sub>8 = 3</span>.</p>
+<h4>שלב 2: Group</h4>
+<p>מספר קבוצות = <span class="m">32 בלוקים / 4 דרכים = 8</span> ← <span class="m">Group = log<sub>2</sub>8 = 3</span>.</p>
+<h4>שלב 3: Tag</h4>
+<div class="eq">Tag = 32 − 3 − 3 = 26</div>
+<h4>שלב 4: גודל כולל (נתונים + תקורה)</h4>
+<table>
+<tr><th>רכיב</th><th>חישוב</th><th>סיביות</th></tr>
+<tr><td>נתונים</td><td class="m">256 בתים · 8</td><td>2048</td></tr>
+<tr><td>Valid</td><td class="m">1 לכל בלוק: 4·8 = 32 בלוקים</td><td>32</td></tr>
+<tr><td>Tag</td><td class="m">26 לכל בלוק: 32·26</td><td>832</td></tr>
+<tr><td>Dirty</td><td class="m">1 לכל בלוק (בגלל Write back / Write allocate)</td><td>32</td></tr>
+<tr><th>סה"כ</th><td class="m">2048 + 32 + 832 + 32</td><th>2944</th></tr>
+</table>
+<p class="why">פירוט: <span class="m">32·26 = 32·25 + 32 = 800 + 32 = 832</span>. <span class="m">2048 + 32 = 2080</span>, <span class="m">2080 + 832 = 2912</span>, <span class="m">2912 + 32 = 2944</span>.</p>
+<div class="fig">
+<svg viewBox="0 0 760 210" width="760" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+  <g text-anchor="middle">
+  <text x="380" y="16" font-weight="bold">4 דרכים × 8 קבוצות. כל תא: V(1) D(1) Tag(26) Data(64)</text>
+  <g transform="translate(20,26)">
+    <text x="-6" y="14">0</text><text x="-6" y="34">1</text><text x="-6" y="54">⋮</text><text x="-6" y="154">7</text>
+  </g>
+  <g fill="#fff" stroke="#888">
+  <rect x="30" y="26" width="175" height="20"/><rect x="210" y="26" width="175" height="20"/><rect x="390" y="26" width="175" height="20"/><rect x="570" y="26" width="175" height="20"/>
+  <rect x="30" y="46" width="175" height="20"/><rect x="210" y="46" width="175" height="20"/><rect x="390" y="46" width="175" height="20"/><rect x="570" y="46" width="175" height="20"/>
+  <rect x="30" y="66" width="175" height="80"/><rect x="210" y="66" width="175" height="80"/><rect x="390" y="66" width="175" height="80"/><rect x="570" y="66" width="175" height="80"/>
+  <rect x="30" y="166" width="175" height="20"/><rect x="210" y="166" width="175" height="20"/><rect x="390" y="166" width="175" height="20"/><rect x="570" y="166" width="175" height="20"/>
+  </g>
+  <text x="117" y="40">V D | Tag 26 | 8 בתים</text><text x="297" y="40">V D | Tag | Data</text><text x="477" y="40">V D | Tag | Data</text><text x="657" y="40">V D | Tag | Data</text>
+  <text x="380" y="110" fill="#5b6475">⋮</text>
+  <text x="117" y="202">דרך 0</text><text x="297" y="202">דרך 1</text><text x="477" y="202">דרך 2</text><text x="657" y="202">דרך 3</text>
+  </g>
+</svg>
+<div class="cap">איור 10 (שלי): מבנה המטמון של תרגיל 5. כל אחד מ-32 התאים מחזיק <span class="m">1 + 1 + 26 + 64 = 92</span> סיביות, ו-<span class="m">32·92 = 2944</span> ✓.</div>
+</div>
+<div class="box warn"><b class="t">שימי לב</b>
+<ul>
+<li>ה-Dirty bit נובע מהמדיניות: Write back (ו-Write allocate) כותבים רק למטמון, ולכן צריך לדעת אילו בלוקים שונים מהזיכרון. ב-Write through לא היה Dirty, והסכום היה <span class="m">2912</span>.</li>
+<li>השקף לא סופר סיביות להחלפה (LRU/FIFO). אם בשאלה מבקשים, יש להוסיף אותן.</li>
+<li>גודל המילה (4 בתים) לא משפיע על השדות, כי הכתובת היא לפי בית.</li>
+</ul></div>
+
+<h2 id="ex6">תרגיל 6: לולאה, FIFO ו-hit ratio מדויק <span class="slide">שקפים 63–64</span></h2>
+<pre>For i = 0 up to 4
+   For k = 0 up to 511
+      Read M[128·i + k]
+   End
+End</pre>
+<p><b>נתונים:</b> בלוק = 128 מילים. מטמון <b>אסוציאטיבי</b> של <b>3 בלוקים</b>. ReRead, החלפה <b>FIFO</b>. התוכנית משתמשת ב-8 הבלוקים הראשונים. <b>מבוקש:</b> hit ratio מדויק.</p>
+<h4>שלב 1: אילו בלוקים כל איטרציה של i קוראת</h4>
+<p>ב-i נתון קוראים 512 מילים רצופות, מ-<span class="m">128i</span> עד <span class="m">128i + 511</span>. מילה <span class="m">m</span> נמצאת בבלוק <span class="m">⌊m/128⌋</span>. לכן:</p>
+<table>
+<tr><th>i</th><th>מילים</th><th>בלוקים (לפי הסדר)</th></tr>
+<tr><td>0</td><td>0–511</td><td>0, 1, 2, 3</td></tr>
+<tr><td>1</td><td>128–639</td><td>1, 2, 3, 4</td></tr>
+<tr><td>2</td><td>256–767</td><td>2, 3, 4, 5</td></tr>
+<tr><td>3</td><td>384–895</td><td>3, 4, 5, 6</td></tr>
+<tr><td>4</td><td>512–1023</td><td>4, 5, 6, 7</td></tr>
+</table>
+<h4>שלב 2: מעקב FIFO (המטמון מחזיק 3 בלוקים)</h4>
+<table>
+<tr><th>i</th><th>בלוק</th><th>לפני</th><th>אחרי</th><th>M</th><th>H</th><th>יוצא</th></tr>
+<tr><td rowspan="4">0</td><td>0</td><td>—</td><td>0</td><td>1</td><td>127</td><td>—</td></tr>
+<tr><td>1</td><td>0</td><td>0 1</td><td>1</td><td>127</td><td>—</td></tr>
+<tr><td>2</td><td>0 1</td><td>0 1 2</td><td>1</td><td>127</td><td>—</td></tr>
+<tr><td>3</td><td>0 1 2</td><td>1 2 3</td><td>1</td><td>127</td><td>0</td></tr>
+<tr><td rowspan="4">1</td><td>1</td><td>1 2 3</td><td>1 2 3</td><td>0</td><td>128</td><td>—</td></tr>
+<tr><td>2</td><td>1 2 3</td><td>1 2 3</td><td>0</td><td>128</td><td>—</td></tr>
+<tr><td>3</td><td>1 2 3</td><td>1 2 3</td><td>0</td><td>128</td><td>—</td></tr>
+<tr><td>4</td><td>1 2 3</td><td>2 3 4</td><td>1</td><td>127</td><td>1</td></tr>
+<tr><td rowspan="4">2</td><td>2</td><td>2 3 4</td><td>2 3 4</td><td>0</td><td>128</td><td>—</td></tr>
+<tr><td>3</td><td>2 3 4</td><td>2 3 4</td><td>0</td><td>128</td><td>—</td></tr>
+<tr><td>4</td><td>2 3 4</td><td>2 3 4</td><td>0</td><td>128</td><td>—</td></tr>
+<tr><td>5</td><td>2 3 4</td><td>3 4 5</td><td>1</td><td>127</td><td>2</td></tr>
+<tr><td rowspan="4">3</td><td>3</td><td>3 4 5</td><td>3 4 5</td><td>0</td><td>128</td><td>—</td></tr>
+<tr><td>4</td><td>3 4 5</td><td>3 4 5</td><td>0</td><td>128</td><td>—</td></tr>
+<tr><td>5</td><td>3 4 5</td><td>3 4 5</td><td>0</td><td>128</td><td>—</td></tr>
+<tr><td>6</td><td>3 4 5</td><td>4 5 6</td><td>1</td><td>127</td><td>3</td></tr>
+<tr><td rowspan="4">4</td><td>4</td><td>4 5 6</td><td>4 5 6</td><td>0</td><td>128</td><td>—</td></tr>
+<tr><td>5</td><td>4 5 6</td><td>4 5 6</td><td>0</td><td>128</td><td>—</td></tr>
+<tr><td>6</td><td>4 5 6</td><td>4 5 6</td><td>0</td><td>128</td><td>—</td></tr>
+<tr><td>7</td><td>4 5 6</td><td>5 6 7</td><td>1</td><td>127</td><td>4</td></tr>
+</table>
+<p class="why">בכל בלוק שגורם ל-miss: המילה הראשונה היא miss, ו-127 הבאות hits (ReRead: אחרי שהבלוק הגיע קוראים מהמטמון). בלוק שכבר במטמון: 128 hits.</p>
+<div class="fig">
+<svg viewBox="0 0 780 150" width="780" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <g text-anchor="middle">
+  <g transform="translate(10,20)"><text x="60" y="-4" font-weight="bold">סוף i=0</text><rect x="0" y="0" width="40" height="30" fill="#fdecec" stroke="#888"/><text x="20" y="20">1</text><rect x="40" y="0" width="40" height="30" fill="#fdecec" stroke="#888"/><text x="60" y="20">2</text><rect x="80" y="0" width="40" height="30" fill="#fdecec" stroke="#888"/><text x="100" y="20">3</text><text x="60" y="50" font-size="12">4 miss (0 נכנס ויצא)</text></g>
+  <g transform="translate(165,20)"><text x="60" y="-4" font-weight="bold">סוף i=1</text><rect x="0" y="0" width="40" height="30" fill="#effaf1" stroke="#888"/><text x="20" y="20">2</text><rect x="40" y="0" width="40" height="30" fill="#effaf1" stroke="#888"/><text x="60" y="20">3</text><rect x="80" y="0" width="40" height="30" fill="#fdecec" stroke="#888"/><text x="100" y="20">4</text><text x="60" y="50" font-size="12">1 miss</text></g>
+  <g transform="translate(320,20)"><text x="60" y="-4" font-weight="bold">סוף i=2</text><rect x="0" y="0" width="40" height="30" fill="#effaf1" stroke="#888"/><text x="20" y="20">3</text><rect x="40" y="0" width="40" height="30" fill="#effaf1" stroke="#888"/><text x="60" y="20">4</text><rect x="80" y="0" width="40" height="30" fill="#fdecec" stroke="#888"/><text x="100" y="20">5</text><text x="60" y="50" font-size="12">1 miss</text></g>
+  <g transform="translate(475,20)"><text x="60" y="-4" font-weight="bold">סוף i=3</text><rect x="0" y="0" width="40" height="30" fill="#effaf1" stroke="#888"/><text x="20" y="20">4</text><rect x="40" y="0" width="40" height="30" fill="#effaf1" stroke="#888"/><text x="60" y="20">5</text><rect x="80" y="0" width="40" height="30" fill="#fdecec" stroke="#888"/><text x="100" y="20">6</text><text x="60" y="50" font-size="12">1 miss</text></g>
+  <g transform="translate(630,20)"><text x="60" y="-4" font-weight="bold">סוף i=4</text><rect x="0" y="0" width="40" height="30" fill="#effaf1" stroke="#888"/><text x="20" y="20">5</text><rect x="40" y="0" width="40" height="30" fill="#effaf1" stroke="#888"/><text x="60" y="20">6</text><rect x="80" y="0" width="40" height="30" fill="#fdecec" stroke="#888"/><text x="100" y="20">7</text><text x="60" y="50" font-size="12">1 miss</text></g>
+  <text x="390" y="110">סה"כ misses: 4 + 1 + 1 + 1 + 1 = 8</text>
+  <text x="390" y="138" font-size="12" fill="#5b6475">ירוק = בלוק שנשאר מהאיטרציה הקודמת (hits), אדום = בלוק חדש שנכנס (miss אחד).</text>
+  </g>
+</svg>
+<div class="cap">איור 11 (שלי): מצב המטמון בסוף כל איטרציה של i.</div>
+</div>
+<h4>שלב 3: ספירה</h4>
+<p>סך הקריאות: <span class="m">5 איטרציות · 512 = 2560</span>. Misses: 8 (אחד לכל בלוק 0–7, פעם אחת). Hits: <span class="m">2560 − 8 = 2552</span>.</p>
+<p>בדרך של השקף: 12 בלוקים שהיו כבר במטמון (<span class="m">3 בכל אחת מ-i = 1…4 = 12</span>) נותנים <span class="m">128·12 = 1536</span>, ו-8 בלוקים חדשים נותנים <span class="m">127·8 = 1016</span>. <span class="m">1536 + 1016 = 2552</span> ✓.</p>
+<h4>שלב 4: hit ratio</h4>
+<div class="eq">h = 2552 / 2560 = 319/320 = 0.996875</div>
+<div class="box warn"><b class="t">"במדויק וללא קירובים"</b>
+השקף כותב <span class="m">0.997</span>, אבל השאלה מבקשת ערך מדויק. התשובה המדויקת היא <span class="m">2552/2560 = 319/320 = 0.996875</span> (צמצום: מחלקים מונה ומכנה ב-8: <span class="m">2552/8 = 319</span>, <span class="m">2560/8 = 320</span>).</div>
+<div class="box mine"><b class="t">למה דווקא 3 בלוקים מספיקים</b>
+כל איטרציה של i משתמשת בשלושה בלוקים מהאיטרציה הקודמת ובבלוק חדש אחד. FIFO מוציא בדיוק את הבלוק הוותיק ביותר, שהוא זה שהאיטרציה הנוכחית כבר לא צריכה. עם מטמון של 4 בלוקים, התוצאה הייתה זהה (8 misses, כולם "ראשונים"). עם 2 בלוקים: ב-i = 1 בלוקים 1 ו-2 כבר יצאו, וכל בלוק היה miss: <span class="m">5·4 = 20</span> misses.</div>
+
+<h2 id="end">סיכום ההרצאה <span class="slide">שקפים 65–67</span></h2>
+<p>לפי שקף 65 למדנו: איך מחלקים גודל בלוק, מספר בלוקים ושדות בכתובת; מדיניות מיפוי; אסטרטגיית החלפה; מדיניות קריאה וכתיבה; דוגמה לסדרת קריאות וכתיבות וחישוב speedup; ושלושת סוגי המטמונים: Associative, Direct mapped, N-way set associative. שקף 66: "בהצלחה בבחינות". שקף 67: שקף הפסקה עם קישור ל-YouTube.</p>
+
+<h2 id="more">תרגול נוסף שלי</h2>
+<details><summary>שאלה 1: שדות בשלוש השיטות</summary>
+כתובת 32 סיביות, מטמון 16KB, בלוק 64 בתים. חשבי את השדות ב: (א) מיפוי ישיר, (ב) 4-way, (ג) אסוציאטיבי מלא.
+<br><b>פתרון:</b> <span class="m">Byte = log<sub>2</sub>64 = 6</span>. בלוקים במטמון: <span class="m">2<sup>14</sup>/2<sup>6</sup> = 2<sup>8</sup> = 256</span>.
+(א) Group = 8, Tag = 32 − 8 − 6 = 18. (ב) קבוצות = 256/4 = 64 ← Group = 6, Tag = 32 − 6 − 6 = 20. (ג) Tag = 32 − 6 = 26.</details>
+<details><summary>שאלה 2: Hit או Miss במיפוי ישיר</summary>
+מטמון ישיר של 4 שורות, בלוק של מילה אחת, ריק בהתחלה. מחרוזת: 1 5 1 2 5 9 1. כמה misses? ומה ב-2-way עם LRU?
+<br><b>פתרון ישיר:</b> שורות: 1→1, 5→1, 2→2, 9→1. מעקב: 1 miss, 5 miss (מגרש 1), 1 miss (מגרש 5), 2 miss, 5 miss (מגרש 1), 9 miss (מגרש 5), 1 miss (מגרש 9) ← <b>7 misses</b>.
+<br><b>2-way (2 קבוצות):</b> 1→1, 5→1, 9→1, 2→0. 1 miss {1}, 5 miss {1,5}, 1 hit, 2 miss (קבוצה 0), 5 hit, 9 miss: LRU בקבוצה 1 הוא 1 ← {5,9}, 1 miss: LRU הוא 5 ← {9,1}. סך הכול <b>5 misses</b>.</details>
+<details><summary>שאלה 3: AMAT עם יעד</summary>
+L1 = 1ns, MR1 = 0.05, Memory = 100ns. בלי L2, מה ה-AMAT? מה צריך להיות MR2 של L2 עם זמן 10ns כדי לקבל AMAT של 2ns?
+<br><b>פתרון:</b> בלי L2: <span class="m">1 + 0.05·100 = 6ns</span>. עם L2: <span class="m">1 + 0.05·(10 + MR2·100) = 2</span> ← <span class="m">10 + 100·MR2 = 20</span> ← <span class="m">MR2 = 0.1</span>.</details>
+<details><summary>שאלה 4: גודל כולל עם Write through</summary>
+אותו מטמון כמו בתרגיל 5, אבל Write through ו-Write no allocate. מה הגודל הכולל?
+<br><b>פתרון:</b> בלי Dirty: <span class="m">2048 + 32 + 832 = 2912</span> סיביות.</details>
+
+<h2 id="sum">דף נוסחאות מרוכז</h2>
+<table>
+<tr><th>מושג</th><th>נוסחה</th><th>הערות</th><th>איפה במסמך</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>Byte</td><td class="m">log<sub>2</sub>(בתים בבלוק)</td><td>גישה לפי בית</td><td>כל הדוגמאות</td><td>36, 40, 41, 62</td><td>לא</td></tr>
+<tr><td>מספר בלוקים במטמון</td><td class="m">גודל מטמון / גודל בלוק</td><td>—</td><td>דוגמאות 1, 2; תרגיל 5</td><td>40, 41, 62</td><td>לא</td></tr>
+<tr><td>מספר קבוצות</td><td class="m">בלוקים במטמון / N</td><td>N = 1 בישיר</td><td>8-way, תרגיל 5</td><td>47, 62</td><td>לא</td></tr>
+<tr><td>Group</td><td class="m">log<sub>2</sub>(מספר קבוצות)</td><td>באסוציאטיבי מלא 0</td><td>כל הדוגמאות</td><td>40, 41, 47, 62</td><td>לא</td></tr>
+<tr><td>Tag</td><td class="m">רוחב כתובת − Group − Byte</td><td>—</td><td>כל הדוגמאות</td><td>40, 62</td><td>לא</td></tr>
+<tr><td>רוחב כתובת</td><td class="m">log<sub>2</sub>(גודל הזיכרון בבתים)</td><td>—</td><td>דוגמה 1, תרגיל 5</td><td>40, 62</td><td>לא</td></tr>
+<tr><td>קבוצה ו-Tag של בלוק</td><td class="m">Group = b mod #sets, Tag = b div #sets</td><td>b = מספר הבלוק</td><td>שקף 36, פינג-פונג</td><td>36</td><td>לא</td></tr>
+<tr><td>גודל מטמון (נתונים)</td><td class="m">2<sup>Byte</sup> · N · 2<sup>Group</sup></td><td>—</td><td>דוגמת 8-way</td><td>47</td><td>לא</td></tr>
+<tr><td>בלוקים בזיכרון</td><td class="m">2<sup>רוחב כתובת</sup> / 2<sup>Byte</sup> = 2<sup>Tag+Group</sup></td><td>—</td><td>דוגמת 8-way</td><td>47</td><td>לא</td></tr>
+<tr><td>גודל כולל</td><td class="m">#בלוקים · (Data + Tag + V [+ D])</td><td>D רק ב-Write back</td><td>תרגיל 5</td><td>62</td><td>לא</td></tr>
+<tr><td>AMAT (2 רמות)</td><td class="m">L1 + MR1·(L2 + MR2·Mem)</td><td>MR = 1 − hit rate</td><td>שקף 51</td><td>49, 51</td><td>לא</td></tr>
+<tr><td>AMAT (3 רמות)</td><td class="m">L1 + MR1·[L2 + MR2·(L3 + MR3·Mem)]</td><td>—</td><td>תרגול</td><td>50</td><td>לא</td></tr>
+<tr><td>זמן ממוצע</td><td class="m">h·T<sub>C</sub> + (1−h)·T<sub>M</sub></td><td>—</td><td>תרגילים 2, 3</td><td>58, 59</td><td>כן</td></tr>
+<tr><td>Miss rate משולב</td><td class="m">p<sub>inst</sub>·MR<sub>inst</sub> + p<sub>data</sub>·MR<sub>data</sub></td><td>p לפי מספר הגישות</td><td>תרגיל 2</td><td>58</td><td>לא</td></tr>
+<tr><td>Speed-Up</td><td class="m">T<sub>without</sub>/T<sub>with</sub> · 100%</td><td>—</td><td>תרגיל 3</td><td>59</td><td>כן</td></tr>
+<tr><td>Hit ratio</td><td class="m">hits / כל הגישות</td><td>—</td><td>תרגיל 6</td><td>64</td><td>כן</td></tr>
+</table>
+
+<h3>קריטי לזכור ביום הבחינה</h3>
+<ol>
+<li><b>Tag | Group | Byte</b>: Byte מגודל הבלוק, Group ממספר ה<b>קבוצות</b> (בלוקים / N), Tag = השאר.</li>
+<li>במיפוי ישיר בלוק מוחלף רק ע"י כתובת עם <b>אותו Group ו-Tag שונה</b>.</li>
+<li>AMAT מתחיל תמיד בזמן של L1 בלי מקדם, ואז מקננים: <span class="m">L1 + MR1·(L2 + MR2·Mem)</span>.</li>
+<li>רצפי אירועים אפשריים בשלוש רמות: H, MH, MMH, MMM בלבד.</li>
+<li>בגודל כולל: לספור Tag, Valid, ו-Dirty רק אם יש Write back.</li>
+</ol>
+
+<h3>טעויות נפוצות</h3>
+<div class="box warn">
+<ul>
+<li>לחשב Group לפי מספר ה<b>בלוקים</b> במטמון גם ב-N-way, במקום לפי מספר ה<b>קבוצות</b>.</li>
+<li>לבלבל בין בלוקים במטמון לבלוקים בזיכרון (שקף 47, תשובה ג').</li>
+<li>לקחת את הערך מהזיכרון הראשי כשיש Hit (תרגיל 4: 0xB5 במקום 0xFF).</li>
+<li>לבחור מטמון רק לפי miss rate בלי זמן ה-miss (תרגיל 2).</li>
+<li>לעגל כשמבקשים "במדויק" (תרגיל 6: 0.996875 ולא 0.997).</li>
+<li>לשכוח את ה-Dirty bit בגודל כולל כשהמדיניות Write back.</li>
+<li>לפרק הקס לבינארי ולספור את הסיביות מהצד הלא נכון: Byte תמיד בסיביות ה<b>נמוכות</b> (מימין).</li>
+</ul></div>
+
+</main>
+</body>
+</html>
