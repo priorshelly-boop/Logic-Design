@@ -368,14 +368,49 @@
 
 <h2 id="dmex">דוגמאות 1–2 <span class="slide">שקפים 40–41</span></h2>
 <h3>דוגמה 1: גודל השדות <span class="slide">שקף 40</span></h3>
-<p><b>נתונים:</b> מרחב כתובות <span class="m">2<sup>34</sup></span> (בתים), מטמון 8K (בתים), בלוק 32 בתים, מיפוי ישיר.</p>
-<h4>שלב 1: Byte</h4>
-<p><span class="m">32 = 2<sup>5</sup></span> ← <span class="m">Byte = 5</span> סיביות.</p>
-<h4>שלב 2: מספר שורות במטמון</h4>
-<p><span class="m">8K = 8·1024 = 2<sup>3</sup>·2<sup>10</sup> = 2<sup>13</sup></span> בתים. מספר שורות = גודל מטמון / גודל בלוק:</p>
-<div class="eq">2<sup>13</sup> / 2<sup>5</sup> = 2<sup>13−5</sup> = 2<sup>8</sup> = 256 ← Group = 8</div>
-<h4>שלב 3: Tag</h4>
-<div class="eq">Tag = 34 − 5 − 8 = 21</div>
+<p><b>השאלה (שקף 40):</b> גודל מרחב הזיכרון המקסימלי שהמעבד יכול לגשת אליו הוא <span class="m">2<sup>34</sup></span>. מרחב זיכרון המטמון 8K. גודל בלוק 32 בתים. מיפוי ישיר. מה גודל השדות Tag, Group, Byte במילת הכתובת?</p>
+
+<div class="box def"><b class="t">תזכורת לפני שמתחילים: מה כל שדה עושה במיפוי ישיר</b>
+כתובת שהמעבד שולח מתחלקת לשלושה שדות, משמאל (סיביות גבוהות) לימין (סיביות נמוכות):
+<ul>
+<li><b>Byte</b> (הכי ימני): איזה בית <b>בתוך הבלוק</b>. <span class="slide">שקף 36</span></li>
+<li><b>Group</b> (באמצע): באיזו <b>שורה של המטמון</b> הבלוק חייב לשבת. במיפוי ישיר לכל בלוק יש שורה אחת בלבד. <span class="slide">שקף 36</span></li>
+<li><b>Tag</b> (הכי שמאלי): כל מה שנשאר. נשמר בטבלת ה-Tag כדי לדעת <b>איזה</b> מבין כל הבלוקים שמתאימים לשורה הזאת יושב בה עכשיו. <span class="slide">שקף 37</span></li>
+</ul>
+סדר העבודה: קודם Byte (מגודל הבלוק), אחר כך Group (ממספר השורות), ובסוף Tag (מה שנשאר).</div>
+
+<div class="box intu"><b class="t">תזכורת: חזקות של 2 ו-log<sub>2</sub></b>
+עם <span class="m">n</span> סיביות אפשר לייצג <span class="m">2<sup>n</sup></span> ערכים שונים. לכן כדי לבחור דבר אחד מתוך <span class="m">X</span> דברים צריך <span class="m">log<sub>2</sub>X</span> סיביות. כדאי לזכור: <span class="m">2<sup>5</sup> = 32</span>, <span class="m">2<sup>8</sup> = 256</span>, <span class="m">2<sup>10</sup> = 1024 = 1K</span>, <span class="m">2<sup>13</sup> = 8192 = 8K</span>. וחוק החילוק: <span class="m">2<sup>a</sup>/2<sup>b</sup> = 2<sup>a−b</sup></span>.</div>
+
+<h4>שלב 1: רוחב הכתובת</h4>
+<p>"מרחב זיכרון מקסימלי <span class="m">2<sup>34</sup></span>" פירושו שיש <span class="m">2<sup>34</sup></span> כתובות שונות (כל אחת לבית אחד). לפי התזכורת, כדי לבחור כתובת אחת מתוך <span class="m">2<sup>34</sup></span> צריך <span class="m">log<sub>2</sub>2<sup>34</sup> = 34</span> סיביות.</p>
+<div class="eq">רוחב כתובת = 34 סיביות</div>
+<p class="why">זה המספר שכל השדות יחד צריכים להשלים אליו: <span class="m">Tag + Group + Byte = 34</span>.</p>
+
+<h4>שלב 2: שדה Byte</h4>
+<p><b>תזכורת לנוסחה:</b> <span class="m">Byte = log<sub>2</sub>(מספר הבתים בבלוק)</span>, כי השדה צריך לבחור בית אחד מתוך הבלוק.</p>
+<p><b>הצבה:</b> בלוק = 32 בתים. <span class="m">32 = 2·2·2·2·2 = 2<sup>5</sup></span>, ולכן:</p>
+<div class="eq">Byte = log<sub>2</sub>32 = log<sub>2</sub>2<sup>5</sup> = 5 סיביות</div>
+<p class="why">בדיקה: 5 סיביות נותנות את הערכים 0 עד <span class="m">2<sup>5</sup> − 1 = 31</span>, כלומר בדיוק 32 מיקומים, אחד לכל בית בבלוק ✓.</p>
+
+<h4>שלב 3: גודל המטמון בבתים</h4>
+<p><b>תזכורת:</b> <span class="m">1K = 2<sup>10</sup> = 1024</span>. השקף כותב "8K" בלי יחידה. כמו בשאר הדוגמאות, הכוונה ל-8K <b>בתים</b> (נפח הנתונים של המטמון).</p>
+<div class="eq">8K = 8 · 1024 = 2<sup>3</sup> · 2<sup>10</sup> = 2<sup>3+10</sup> = 2<sup>13</sup> בתים = 8192 בתים</div>
+<p class="why">חוק הכפל: <span class="m">2<sup>a</sup>·2<sup>b</sup> = 2<sup>a+b</sup></span>. ו-<span class="m">8 = 2<sup>3</sup></span>.</p>
+
+<h4>שלב 4: מספר השורות במטמון</h4>
+<p><b>תזכורת לנוסחה:</b> <span class="m">מספר שורות = גודל המטמון / גודל הבלוק</span>, כי כל שורה מחזיקה בלוק אחד שלם.</p>
+<div class="eq">2<sup>13</sup> / 2<sup>5</sup> = 2<sup>13−5</sup> = 2<sup>8</sup> = 256 שורות</div>
+<p class="why">בדיקה בעשרוני: <span class="m">8192/32 = 256</span> ✓ (כי <span class="m">32·256 = 8192</span>).</p>
+
+<h4>שלב 5: שדה Group</h4>
+<p><b>תזכורת לנוסחה:</b> במיפוי ישיר <span class="m">Group = log<sub>2</sub>(מספר השורות במטמון)</span>, כי השדה צריך לבחור שורה אחת מתוך כל השורות (זה מה שהמפענח 8→256 עשה בשקף 37).</p>
+<div class="eq">Group = log<sub>2</sub>256 = log<sub>2</sub>2<sup>8</sup> = 8 סיביות</div>
+
+<h4>שלב 6: שדה Tag</h4>
+<p><b>תזכורת לנוסחה:</b> <span class="m">Tag = רוחב הכתובת − Group − Byte</span>, כלומר כל הסיביות שנשארו.</p>
+<div class="eq">Tag = 34 − 5 − 8 = 21 סיביות</div>
+<p class="why">פירוט: <span class="m">34 − 5 = 29</span>, <span class="m">29 − 8 = 21</span>.</p>
 <div class="fig">
 <svg viewBox="0 0 520 90" width="520" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="14">
   <g text-anchor="middle">
@@ -387,9 +422,37 @@
 </svg>
 <div class="cap">איור 4: שקף 40. Group + Byte יחד = 13 סיביות = log<sub>2</sub> של גודל המטמון בבתים.</div>
 </div>
-<div class="box mine"><b class="t">קיצור שימושי</b>
-במיפוי ישיר <span class="m">Group + Byte = log<sub>2</sub>(גודל המטמון בבתים)</span>, ולכן <span class="m">Tag = רוחב כתובת − log<sub>2</sub>(גודל המטמון)</span>. כאן <span class="m">34 − 13 = 21</span> ✓.</div>
+<h4>שלב 7: בדיקות שפיות</h4>
+<ul>
+<li><b>סכום:</b> <span class="m">21 + 8 + 5 = 34</span> = רוחב הכתובת ✓.</li>
+<li><b>בלוקים בזיכרון:</b> Tag + Group = <span class="m">21 + 8 = 29</span> סיביות = מספר הבלוק בזיכרון. כלומר <span class="m">2<sup>29</sup></span> בלוקים. בדיקה: <span class="m">2<sup>29</sup> · 2<sup>5</sup> = 2<sup>34</sup></span> בתים ✓.</li>
+<li><b>כמה בלוקים מתחרים על כל שורה:</b> <span class="m">2<sup>Tag</sup> = 2<sup>21</sup></span> (בערך 2 מיליון) בלוקים שונים ממופים לכל אחת מ-256 השורות. ה-Tag של 21 סיביות הוא מה שמבדיל ביניהם.</li>
+</ul>
 
+<div class="box mine"><b class="t">קיצור שימושי</b>
+במיפוי ישיר <span class="m">Group + Byte = log<sub>2</sub>(גודל המטמון בבתים)</span>, ולכן <span class="m">Tag = רוחב כתובת − log<sub>2</sub>(גודל המטמון)</span>. כאן <span class="m">34 − 13 = 21</span> ✓. זו גם הסיבה שבשקף <span class="m">Group + Byte</span> מסומנים יחד כ-INDEX: 13 סיביות שמצביעות על בית מסוים בתוך כל המטמון.</div>
+
+<div class="box mine"><b class="t">דוגמה: לאן הולכת כתובת מסוימת</b>
+<p>ניקח את הכתובת <span class="m">0x123456789</span> (9 ספרות הקס = 36 סיביות, אבל הספרה הראשונה 1 = <bdo dir="ltr" class="mono">0001</bdo>, ולכן 34 סיביות מספיקות). השדות נחתכים מימין:</p>
+<ul>
+<li><b>Byte</b> = 5 הסיביות הנמוכות. 0x89 = <bdo dir="ltr" class="mono">1000 1001</bdo>, ו-5 הסיביות הנמוכות <bdo dir="ltr" class="mono">01001</bdo> = <span class="m">8 + 1 = 9</span>.</li>
+<li><b>Group</b> = 8 הסיביות הבאות (סיביות 12–5). 0x6789 = <bdo dir="ltr" class="mono">0110 0111 1000 1001</bdo>; סיביות 12–5 הן <bdo dir="ltr" class="mono">0011 1100</bdo> = <span class="m">32 + 16 + 8 + 4 = 60</span>.</li>
+<li><b>Tag</b> = כל השאר: מזיזים 13 סיביות ימינה (5 + 8): <span class="m">0x123456789 &gt;&gt; 13 = 0x91A2B</span> = 596,523.</li>
+</ul>
+<p>כלומר הבלוק של הכתובת הזאת יכול לשבת רק בשורה 60, וה-Tag שנשמר שם יהיה 596,523 (0x91A2B).</p></div>
+
+<div class="box warn"><b class="t">טעויות נפוצות בשאלה כזאת</b>
+<ul>
+<li>לחשב Group לפי מספר הבלוקים <b>בזיכרון</b> במקום לפי מספר השורות <b>במטמון</b>.</li>
+<li>לשכוח ש-8K הוא <span class="m">2<sup>13</sup></span> ולא <span class="m">2<sup>3</sup></span> (ה-K שווה <span class="m">2<sup>10</sup></span>).</li>
+<li>להתחיל מה-Tag. ה-Tag הוא תמיד "מה שנשאר", ולכן מחושב אחרון.</li>
+</ul></div>
+
+<details><summary>נסי לבד: מרחב <span class="m">2<sup>32</sup></span>, מטמון 16K, בלוק 64 בתים, מיפוי ישיר</summary>
+<details><summary>שלב 1: Byte</summary><span class="m">64 = 2<sup>6</sup></span> ← Byte = 6.</details>
+<details><summary>שלב 2: מספר שורות ו-Group</summary><span class="m">16K = 2<sup>4</sup>·2<sup>10</sup> = 2<sup>14</sup></span>; <span class="m">2<sup>14</sup>/2<sup>6</sup> = 2<sup>8</sup> = 256</span> שורות ← Group = 8.</details>
+<details><summary>שלב 3: Tag</summary><span class="m">32 − 8 − 6 = 18</span>. בדיקה בקיצור: <span class="m">32 − 14 = 18</span> ✓.</details>
+</details>
 <h3>דוגמה 2: איזו כתובת תחליף את הבלוק <span class="slide">שקף 41</span></h3>
 <p><b>נתונים:</b> Direct mapped, 128KB. בלוק = 32 מילים, מילה = 32 סיביות, גישה לפי בית. ה-CPU ניגש ל-<span class="mono">0x01BAF120</span> והבלוק הובא. <b>מבוקש:</b> הכתובת הקרובה ביותר שתגרום להחלפת הבלוק.</p>
 <h4>שלב 1: Byte</h4>
