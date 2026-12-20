@@ -259,6 +259,16 @@
 <div class="cap">איור 2: מבנה פשוט יותר של המנגנון בשקף 37. ההבדל העיקרי מאסוציאטיבי מלא: <b>משווה אחד</b> במקום משווה לכל שורה.</div>
 </div>
 
+<table>
+<tr><th colspan="5">לזכור: מיפוי ישיר: מבנה ומנגנון</th></tr>
+<tr><th>פריט</th><th>נוסחה / כלל</th><th>מתי משתמשים</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>Group</td><td><span class="m">log<sub>2</sub>(מספר שורות)</span></td><td>בחירת השורה היחידה של הבלוק</td><td>36</td><td>לא</td></tr>
+<tr><td>Tag</td><td><span class="m">רוחב כתובת − Group − Byte</span></td><td>מזהה איזה בלוק יושב בשורה</td><td>36</td><td>לא</td></tr>
+<tr><td>שורה של בלוק</td><td><span class="m">b mod #שורות</span></td><td>למצוא לאן בלוק נכנס</td><td>36</td><td>לא</td></tr>
+<tr><td>Hit</td><td>Tag שווה <b>וגם</b> Valid = 1</td><td>בכל גישה</td><td>37</td><td>לא</td></tr>
+<tr><td>משווים</td><td>1</td><td>השוואה לישיר מול אסוציאטיבי</td><td>37, 39</td><td>לא</td></tr>
+</table>
+
 <h2 id="ping">דוגמה: אפקט הפינג-פונג <span class="slide">שקף 38</span></h2>
 <p><b>נתונים:</b> מטמון Direct Mapped של 4 בלוקים, ריק בהתחלה. מחרוזת הכתובות (משמאל לימין): <span class="mono">0 4 0 4 0 4 0 4</span>.</p>
 <div class="box warn"><b class="t">חוסר עקביות בשקף</b>
@@ -304,6 +314,14 @@
 <div class="cap">איור 3: ארבעת הצעדים הראשונים של שקף 38 (כל ארבעה צעדים חוזרים על עצמם).</div>
 </div>
 <p>מסקנת השקף: נוצר <b>אפקט פינג-פונג</b>, כי כל בלוק חייב להיכנס לאותו מקום במטמון. Miss ratio = <span class="m">8/8 = 100%</span>.</p>
+
+<table>
+<tr><th colspan="4">לזכור: פינג-פונג</th></tr>
+<tr><th>פריט</th><th>כלל</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>מתי קורה</td><td>בלוקים מאותה קבוצה לסירוגין</td><td>38</td><td>לא</td></tr>
+<tr><td>תוצאה בדוגמה</td><td>8 בקשות, 8 החטאות</td><td>38</td><td>לא</td></tr>
+<tr><td>הפתרון</td><td>יותר דרכים (2-way: 2 החטאות)</td><td>45</td><td>לא</td></tr>
+</table>
 
 <h2 id="dmpc">יתרונות וחסרונות מיפוי ישיר <span class="slide">שקף 39</span></h2>
 <table>
@@ -393,6 +411,16 @@
 <details><summary>שלב 3: Group = 10 הסיביות הבאות (16…7)</summary>סיביות 16…7: <span class="mono">1 1100 1101 1</span> = 512+256+128+16+8+2+1 = <b>923</b>. Tag = 15 הסיביות העליונות: <span class="mono">000 0000 0101 0101</span> = 0x55 = 85.</details>
 </details>
 
+<table>
+<tr><th colspan="5">לזכור: דוגמאות 1–2 של מיפוי ישיר</th></tr>
+<tr><th>פריט</th><th>נוסחה / כלל</th><th>מתי משתמשים</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>Group + Byte</td><td><span class="m">log<sub>2</sub>(גודל מטמון בבתים)</span></td><td>קיצור לחישוב Tag</td><td>40</td><td>לא</td></tr>
+<tr><td>דוגמה 1</td><td>Tag 21, Group 8, Byte 5</td><td>2<sup>34</sup>, 8K, בלוק 32</td><td>40</td><td>לא</td></tr>
+<tr><td>החלפת בלוק</td><td>אותו Group, Tag שונה</td><td>"איזו כתובת תחליף"</td><td>41</td><td>לא</td></tr>
+<tr><td>התנגשות</td><td>הפרש כתובות = כפולה של גודל המטמון</td><td>בדיקה מהירה בהקס</td><td>41</td><td>לא</td></tr>
+<tr><td>דוגמה 2</td><td>Byte 7, Group 10, Tag 15; תשובה ג (גם ד מחליפה)</td><td>128KB, בלוק 128 בתים</td><td>41</td><td>לא</td></tr>
+</table>
+
 <h2 id="nway">N-Way Set Associative וספקטרום האסוציאטיביות <span class="slide">שקפים 42–44</span></h2>
 <div class="box def"><b class="t">הגדרה <span class="slide">שקף 42</span></b>
 <b>N-Way Set Associative:</b> שילוב של מיפוי ישיר ואסוציאטיבי. הזיכרון מחולק לקבוצות (Groups/Sets). במטמון יש <b>N מטמונים</b> (N "דרכים"), ולכן N בלוקים בכל קבוצה. כל בלוק ממופה לקבוצה <b>אחת</b> בלבד לפי מספר ה-Group (כמו בישיר), אבל יכול לשבת <b>בכל אחד מ-N הבלוקים</b> שבה (כמו באסוציאטיבי).<br>
@@ -426,6 +454,16 @@
 
 <details><summary>שאלת שליפה: מטמון של 64 בלוקים, 4-way. כמה קבוצות, וכמה סיביות Group?</summary>
 <span class="m">64/4 = 16</span> קבוצות ← <span class="m">Group = log<sub>2</sub>16 = 4</span>.</details>
+
+<table>
+<tr><th colspan="5">לזכור: N-way</th></tr>
+<tr><th>פריט</th><th>נוסחה / כלל</th><th>מתי משתמשים</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>מספר קבוצות</td><td><span class="m">בלוקים במטמון / N</span></td><td>לפני חישוב Group</td><td>42, 47</td><td>לא</td></tr>
+<tr><td>Group</td><td><span class="m">log<sub>2</sub>(מספר קבוצות)</span></td><td>N-way</td><td>44</td><td>לא</td></tr>
+<tr><td>קבוצה של בלוק</td><td><span class="m">b mod #קבוצות</span></td><td>לאן בלוק נכנס</td><td>44</td><td>לא</td></tr>
+<tr><td>משווים</td><td>N</td><td>השוואת עלות</td><td>42</td><td>לא</td></tr>
+<tr><td>קצוות</td><td>1-way = ישיר; N = כל הבלוקים = אסוציאטיבי מלא</td><td>ספקטרום</td><td>43</td><td>לא</td></tr>
+</table>
 
 <h2 id="nwayex">דוגמה 2-way, מטמון 4-way ודוגמת 8-way <span class="slide">שקפים 45–47</span></h2>
 <h3>אותה מחרוזת ב-2-way <span class="slide">שקף 45</span></h3>
@@ -493,6 +531,15 @@
 <details><summary>שאלת שליפה: אותה כתובת (5/7/4), אבל 2-way. מה גודל המטמון?</summary>
 <span class="m">2 · 2<sup>7</sup> = 2<sup>8</sup></span> בלוקים, ו-<span class="m">2<sup>8</sup> · 2<sup>4</sup> = 2<sup>12</sup></span> בתים = 4KB.</details>
 
+<table>
+<tr><th colspan="4">לזכור: דוגמאות N-way</th></tr>
+<tr><th>דוגמה</th><th>כלל / תוצאה</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>2-way, 0 4 0 4…</td><td>2 החטאות מתוך 8</td><td>45</td><td>לא</td></tr>
+<tr><td>4-way, 32 סיביות</td><td>Tag 22, Index 8, ו-2 סיביות Byte; MUX 4→1</td><td>46</td><td>לא</td></tr>
+<tr><td>גודל מטמון</td><td><span class="m">2<sup>Byte</sup>·N·2<sup>Group</sup></span> (8-way: 2<sup>14</sup>)</td><td>47</td><td>לא</td></tr>
+<tr><td>בלוקים בזיכרון</td><td><span class="m">2<sup>Tag+Group</sup></span> (8-way: 2<sup>12</sup>)</td><td>47</td><td>לא</td></tr>
+</table>
+
 <h2 id="levels">גודל המטמון ומטמון רב-רמתי <span class="slide">שקפים 48–51</span></h2>
 <p><span class="slide">שקף 48</span> מטמון גדול נותן hit ratio טוב יותר, אבל כשהוא גדול מדי הוא צורך הרבה אנרגיה וזמן הגישה שלו מתארך. <b>הפתרון:</b> כמה רמות. L1 קטן ומהיר (מחזורים בודדים), ואחריו L2 ו-L3, גדולים ואיטיים יותר, ואז הזיכרון הראשי.</p>
 <p>המעבד פונה קודם ל-L1. ב-miss ממשיך ל-L2, וכן הלאה, עד שהכתובת נמצאת באחת הרמות או בזיכרון. <b>אחרי hit ברמה מסוימת לא פונים לרמה שמתחתיה.</b></p>
@@ -522,6 +569,16 @@
 <details><summary>שלב 2: רמה אמצעית</summary><span class="m">L2 + MR2·140 = 10 + 0.2·140 = 10 + 28 = 38T</span></details>
 <details><summary>שלב 3: תוצאה</summary><span class="m">AMAT = 1 + 0.05·38 = 1 + 1.9 = 2.9T</span></details>
 </details>
+
+<table>
+<tr><th colspan="5">לזכור: רמות מטמון</th></tr>
+<tr><th>פריט</th><th>נוסחה / כלל</th><th>מתי משתמשים</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>AMAT (2)</td><td><span class="m">L1 + MR1·(L2 + MR2·Mem)</span></td><td>שתי רמות</td><td>49</td><td>לא</td></tr>
+<tr><td>AMAT (3)</td><td><span class="m">L1 + MR1·[L2 + MR2·(L3 + MR3·Mem)]</span></td><td>שלוש רמות</td><td>50</td><td>לא</td></tr>
+<tr><td>MR</td><td><span class="m">1 − hit rate</span></td><td>כשנתון hit rate</td><td>51</td><td>כן (Miss = 1 − Hit)</td></tr>
+<tr><td>כלל הגישה</td><td>אחרי hit לא ממשיכים למטה</td><td>בכל שאלת רמות</td><td>48</td><td>לא</td></tr>
+<tr><td>דוגמה</td><td>2 + 0.1·(50 + 0.2·200) = 11T</td><td>—</td><td>51</td><td>לא</td></tr>
+</table>
 
 <h2 id="incl">מדיניות עדכון, עקרון ההכלה וטבלת האירועים <span class="slide">שקפים 52–54</span></h2>
 <h3>מדיניות עדכון ברמות <span class="slide">שקף 52</span></h3>
@@ -576,6 +633,16 @@
 </table>
 <p>יש בדיוק <b>4 רצפים אפשריים</b>: H, MH, MMH, MMM.</p>
 
+<table>
+<tr><th colspan="4">לזכור: עדכון והכלה</th></tr>
+<tr><th>פריט</th><th>כלל</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>Write back</td><td>מעדכנים רמות נמוכות רק כשהבלוק יוצא</td><td>52</td><td>לא</td></tr>
+<tr><td>Write through</td><td>מעדכנים את כל הרמות בכתיבה</td><td>52</td><td>לא</td></tr>
+<tr><td>הכלה</td><td><span class="m">L1 ⊆ L2 ⊆ L3 ⊆ Mem</span></td><td>53</td><td>לא</td></tr>
+<tr><td>snoop</td><td>לפני מחיקה ברמה נמוכה, בודקים ומוחקים מהרמה שמעל</td><td>53</td><td>לא</td></tr>
+<tr><td>רצפים אפשריים</td><td>H, MH, MMH, MMM בלבד</td><td>54</td><td>לא</td></tr>
+</table>
+
 <h2 id="ex1">תרגיל 1: מטמון היררכי ועקרון ההכלה <span class="slide">שקפים 55–56</span></h2>
 <p><b>השאלה:</b> מטמון של שתי רמות שמקיים את עקרון ההכלה (L1 קרוב למעבד, L2 מתחתיו). כל מקרה נבחן <b>ביחס למטמון לא היררכי</b> עם רק אחת הרמות (L1 או L2) באותה תצורה.</p>
 <ul>
@@ -594,6 +661,15 @@
 <p>תשובה <b>ו'</b>: בשלושת המקרים המטמון ההיררכי אינו טוב יותר.</p>
 <div class="box mine"><b class="t">מה כן צריך כדי ש-L2 יעזור</b>
 L2 עוזר רק אם הוא <b>גדול</b> יותר מ-L1 (אחרת אין לו מה להוסיף בגלל ההכלה) ו<b>מהיר</b> יותר מהזיכרון (אחרת אין חיסכון), וגם L1 <b>מהיר</b> יותר מ-L2 (אחרת L1 מיותר). זה בדיוק ההפך משלושת המקרים.</div>
+
+<table>
+<tr><th colspan="4">לזכור: תרגיל 1</th></tr>
+<tr><th>פריט</th><th>כלל</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>|L1| = |L2|</td><td>בגלל ההכלה L2 זהה ל-L1 ← אין תועלת</td><td>56</td><td>לא</td></tr>
+<tr><td>זמן L1 = זמן L2</td><td>L1 מיותר</td><td>56</td><td>לא</td></tr>
+<tr><td>זמן L2 = זמן זיכרון</td><td>L2 מיותר</td><td>56</td><td>לא</td></tr>
+<tr><td>תשובה</td><td>ו</td><td>56</td><td>לא</td></tr>
+</table>
 
 <h2 id="ex2">תרגיל 2: איזה מטמון הכי מהיר <span class="slide">שקפים 57–58</span></h2>
 <table>
@@ -621,6 +697,15 @@ L2 עוזר רק אם הוא <b>גדול</b> יותר מ-L1 (אחרת אין ל�
 <div class="box warn"><b class="t">הלקח</b>
 למטמון 1 יש את ה-miss rate <b>הגרוע</b> ביותר, ובכל זאת הוא הכי מהיר, כי ה-miss שלו זול (בלוק קטן = העברה קצרה). זה בדיוק שקף 25: בלוק גדול מקטין החטאות אבל מגדיל את זמן ההעברה. אל תבחרי מטמון רק לפי miss rate.</div>
 
+<table>
+<tr><th colspan="5">לזכור: תרגיל 2</th></tr>
+<tr><th>פריט</th><th>נוסחה / כלל</th><th>מתי משתמשים</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>חלוקת גישות</td><td>4 פקודות + 1 נתון ← 0.8 / 0.2</td><td>"רבע מהפקודות ניגשות ל-DATA"</td><td>58</td><td>לא</td></tr>
+<tr><td>Miss משולב</td><td><span class="m">0.8·MR<sub>inst</sub> + 0.2·MR<sub>data</sub></span></td><td>כשיש miss rate נפרד</td><td>58</td><td>לא</td></tr>
+<tr><td>זמן miss</td><td><span class="m">3 + 2W</span></td><td>נתון בשאלה</td><td>57</td><td>לא</td></tr>
+<tr><td>תשובה</td><td>א (1.192 / 1.26 / 1.24)</td><td>בלוק קטן = miss זול</td><td>58</td><td>לא</td></tr>
+</table>
+
 <h2 id="ex3">תרגיל 3: hit ratio מתוך Speed-Up <span class="slide">שקף 59</span></h2>
 <p><b>נתונים:</b> Direct mapped. Hit = 30ns, Miss = 80ns. בלי מטמון: 70ns. Speed-Up = 140%. <b>מבוקש:</b> hit ratio.</p>
 <h4>שלב 1: זמן עם מטמון כפונקציה של h</h4>
@@ -633,6 +718,14 @@ L2 עוזר רק אם הוא <b>גדול</b> יותר מ-L1 (אחרת אין ל�
 <p><span class="m">T<sub>with</sub> = 0.6·30 + 0.4·80 = 18 + 32 = 50</span>, ו-<span class="m">70/50 = 1.4 = 140%</span> ✓. תשובה <b>ב'</b>.</p>
 <div class="box warn"><b class="t">שימי לב</b>
 זמן ה-miss כאן (80ns) גדול מזמן הגישה בלי מטמון (70ns), כי בודקים קודם את המטמון ואז מביאים בלוק. לכן מטמון עם hit ratio נמוך מדי היה <b>מאט</b>: עם <span class="m">h &lt; 0.2</span> מקבלים <span class="m">80 − 50h &gt; 70</span>.</div>
+
+<table>
+<tr><th colspan="5">לזכור: תרגיל 3</th></tr>
+<tr><th>פריט</th><th>נוסחה / כלל</th><th>מתי משתמשים</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>זמן עם מטמון</td><td><span class="m">80 − 50h</span></td><td>הצבה ב-h·30 + (1−h)·80</td><td>59</td><td>כן (הנוסחה)</td></tr>
+<tr><td>משוואה</td><td><span class="m">70/(80 − 50h) = 1.4</span></td><td>Speed-Up נתון, h חסר</td><td>59</td><td>כן (Speed Up)</td></tr>
+<tr><td>תשובה</td><td>h = 0.6 (ב)</td><td>בדיקה: 70/50 = 1.4</td><td>59</td><td>—</td></tr>
+</table>
 
 <h2 id="ex4">תרגיל 4: קריאה ממטמון ישיר נתון <span class="slide">שקף 60</span></h2>
 <p><b>נתונים:</b> Direct Mapped, מילה = בית אחד, בלוק = 2 בתים, 8 שורות (Index 0–7). המעבד קורא מכתובת <span class="mono">0x0F4</span>.</p>
@@ -669,6 +762,15 @@ L2 עוזר רק אם הוא <b>גדול</b> יותר מ-L1 (אחרת אין ל�
 <p>תשובה <b>א': 0xFF</b>.</p>
 <div class="box warn"><b class="t">המלכודת: 0xB5</b>
 בזיכרון הראשי בכתובת 0x0F4 כתוב <b>0xB5</b>, וזו תשובה ג'. אבל יש Hit, והמעבד מקבל את מה שבמטמון. ה-Dirty bit של שורה 2 הוא 1: הבלוק שונה במטמון ועוד לא נכתב חזרה (Write back), ולכן העותק בזיכרון "ישן". זו הסיבה שהערכים שונים.</div>
+
+<table>
+<tr><th colspan="4">לזכור: תרגיל 4</th></tr>
+<tr><th>פריט</th><th>כלל</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>שדות</td><td>Byte 1, Group 3, Tag 8 (כתובת 12 סיביות)</td><td>60</td><td>לא</td></tr>
+<tr><td>0x0F4</td><td>Tag 0x0F, Group 2, Byte 0</td><td>60</td><td>לא</td></tr>
+<tr><td>Hit</td><td>Tag שווה ו-V = 1 ← לוקחים מהמטמון, לא מהזיכרון</td><td>60</td><td>לא</td></tr>
+<tr><td>תשובה</td><td>0xFF (א); 0xB5 היא מלכודת (Dirty)</td><td>60</td><td>לא</td></tr>
+</table>
 
 <h2 id="ex5">תרגיל 5: שדות וגודל כולל של 4-way <span class="slide">שקפים 61–62</span></h2>
 <p><b>נתונים:</b> מטמון DATA, 4-way. זיכרון <span class="m">2<sup>32</sup></span> בתים. מטמון 256 בתים, 32 בלוקים. מילה 4 בתים. מדיניות: ReRead, Write allocate, Write back.</p>
@@ -716,6 +818,15 @@ L2 עוזר רק אם הוא <b>גדול</b> יותר מ-L1 (אחרת אין ל�
 <li>השקף לא סופר סיביות להחלפה (LRU/FIFO). אם בשאלה מבקשים, יש להוסיף אותן.</li>
 <li>גודל המילה (4 בתים) לא משפיע על השדות, כי הכתובת היא לפי בית.</li>
 </ul></div>
+
+<table>
+<tr><th colspan="5">לזכור: תרגיל 5</th></tr>
+<tr><th>פריט</th><th>נוסחה / כלל</th><th>מתי משתמשים</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>שדות</td><td>Byte 3, Group 3, Tag 26</td><td>256/32 = 8 בתים; 32/4 = 8 קבוצות</td><td>62</td><td>לא</td></tr>
+<tr><td>גודל כולל</td><td><span class="m">#בלוקים·(Data + Tag + V + D)</span></td><td>"טבלאות תקורה + זיכרון מטמון"</td><td>62</td><td>לא</td></tr>
+<tr><td>Dirty</td><td>רק אם Write back / Write allocate</td><td>לפי המדיניות</td><td>62</td><td>לא</td></tr>
+<tr><td>תוצאה</td><td>2048 + 32 + 832 + 32 = 2944</td><td>—</td><td>62</td><td>לא</td></tr>
+</table>
 
 <h2 id="ex6">תרגיל 6: לולאה, FIFO ו-hit ratio מדויק <span class="slide">שקפים 63–64</span></h2>
 <pre>For i = 0 up to 4
@@ -782,6 +893,16 @@ End</pre>
 השקף כותב <span class="m">0.997</span>, אבל השאלה מבקשת ערך מדויק. התשובה המדויקת היא <span class="m">2552/2560 = 319/320 = 0.996875</span> (צמצום: מחלקים מונה ומכנה ב-8: <span class="m">2552/8 = 319</span>, <span class="m">2560/8 = 320</span>).</div>
 <div class="box mine"><b class="t">למה דווקא 3 בלוקים מספיקים</b>
 כל איטרציה של i משתמשת בשלושה בלוקים מהאיטרציה הקודמת ובבלוק חדש אחד. FIFO מוציא בדיוק את הבלוק הוותיק ביותר, שהוא זה שהאיטרציה הנוכחית כבר לא צריכה. עם מטמון של 4 בלוקים, התוצאה הייתה זהה (8 misses, כולם "ראשונים"). עם 2 בלוקים: ב-i = 1 בלוקים 1 ו-2 כבר יצאו, וכל בלוק היה miss: <span class="m">5·4 = 20</span> misses.</div>
+
+<table>
+<tr><th colspan="4">לזכור: תרגיל 6</th></tr>
+<tr><th>פריט</th><th>כלל / תוצאה</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>בלוק של מילה m</td><td><span class="m">⌊m/128⌋</span></td><td>63</td><td>לא</td></tr>
+<tr><td>בלוק חדש</td><td>miss אחד + 127 hits (ReRead)</td><td>64</td><td>לא</td></tr>
+<tr><td>בלוק שכבר במטמון</td><td>128 hits</td><td>64</td><td>לא</td></tr>
+<tr><td>ספירה</td><td>8 misses, 2552 hits מתוך 2560</td><td>64</td><td>לא</td></tr>
+<tr><td>hit ratio מדויק</td><td>319/320 = 0.996875 (השקף מעגל ל-0.997)</td><td>64</td><td>כן (Hit = פגיעות / פניות)</td></tr>
+</table>
 
 <h2 id="end">סיכום ההרצאה <span class="slide">שקפים 65–67</span></h2>
 <p>לפי שקף 65 למדנו: איך מחלקים גודל בלוק, מספר בלוקים ושדות בכתובת; מדיניות מיפוי; אסטרטגיית החלפה; מדיניות קריאה וכתיבה; דוגמה לסדרת קריאות וכתיבות וחישוב speedup; ושלושת סוגי המטמונים: Associative, Direct mapped, N-way set associative. שקף 66: "בהצלחה בבחינות". שקף 67: שקף הפסקה עם קישור ל-YouTube.</p>

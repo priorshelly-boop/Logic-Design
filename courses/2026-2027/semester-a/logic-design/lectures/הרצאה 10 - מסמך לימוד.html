@@ -461,6 +461,15 @@ Write back זה כמו לערוך מסמך במחשב ולשמור לענן רק
 <details><summary>שאלת שליפה: באיזו מדיניות Hit משנה את המצב הפנימי?</summary>
 ב-LRU (המונה של הבלוק מתאפס). ב-FIFO וב-LIFO הסדר נקבע רק לפי זמן הכניסה.</details>
 
+<table>
+<tr><th colspan="5">לזכור: מדיניות החלפה</th></tr>
+<tr><th>מדיניות</th><th>מי יוצא</th><th>Hit משנה את הסדר?</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>LRU</td><td>הכי מזמן בשימוש</td><td>כן (המונה מתאפס)</td><td>18</td><td>לא</td></tr>
+<tr><td>FIFO</td><td>הראשון שנכנס</td><td>לא</td><td>18</td><td>לא</td></tr>
+<tr><td>LIFO</td><td>האחרון שנכנס</td><td>לא</td><td>18</td><td>לא</td></tr>
+<tr><td>Random</td><td>אקראי</td><td>—</td><td>18</td><td>לא</td></tr>
+</table>
+
 <h2 id="time">זמן ממוצע לקריאה, לכתיבה ולפנייה <span class="slide">שקפים 19–21</span></h2>
 <h3>זמן ממוצע לקריאה <span class="slide">שקף 19</span></h3>
 <div class="eq">T<sub>av-read</sub> = H<sub>read</sub>·T<sub>C-read</sub> + M<sub>read</sub>·T<sub>M-read</sub></div>
@@ -509,6 +518,16 @@ Write back זה כמו לערוך מסמך במחשב ולשמור לענן רק
 <li>בשקף 19 כתוב ש-<span class="m">T<sub>M-read</sub></span> הוא "זמן גישה <b>למטמון</b> בקריאה במצב miss". הכוונה לזמן הכולל של גישה שהסתיימה ב-miss (כולל הבאה מהזיכרון), כמו ב-4T או 4.1T.</li>
 <li>ב-Speed-Up עם <span class="m">·100%</span>, תשובה של 111% פירושה שיפור של 11% (שקף 23).</li>
 </ul></div>
+
+<table>
+<tr><th colspan="5">לזכור: נוסחאות זמן</th></tr>
+<tr><th>פריט</th><th>נוסחה / כלל</th><th>מתי משתמשים</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>זמן ממוצע</td><td><span class="m">T<sub>av</sub> = H·T<sub>C</sub> + M·T<sub>M</sub></span></td><td>כל שאלת זמן ממוצע</td><td>19</td><td>כן</td></tr>
+<tr><td>השלמה</td><td><span class="m">H + M = 1</span></td><td>למצוא M מ-H</td><td>19</td><td>כן</td></tr>
+<tr><td>קריאה+כתיבה</td><td><span class="m">T<sub>av</sub> = P<sub>read</sub>·T<sub>av-read</sub> + P<sub>write</sub>·T<sub>av-write</sub></span></td><td>כשיש hit ratio שונה לקריאה ולכתיבה</td><td>21</td><td>לא</td></tr>
+<tr><td>זמן כולל</td><td><span class="m">T<sub>av</sub> · מספר הפניות</span></td><td>"הזמן הכולל לכל הפניות"</td><td>21</td><td>לא</td></tr>
+<tr><td>Speed-Up</td><td><span class="m">T<sub>without</sub>/T<sub>with</sub> · 100%</span></td><td>השוואת שני מטמונים, או עם/בלי מטמון</td><td>21</td><td>כן</td></tr>
+</table>
 
 <h2 id="ex123">דוגמאות 1–3 פתורות צעד אחר צעד <span class="slide">שקפים 22–24</span></h2>
 
@@ -583,6 +602,14 @@ Write back זה כמו לערוך מסמך במחשב ולשמור לענן רק
 <details><summary>שלב 3: תוצאה</summary><span class="m">T<sub>av</sub> = 9 + 0.1·120 = 9 + 12 = 21 ns</span>.</details>
 </details>
 
+<table>
+<tr><th colspan="5">לזכור: דוגמאות 1–3</th></tr>
+<tr><th>דוגמה</th><th>הרעיון</th><th>תוצאה</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>1</td><td>ממוצע לקריאה, לכתיבה, ואז משוקלל לפי P</td><td>15.24ns, 15.24μs</td><td>22</td><td>רק הנוסחה הכללית</td></tr>
+<tr><td>2</td><td>Speed-Up = זמן ישן / זמן חדש</td><td>24.5/22 ≈ 111%</td><td>23</td><td>כן</td></tr>
+<tr><td>3</td><td>Miss עם Dirty=1 עולה פעמיים (כתיבת ישן + הבאת חדש); No ReRead בלי 0.1T</td><td>25ns</td><td>24</td><td>לא</td></tr>
+</table>
+
 <h2 id="design">נקודות עיקריות בתכנון מטמון <span class="slide">שקף 25</span></h2>
 <table>
 <tr><th>נקודה</th><th>השאלה שהיא עונה עליה</th></tr>
@@ -592,6 +619,15 @@ Write back זה כמו לערוך מסמך במחשב ולשמור לענן רק
 <tr><td>זיהוי בלוק</td><td>איך יודעים שהבלוק המבוקש נמצא (Tag + Valid)</td></tr>
 <tr><td>מדיניות החלפה</td><td>מי יוצא ב-miss</td></tr>
 <tr><td>אסטרטגיית כתיבה</td><td>לכתוב למטמון או ישירות לזיכרון</td></tr>
+</table>
+
+<table>
+<tr><th colspan="4">לזכור: תכנון מטמון</th></tr>
+<tr><th>נקודה</th><th>הכלל לזכור</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>גודל בלוק</td><td>קטן ← יותר החטאות; גדול ← העברה ארוכה</td><td>25</td><td>לא</td></tr>
+<tr><td>השמה</td><td>כל מקום (אסוציאטיבי) או מקום ספציפי (ישיר, N-way)</td><td>25</td><td>לא</td></tr>
+<tr><td>זיהוי</td><td>Tag + Valid</td><td>25</td><td>לא</td></tr>
+<tr><td>כתיבה</td><td>Write back / Write through</td><td>25</td><td>לא</td></tr>
 </table>
 
 <h2 id="assoc">מיפוי אסוציאטיבי מלא <span class="slide">שקפים 26–29</span></h2>
@@ -838,6 +874,21 @@ Write back זה כמו לערוך מסמך במחשב ולשמור לענן רק
 <details><summary>שלב 2: יחסים</summary><span class="m">miss = 1/24</span>, <span class="m">hit = 23/24</span>.</details>
 <details><summary>שלב 3: זמן ממוצע</summary><span class="m">T<sub>av</sub> = (23/24)·0.1T + (1/24)·4.1T = (2.3T + 4.1T)/24 = 6.4T/24 = 0.2667T</span>. גרוע יותר, כי כל ערך נקרא עכשיו רק פעמיים (24/12 = 2), כך שיש פחות קריאות חוזרות שמכסות על ה-miss.</details>
 </details>
+
+<table>
+<tr><th colspan="5">לזכור: שאלת המבחן</th></tr>
+<tr><th>פריט</th><th>כלל / תוצאה</th><th>למה</th><th>שקף</th><th>בדף הרשמי?</th></tr>
+<tr><td>בלוקים במטמון</td><td>96/12 = 8</td><td>גודל מטמון / גודל בלוק</td><td>32</td><td>לא</td></tr>
+<tr><td>ספירה במחזור</td><td>2 miss מתוך 72 קריאות</td><td>כל 3 מסגרות = 24 ערכים = 2 בלוקים חדשים</td><td>33</td><td>לא</td></tr>
+<tr><td>Miss ב-ReRead</td><td>4T + 0.1T = 4.1T</td><td>העברת בלוק ואז קריאה מהמטמון</td><td>34</td><td>לא</td></tr>
+<tr><td>T<sub>av</sub></td><td>15.2T/72 = 0.2111T</td><td>נוסחת הזמן הממוצע</td><td>34</td><td>כן</td></tr>
+<tr><td>Speed-Up</td><td>T/0.2111T ≈ 474%</td><td>בלי מטמון כל קריאה = T</td><td>34</td><td>כן</td></tr>
+<tr><td>החלפה</td><td>FIFO</td><td>סריקה קדימה בלבד, הבלוק הוותיק כבר לא נחוץ</td><td>34</td><td>לא</td></tr>
+<tr><td>מסגרות</td><td>256,000/8 = 32,000 (מדויק: פחות 2)</td><td>(N − F)/s + 1</td><td>35</td><td>לא</td></tr>
+<tr><td>זמן כולל</td><td>3·256,000·0.211T + 32,000·25T = 962,048T</td><td>כל ערך נקרא 3 פעמים</td><td>35</td><td>לא</td></tr>
+<tr><td>הגדלת מטמון</td><td>לא משנה</td><td>כל miss הוא miss ראשון</td><td>35</td><td>לא</td></tr>
+<tr><td>הגדלת בלוק</td><td>miss 1/72, 0.155T (בהנחה שזמן ההעברה לא משתנה)</td><td>בלוק חדש אחד לכל 3 מסגרות</td><td>35</td><td>לא</td></tr>
+</table>
 
 <h2 id="more">תרגול נוסף שלי</h2>
 <details><summary>שאלה 1: מבנה כתובת אסוציאטיבי</summary>
