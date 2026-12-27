@@ -693,27 +693,112 @@
 <span class="m">32 − 22 − 8 = 2</span> סיביות (1–0) הן Byte בתוך מילה: <span class="m">2<sup>2</sup> = 4</span> בתים. כלומר בשקף הזה הבלוק הוא מילה אחת של 32 סיביות. נפח הנתונים: <span class="m">4 דרכים · 256 קבוצות · 4 בתים = 4096 בתים = 4KB</span>.</div>
 
 <h3>דוגמה: 8-way <span class="slide">שקף 47</span></h3>
-<p><b>נתונים:</b> 8-way set associative. <span class="m">Byte = 4, Group = 7, Tag = 5</span>. לחשב רק את רגיסטרי הנתונים (בלי Tag, Valid וכו').</p>
-<h4>שלב 1: גודל בלוק</h4>
-<p>Byte = 4 ← <span class="m">2<sup>4</sup> = 16</span> בתים בבלוק.</p>
-<h4>שלב 2: מספר בלוקים במטמון</h4>
-<p>Group = 7 ← <span class="m">2<sup>7</sup> = 128</span> קבוצות. בכל קבוצה 8 בלוקים (8-way):</p>
-<div class="eq">2<sup>3</sup> · 2<sup>7</sup> = 2<sup>10</sup> = 1024 בלוקים</div>
+<p><b>השאלה (שקף 47):</b> מעבד עם מטמון 8-way set associative. מבנה הכתובת: <span class="m">Byte = 4, Group = 7, Tag = 5</span> סיביות. התשובות מתייחסות לגודל המטמון ולמספר הבלוקים בזיכרון הראשי. לחשב רק את נפח הנתונים, בלי הסיביות של Tag, Valid וכו'.</p>
+
+<div class="box def"><b class="t">תזכורת: המושגים בשאלה, בקצרה</b>
+<table>
+<tr><th>מושג</th><th>מה זה</th><th>בשאלה הזאת</th></tr>
+<tr><td><b>בית (Byte)</b></td><td class="l">יחידת הזיכרון הכי קטנה שיש לה כתובת משלה: 8 סיביות. כל כתובת מצביעה על בית אחד.</td><td>—</td></tr>
+<tr><td><b>בלוק</b></td><td class="l">קבוצה של בתים <b>עוקבים</b> שעוברת בין הזיכרון למטמון כיחידה אחת. ב-miss מביאים בלוק שלם ולא בית בודד (שקף 10).</td><td>—</td></tr>
+<tr><td><b>גודל בלוק</b> = <b>בתים בבלוק</b></td><td class="l">כמה בתים יש בבלוק אחד. אלה שני שמות לאותו מספר.</td><td>מחושב בשלב 1</td></tr>
+<tr><td><b>מטמון (Cache)</b></td><td class="l">זיכרון קטן ומהיר ליד המעבד, שמחזיק <b>עותקים</b> של חלק מהבלוקים של הזיכרון הראשי (שקף 8).</td><td>—</td></tr>
+<tr><td><b>גודל המטמון</b></td><td class="l">כמה בתים של נתונים הוא מחזיק = מספר הבלוקים שנכנסים בו · גודל בלוק.</td><td>מחושב בשלב 3</td></tr>
+<tr><td><b>קבוצה (Group / Set)</b></td><td class="l">"שורה" במטמון. כל בלוק מהזיכרון שייך לקבוצה אחת בלבד, לפי שדה ה-Group שלו (שקף 42).</td><td>מחושב בשלב 2</td></tr>
+<tr><td><b>8-way</b></td><td class="l">בכל קבוצה יש <b>8 מקומות</b> לבלוקים. בלוק יכול לשבת בכל אחד מ-8 המקומות של הקבוצה שלו (שקף 42).</td><td>N = 8</td></tr>
+<tr><td><b>זיכרון ראשי (MM)</b></td><td class="l">הזיכרון הגדול. הכתובת המלאה (Tag + Group + Byte) מצביעה על בית בו.</td><td>מחושב בשלב 4</td></tr>
+</table></div>
+
+<div class="box intu"><b class="t">תזכורת: איך עוברים מסיביות לכמות</b>
+עם <span class="m">n</span> סיביות אפשר לכתוב <span class="m">2<sup>n</sup></span> מספרים שונים. לכן שדה של <span class="m">n</span> סיביות יכול לבחור אחד מתוך <span class="m">2<sup>n</sup></span> דברים. בשקף 40 עשינו את זה בכיוון אחד (כמות ← סיביות, עם log<sub>2</sub>). <b>כאן הכיוון הפוך:</b> נתון מספר הסיביות, ומחשבים כמות עם <span class="m">2<sup>n</sup></span>. חוק הכפל: <span class="m">2<sup>a</sup>·2<sup>b</sup> = 2<sup>a+b</sup></span>; חוק החילוק: <span class="m">2<sup>a</sup>/2<sup>b</sup> = 2<sup>a−b</sup></span>.</div>
+
+<div class="fig">
+<svg viewBox="0 0 560 90" width="560" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <g text-anchor="middle">
+  <rect x="40" y="15" width="150" height="34" fill="#e8f1fb" stroke="#0b63b6"/><text x="115" y="37">Tag = 5</text>
+  <rect x="190" y="15" width="210" height="34" fill="#fff7e6" stroke="#c99520"/><text x="295" y="37">Group = 7</text>
+  <rect x="400" y="15" width="120" height="34" fill="#effaf1" stroke="#3a9a52"/><text x="460" y="37">Byte = 4</text>
+  <text direction="rtl" x="115" y="72" font-size="12">איזה מ-2⁵ בלוקי הזיכרון של הקבוצה</text>
+  <text direction="rtl" x="295" y="72" font-size="12">איזו קבוצה מתוך 2⁷ = 128</text>
+  <text direction="rtl" x="460" y="72" font-size="12">איזה בית מתוך 2⁴ = 16</text>
+  </g>
+</svg>
+<div class="cap">איור 7א (שלי): מבנה הכתובת בשקף 47, ומה כל שדה בוחר.</div>
+</div>
+
+<h4>שלב 1: גודל בלוק (= בתים בבלוק)</h4>
+<p><b>תזכורת:</b> שדה Byte בוחר בית אחד <b>בתוך</b> הבלוק. כדי שיהיה לו מספר לכל בית, צריך <span class="m">2<sup>Byte</sup></span> = מספר הבתים בבלוק.</p>
+<div class="eq">Byte = 4 &nbsp;⇒&nbsp; גודל בלוק = 2<sup>4</sup> = 16 בתים</div>
+<p class="why">למה? 4 סיביות נותנות את המספרים 0000 עד 1111, כלומר 0 עד 15: בדיוק 16 בתים.</p>
+
+<h4>שלב 2: כמה בלוקים נכנסים במטמון</h4>
+<p><b>תזכורת:</b> שדה Group בוחר <b>קבוצה</b> אחת, ולכן יש <span class="m">2<sup>Group</sup></span> קבוצות. ב-N-way, בכל קבוצה יש N מקומות לבלוקים. לכן <span class="m">מספר בלוקים במטמון = מספר קבוצות · N</span>.</p>
+<p>מספר קבוצות: <span class="m">Group = 7 ⇒ 2<sup>7</sup> = 128</span> קבוצות.</p>
+<p>מקומות בכל קבוצה: 8-way ⇒ <span class="m">N = 8 = 2<sup>3</sup></span>.</p>
+<div class="eq">מספר בלוקים במטמון = 2<sup>7</sup> · 2<sup>3</sup> = 2<sup>7+3</sup> = 2<sup>10</sup> = 1024 בלוקים</div>
+<p class="why">בעשרוני: <span class="m">128 · 8 = 1024</span> ✓.</p>
+<div class="box warn"><b class="t">שימי לב: ה-8 לא מופיע בכתובת</b>
+מספר הדרכים (8) <b>לא</b> נכנס לאף שדה בכתובת: הכתובת אומרת רק לאיזו קבוצה הבלוק שייך, לא באיזה מ-8 המקומות הוא יושב (את זה מגלים בהשוואת ה-Tag לכל 8 ה-Tags במקביל, שקף 42). לכן צריך להכפיל ב-8 בנפרד. מי ששוכחת מקבלת <span class="m">2<sup>7</sup></span> (תשובה א').</div>
+
+<div class="fig">
+<svg viewBox="0 0 620 250" width="620" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+  <g text-anchor="middle">
+  <text direction="rtl" x="330" y="18" font-size="13">המטמון: 128 קבוצות × 8 מקומות. כל מקום מחזיק בלוק של 16 בתים</text>
+  <text direction="rtl" x="40" y="45" font-weight="bold">קבוצה</text>
+  <text x="40" y="66">0</text><text x="40" y="90">1</text><text x="40" y="114">2</text><text x="40" y="150">⋮</text><text x="40" y="186">127</text>
+  <g fill="#effaf1" stroke="#3a9a52">
+  <rect x="80" y="52" width="65" height="22"/><rect x="145" y="52" width="65" height="22"/><rect x="210" y="52" width="65" height="22"/><rect x="275" y="52" width="65" height="22"/><rect x="340" y="52" width="65" height="22"/><rect x="405" y="52" width="65" height="22"/><rect x="470" y="52" width="65" height="22"/><rect x="535" y="52" width="65" height="22"/>
+  <rect x="80" y="76" width="65" height="22"/><rect x="145" y="76" width="65" height="22"/><rect x="210" y="76" width="65" height="22"/><rect x="275" y="76" width="65" height="22"/><rect x="340" y="76" width="65" height="22"/><rect x="405" y="76" width="65" height="22"/><rect x="470" y="76" width="65" height="22"/><rect x="535" y="76" width="65" height="22"/>
+  <rect x="80" y="100" width="65" height="22"/><rect x="145" y="100" width="65" height="22"/><rect x="210" y="100" width="65" height="22"/><rect x="275" y="100" width="65" height="22"/><rect x="340" y="100" width="65" height="22"/><rect x="405" y="100" width="65" height="22"/><rect x="470" y="100" width="65" height="22"/><rect x="535" y="100" width="65" height="22"/>
+  <rect x="80" y="172" width="65" height="22"/><rect x="145" y="172" width="65" height="22"/><rect x="210" y="172" width="65" height="22"/><rect x="275" y="172" width="65" height="22"/><rect x="340" y="172" width="65" height="22"/><rect x="405" y="172" width="65" height="22"/><rect x="470" y="172" width="65" height="22"/><rect x="535" y="172" width="65" height="22"/>
+  </g>
+  <text x="112" y="67">16B</text><text x="177" y="67">16B</text><text x="242" y="67">16B</text><text x="307" y="67">16B</text><text x="372" y="67">16B</text><text x="437" y="67">16B</text><text x="502" y="67">16B</text><text x="567" y="67">16B</text>
+  <text x="340" y="150" font-size="16">⋮</text>
+  <text x="112" y="210">דרך 0</text><text x="567" y="210">דרך 7</text>
+  <text direction="rtl" x="330" y="238" font-size="13">128 · 8 = 1024 בלוקים;&#160; 1024 · 16 = 16,384 בתים = 2¹⁴</text>
+  </g>
+</svg>
+<div class="cap">איור 7ב (שלי): המטמון של שקף 47. כל שורה היא קבוצה (נבחרת ע"י Group), כל עמודה היא "דרך", וכל תא הוא בלוק של 16 בתים.</div>
+</div>
+
 <h4>שלב 3: גודל המטמון</h4>
-<div class="eq">2<sup>4</sup> · 2<sup>10</sup> = 2<sup>14</sup> בתים = 16KB</div>
-<h4>שלב 4: הזיכרון הראשי</h4>
-<p>כתובת: <span class="m">5 + 7 + 4 = 16</span> סיביות ← זיכרון של <span class="m">2<sup>16</sup></span> בתים ← <span class="m">2<sup>16</sup>/2<sup>4</sup> = 2<sup>12</sup></span> בלוקים.</p>
+<p><b>תזכורת:</b> <span class="m">גודל המטמון = מספר בלוקים במטמון · גודל בלוק</span>. כל מקום מחזיק בלוק שלם, אז מכפילים את מספר המקומות בגודל של כל אחד.</p>
+<div class="eq">גודל המטמון = 2<sup>10</sup> · 2<sup>4</sup> = 2<sup>10+4</sup> = 2<sup>14</sup> בתים</div>
+<p class="why">בעשרוני: <span class="m">1024 · 16 = 16,384</span> בתים. ובקידומת: <span class="m">2<sup>14</sup> = 2<sup>4</sup>·2<sup>10</sup> = 16K</span>.</p>
+<div class="box mine"><b class="t">קיצור</b>
+<span class="m">גודל המטמון = 2<sup>Byte</sup> · N · 2<sup>Group</sup> = 2<sup>Byte + Group</sup> · N</span>. כאן <span class="m">2<sup>4+7</sup> · 8 = 2<sup>11</sup> · 2<sup>3</sup> = 2<sup>14</sup></span> ✓.</div>
+
+<h4>שלב 4: הזיכרון הראשי ומספר הבלוקים בו</h4>
+<p><b>תזכורת:</b> הכתובת המלאה (כל השדות יחד) מצביעה על בית אחד בזיכרון הראשי. לכן גודל הזיכרון = <span class="m">2<sup>רוחב הכתובת</sup></span> בתים.</p>
+<p>רוחב הכתובת: <span class="m">Tag + Group + Byte = 5 + 7 + 4 = 16</span> סיביות.</p>
+<div class="eq">גודל הזיכרון הראשי = 2<sup>16</sup> בתים = 65,536 בתים = 64K</div>
+<p><b>תזכורת:</b> <span class="m">מספר בלוקים בזיכרון = גודל הזיכרון / גודל בלוק</span>, כי הזיכרון מחולק כולו לבלוקים של 16 בתים.</p>
+<div class="eq">מספר בלוקים בזיכרון = 2<sup>16</sup> / 2<sup>4</sup> = 2<sup>16−4</sup> = 2<sup>12</sup> = 4096</div>
+<p class="why">דרך נוספת: מספר הבלוק = הכתובת בלי שדה ה-Byte, כלומר Tag + Group = <span class="m">5 + 7 = 12</span> סיביות ← <span class="m">2<sup>12</sup></span> בלוקים ✓.</p>
+
+<div class="box mine"><b class="t">תמונה כוללת: מי גדול ממי</b>
+<table>
+<tr><th>כמות</th><th>חישוב</th><th>ערך</th></tr>
+<tr><td>בתים בבלוק</td><td class="m">2<sup>Byte</sup></td><td>2<sup>4</sup> = 16</td></tr>
+<tr><td>קבוצות במטמון</td><td class="m">2<sup>Group</sup></td><td>2<sup>7</sup> = 128</td></tr>
+<tr><td>בלוקים במטמון</td><td class="m">2<sup>Group</sup> · N</td><td>2<sup>10</sup> = 1024</td></tr>
+<tr><td>גודל המטמון</td><td class="m">בלוקים במטמון · בתים בבלוק</td><td>2<sup>14</sup> = 16K בתים</td></tr>
+<tr><td>בלוקים בזיכרון</td><td class="m">2<sup>Tag + Group</sup></td><td>2<sup>12</sup> = 4096</td></tr>
+<tr><td>גודל הזיכרון</td><td class="m">2<sup>Tag + Group + Byte</sup></td><td>2<sup>16</sup> = 64K בתים</td></tr>
+</table>
+בדיקה שזה הגיוני: המטמון (1024 בלוקים) קטן מהזיכרון (4096 בלוקים), והוא מחזיק בדיוק רבע ממנו (<span class="m">2<sup>10</sup>/2<sup>12</sup> = 1/4</span>).</div>
+
 <h4>שלב 5: בדיקת התשובות</h4>
 <table>
-<tr><th>תשובה</th><th>טענה</th><th>נכון?</th></tr>
-<tr><td>א</td><td>גודל המטמון 2<sup>7</sup> בתים</td><td>לא (זה מספר הקבוצות)</td></tr>
-<tr class="hl"><td>ב</td><td>גודל המטמון 2<sup>14</sup> בתים</td><td><b>כן</b></td></tr>
-<tr><td>ג</td><td>2<sup>10</sup> בלוקים ב-MM</td><td>לא (זה מספר הבלוקים <b>במטמון</b>)</td></tr>
-<tr><td>ד</td><td>2<sup>28</sup> בלוקים ב-MM</td><td>לא (2<sup>12</sup>)</td></tr>
-<tr><td>ה</td><td>שתיים נכונות</td><td>לא</td></tr>
+<tr><th>תשובה</th><th>טענה</th><th>נכון?</th><th>למה</th></tr>
+<tr><td>א</td><td>גודל המטמון 2<sup>7</sup> בתים</td><td>לא</td><td class="l">2<sup>7</sup> הוא מספר ה<b>קבוצות</b>. שכחו להכפיל ב-8 וב-16</td></tr>
+<tr class="hl"><td>ב</td><td>גודל המטמון 2<sup>14</sup> בתים</td><td><b>כן</b></td><td class="l">שלב 3</td></tr>
+<tr><td>ג</td><td>2<sup>10</sup> בלוקים ב-MM</td><td>לא</td><td class="l">2<sup>10</sup> הוא מספר הבלוקים <b>במטמון</b>, לא בזיכרון</td></tr>
+<tr><td>ד</td><td>2<sup>28</sup> בלוקים ב-MM</td><td>לא</td><td class="l">ב-MM יש 2<sup>12</sup> בלוקים (שלב 4)</td></tr>
+<tr><td>ה</td><td>שתיים נכונות</td><td>לא</td><td class="l">רק ב' נכונה</td></tr>
+<tr><td>ו</td><td>כל התשובות שגויות</td><td>לא</td><td class="l">ב' נכונה</td></tr>
 </table>
 <div class="box warn"><b class="t">המלכודות בשאלה</b>
-תשובות א' וג' בנויות על טעויות נפוצות: לשכוח להכפיל ב-N (א'), או לבלבל בין מספר הבלוקים במטמון למספר הבלוקים בזיכרון (ג').</div>
+תשובות א' וג' בנויות על שתי טעויות נפוצות: לשכוח להכפיל ב-N ובגודל הבלוק (א'), ולבלבל בין מספר הבלוקים <b>במטמון</b> למספר הבלוקים <b>בזיכרון</b> (ג').</div>
 
 <details><summary>שאלת שליפה: אותה כתובת (5/7/4), אבל 2-way. מה גודל המטמון?</summary>
 <span class="m">2 · 2<sup>7</sup> = 2<sup>8</sup></span> בלוקים, ו-<span class="m">2<sup>8</sup> · 2<sup>4</sup> = 2<sup>12</sup></span> בתים = 4KB.</details>
